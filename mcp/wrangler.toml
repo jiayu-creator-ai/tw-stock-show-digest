@@ -1,0 +1,3 @@
+name = "tw-stock-show-digest-mcp"
+main = "worker.js"
+compatibility_date = "2026-12-19"
