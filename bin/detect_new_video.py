@@ -5,12 +5,24 @@
 金鑰（只用 yt-dlp 讀取公開播放清單中繼資料，不下載媒體）。
 
 判定規則（通用，不寫死片名、日期或影片 ID）：
-- 接受上傳日為台北今天或昨天（days_back=2）：節目晚間播出、YouTube
-  上傳時間不定，嚴格「僅當天」會把逾時上傳的集數永久漏掉；兩天窗口
-  加上已處理紀錄，漏掉的集數隔天會被補上，不會重複處理。
-- 上傳日以 yt-dlp 回傳的 upload_date 為準；YouTube 的 upload_date
-  以太平洋時間計日，與台北有時差，兩天窗口同時吸收此誤差。
-- 已在 data/processed.json 的影片跳過（成功跳過，非失敗）。
+- 目標日以台股開市日為準（bin/twse_holidays.json，證交所公告核對）：
+  今天是開市日 → 抓今天的節目；今天休市 → 抓前一個開市日的節目。
+  接受窗口為 {目標日，前一個開市日}：節目晚間播出、上傳時間不定，
+  嚴格「僅目標日」會把逾時上傳的集數永久漏掉；漏掉的集數隔天可補上。
+- 片長門檻（預設 ≥300 秒）：短片剪輯（2026-12-19 當日短片僅 43–76 秒）
+  不算當日節目；完整節目約 2900 秒、分段約 850 秒，門檻可明確區分。
+  清單取前 20 筆（短片會佔據前幾名，取 5 筆到不了完整節目）。
+- 候選影片先比目標日再比片長：目標日有候選就取其中片長最長者（完整節目
+  最長，分段次之，短片最短），目標日無候選才退到前一個開市日；平手時取
+  清單較前者（較新）。跨日直接比片長是錯的：12/17 完整版 2984 秒比
+  12/18 完整版 2931 秒長，但目標日是 12/18，該取後者。
+- 上傳日以 yt-dlp 回傳的 upload_date 為準，缺失時依序以頻道 RSS、
+  單部 --dump-json 補齊；片長缺失時以單部 --dump-json 補齊。
+  YouTube 的 upload_date 以太平洋時間計日，與台北有時差，兩天窗口
+  同時吸收此誤差。
+- 已在 data/processed.json 的影片跳過（成功跳過，非失敗）。防呆機制
+  預設開啟；測試階段可以 --allow-reprocess 關掉（只供手動觸發使用，
+  排程永遠開啟防呆）。
 
 輸出 JSON（同時寫 --out 與 stdout）：
   {"status": "new"|"skip", "video_id": ..., "url": ..., "title": ...,
@@ -35,12 +47,57 @@ from zoneinfo import ZoneInfo
 CHANNEL_ID = "UCQvsuaih5lE0n_Ne54nNezg"  # 理財達人秀 EBCmoneyshow
 UPLOADS_PLAYLIST = "UU" + CHANNEL_ID[2:]  # uploads 清單：UU + channel_id 去掉 UC
 RETRY_DELAYS = (60, 150)  # 與管線 yt-dlp 退避一致（S1／S4 G2）
+PLAYLIST_END = 20  # flat 清單取前 20 筆：短片會佔據前幾名，取 5 筆到不了完整節目
+DEFAULT_MIN_DURATION = 300  # 片長門檻（秒）：短片 43–76 秒，完整節目約 2900 秒、分段約 850 秒
 
 TAIPEI = ZoneInfo("Asia/Taipei")
 
 
 def log(msg):
     print(f"[detect] {msg}", flush=True)
+
+
+def load_holidays():
+    """讀取台股休市日表（bin/twse_holidays.json，證交所公告核對）。
+
+    回傳 {date: True}（僅週一至週五休市日；週末本來就不交易）。
+    檔案缺失或損毀時回傳空表（退回純週末規則）並記錄警告。
+    """
+    path = Path(__file__).resolve().parent / "twse_holidays.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        out = set()
+        for dates in data.get("holidays", {}).values():
+            out.update(dates)
+        return out
+    except (OSError, json.JSONDecodeError) as e:
+        log(f"警告：讀不到休市日表 {path}（{e}），退回純週末規則")
+        return set()
+
+
+def is_trading_day(d, holidays):
+    """台股開市日：週一至週五且不在休市日表內。"""
+    return d.weekday() < 5 and d.isoformat() not in holidays
+
+
+def prev_trading_day(d, holidays):
+    """往前找最近的開市日（不含 d 本身）。"""
+    d = d - timedelta(days=1)
+    while not is_trading_day(d, holidays):
+        d = d - timedelta(days=1)
+    return d
+
+
+def target_dates(today, holidays):
+    """接受的上傳日集合（YYYYMMDD）：{目標日，前一個開市日}。
+
+    今天是開市日 → 目標日為今天；今天休市 → 目標日為前一個開市日。
+    含前一個開市日是為了吸收逾時上傳（集數晚到隔天可補上）。
+    回傳 (accepted, target, prev)。
+    """
+    target = today if is_trading_day(today, holidays) else prev_trading_day(today, holidays)
+    prev = prev_trading_day(target, holidays)
+    return {target.strftime("%Y%m%d"), prev.strftime("%Y%m%d")}, target, prev
 
 
 def _ytdlp():
@@ -63,12 +120,12 @@ def _retryable(text):
 
 
 def fetch_playlist(playlist_id):
-    """取 uploads 清單前 5 筆（flat 模式，只讀中繼資料）。"""
+    """取 uploads 清單前 PLAYLIST_END 筆（flat 模式，只讀中繼資料）。"""
     url = f"https://www.youtube.com/playlist?list={playlist_id}"
     last_err = ""
     for n in range(1, 4):
         r = _run([_ytdlp(), "--force-ipv4", "--flat-playlist",
-                  "--dump-single-json", "--playlist-end", "5", url])
+                  "--dump-single-json", "--playlist-end", str(PLAYLIST_END), url])
         if r.returncode == 0:
             try:
                 return json.loads(r.stdout)
@@ -113,16 +170,27 @@ def fetch_rss_dates(channel_id):
     return dates
 
 
-def fetch_upload_date(video_id):
-    """flat 條目缺 upload_date 時，單部影片取中繼資料補齊（不下載）。"""
+def fetch_video_meta(video_id):
+    """單部影片取中繼資料（不下載）：回傳解析後的 dict，失敗回傳 None。
+
+    用途：flat 條目缺 upload_date 或 duration 時補齊。注意：watch 頁
+    的擷取比播放清單更容易被 YouTube 阻擋，失敗是預期內的，呼叫端
+    須有其他來源（RSS）或接受缺失。
+    """
     url = f"https://www.youtube.com/watch?v={video_id}"
     r = _run([_ytdlp(), "--force-ipv4", "--dump-json", "--no-playlist", url])
     if r.returncode != 0:
         return None
     try:
-        return json.loads(r.stdout).get("upload_date")
+        return json.loads(r.stdout)
     except json.JSONDecodeError:
         return None
+
+
+def fetch_upload_date(video_id):
+    """flat 條目缺 upload_date 時，單部影片取中繼資料補齊（不下載）。"""
+    meta = fetch_video_meta(video_id)
+    return meta.get("upload_date") if meta else None
 
 
 def load_processed(path):
@@ -141,17 +209,25 @@ def main():
     ap.add_argument("--channel-id", default=CHANNEL_ID)
     ap.add_argument("--processed-file", default="data/processed.json",
                     help="已處理影片紀錄（data/processed.json）")
-    ap.add_argument("--days-back", type=int, default=2,
-                    help="接受上傳日為台北今天起算幾天內（預設 2：今天或昨天）")
+    ap.add_argument("--min-duration", type=int, default=DEFAULT_MIN_DURATION,
+                    help="片長門檻（秒），低於此值視為短片剪輯而非當日節目（預設 300）")
+    ap.add_argument("--allow-reprocess", action="store_true",
+                    help="關閉防呆：忽略已處理紀錄，允許重複產製同一集數。只供測試階段手動觸發使用，排程永遠開啟防呆")
     ap.add_argument("--force-url", default="",
                     help="手動指定影片網址（workflow_dispatch 測試用），跳過偵測")
     ap.add_argument("--out", required=True, help="偵測結果 JSON 輸出路徑")
     args = ap.parse_args()
 
     today = datetime.now(TAIPEI).date()
-    accepted = {(today - timedelta(days=i)).strftime("%Y%m%d")
-                for i in range(args.days_back)}
-    processed = load_processed(args.processed_file)
+    holidays = load_holidays()
+    accepted, target, prev = target_dates(today, holidays)
+    log(f"今天 {today}（{'開市日' if is_trading_day(today, holidays) else '休市日'}）"
+        f"，目標日 {target}，接受窗口 {sorted(accepted)}，片長門檻 {args.min_duration} 秒")
+    if args.allow_reprocess:
+        log("防呆已關閉（測試模式）：忽略已處理紀錄")
+        processed = {}
+    else:
+        processed = load_processed(args.processed_file)
 
     if args.force_url:
         from urllib.parse import urlparse, parse_qs
@@ -177,33 +253,59 @@ def main():
 
     result = {"status": "skip", "video_id": "", "url": "", "title": "",
               "upload_date": "", "reason": ""}
+    # 候選影片：上傳日在接受窗口內、片長達門檻、未處理過（防呆開啟時）。
+    # 選片順序：先比目標日（今天是開市日就是今天，休市日就是前一個開市日），
+    # 目標日無候選才退到前一個開市日（逾時上傳的補上）；同一日內取片長最長者
+    # （完整節目最長，分段次之，短片最短）；平手取清單較前者（較新）。
+    # 教訓：2026-12-19 實測，跨日直接比片長會選到 12/17 的 2984 秒完整版，
+    # 而非目標日 12/18 的 2931 秒完整版——長短差 53 秒不能凌駕目標日。
+    meta_cache = {}
+
+    def _meta(vid):
+        if vid not in meta_cache:
+            meta_cache[vid] = fetch_video_meta(vid)
+        return meta_cache[vid]
+
+    by_date = {}  # upload_date -> best candidate dict
+    best_dur = {}  # upload_date -> best duration
     saw_in_window = False
+    saw_processed = False
     for e in entries:
         vid = e.get("id", "")
         if not vid:
             continue
+        meta = _meta(vid) if not (e.get("upload_date") or rss_dates.get(vid)) else None
         up = (e.get("upload_date") or rss_dates.get(vid)
-              or fetch_upload_date(vid) or "")
-        title = e.get("title", "")
+              or (meta or {}).get("upload_date") or "")
         if up not in accepted:
-            # 條目依新到舊排列，超出窗口者之後皆更舊，可停止掃描。
-            why = f"上傳日 {up}" if up else "無法取得上傳日（播放清單、RSS、單部查詢皆無）"
-            result["reason"] = (f"最新影片 {vid}（{why}）不在接受窗口 "
-                                f"{sorted(accepted)} 內，跳過（休市日無新片為正常跳過）")
-            break
-        saw_in_window = True
-        if vid in processed:
-            # 已處理者略過，繼續看較舊的條目（可能前一天的集數被漏掉）。
-            log(f"影片 {vid}（上傳日 {up}）已處理過，繼續掃描")
             continue
-        result = {"status": "new", "video_id": vid,
-                  "url": f"https://www.youtube.com/watch?v={vid}",
-                  "title": title, "upload_date": up,
-                  "reason": f"上傳日 {up} 在接受窗口內且未處理過"}
-        break
+        saw_in_window = True
+        dur = e.get("duration")
+        if dur is None:
+            meta = meta if meta is not None else _meta(vid)
+            dur = (meta or {}).get("duration")
+        if dur is None or dur < args.min_duration:
+            log(f"影片 {vid}（上傳日 {up}，片長 {dur} 秒）低於門檻，跳過")
+            continue
+        if vid in processed:
+            saw_processed = True
+            log(f"影片 {vid}（上傳日 {up}，片長 {dur} 秒）已處理過，跳過")
+            continue
+        if dur > best_dur.get(up, -1):
+            best_dur[up] = dur
+            by_date[up] = {"status": "new", "video_id": vid,
+                           "url": f"https://www.youtube.com/watch?v={vid}",
+                           "title": e.get("title", ""), "upload_date": up,
+                           "reason": f"上傳日 {up} 在接受窗口內、片長 {dur} 秒且未處理過"}
+    for d in (target.strftime("%Y%m%d"), prev.strftime("%Y%m%d")):
+        if d in by_date:
+            result = by_date[d]
+            break
     else:
-        if saw_in_window:
+        if saw_processed:
             result["reason"] = "接受窗口內的影片皆已處理過，跳過"
+        elif saw_in_window:
+            result["reason"] = "接受窗口內無符合片長門檻的未處理影片，跳過"
         else:
             result["reason"] = "清單為空或無可用條目，跳過"
 
