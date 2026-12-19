@@ -41,7 +41,8 @@ from pathlib import Path
 # 本機絕對路徑；本機執行時推導結果與舊寫法相同。
 _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT / "bin"))
-from pipeline_lib import video_id_from_url, download_video  # noqa: E402
+from pipeline_lib import (video_id_from_url, download_video,  # noqa: E402
+                          ytdlp_impersonate_args)
 
 VENV = str(_ROOT / "venv" / "bin")
 EVID = str(_ROOT / "evidence")
@@ -93,8 +94,10 @@ def main():
     # --- 1. Download full audio (bestaudio only) ---
     audio = os.path.join(TMP, "full_audio.m4a")
     if not os.path.exists(audio):
-        run([os.path.join(VENV, "yt-dlp"), "--force-ipv4", "-f", "bestaudio",
-             "-o", os.path.join(TMP, "full_audio.%(ext)s"), URL], LOG)
+        run([os.path.join(VENV, "yt-dlp"), "--force-ipv4"]
+            + ytdlp_impersonate_args()
+            + ["-f", "bestaudio",
+               "-o", os.path.join(TMP, "full_audio.%(ext)s"), URL], LOG)
         for f in os.listdir(TMP):
             if f.startswith("full_audio.") and f != "full_audio.wav":
                 audio = os.path.join(TMP, f)
