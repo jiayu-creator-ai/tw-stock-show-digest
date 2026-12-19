@@ -183,6 +183,8 @@ jobs:
 
       - name: 提交產物（有產出或狀態更新皆提交，重置 60 天時鐘）
         if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -195,7 +197,11 @@ jobs:
             # 執行期間可能有其他提交進 main（例如修復推送），先 rebase 再推，
             # 否則 push 會因 non-fast-forward 被拒（2026-12-19 run #3 教訓）。
             git pull --rebase
-            git push
+            # 自架 runner 的 hatch-git 會在 git 操作時清理 .git/config，把
+            # checkout 寫入的認證 extraheader 刪掉（run #9 教訓），故 push 時
+            # 用 -c 直接帶上認證（不寫檔、清不掉；token 由 GH_TOKEN 帶入，
+            # base64 在執行時才算，不會印進 log）。
+            git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(echo -n "x-access-token:$GH_TOKEN" | base64 -w0)" push
           fi
 
       - name: 失敗告警（開 issue）
