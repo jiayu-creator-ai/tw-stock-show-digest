@@ -1,8 +1,8 @@
 {
   "date_taipei": "2026-12-19",
-  "outcome": "skipped",
-  "video_id": "",
-  "video_title": "",
-  "reason": "最新影片 y3EX7bQhu5o（上傳日 ）不在接受窗口 ['20261218', '20261219'] 內，跳過（休市日無新片為正常跳過）",
-  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/50466545120"
+  "outcome": "failed",
+  "video_id": "y3EX7bQhu5o",
+  "video_title": "👑 產業名師高憲容警告！高息ETF也在買記憶體，為何專家喊「千萬別存股」？小心明年獲利斷崖崩跌！🩸⚠️ ✂️ #理財達人秀",
+  "reason": "上傳日 20261219 在接受窗口內且未處理過",
+  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/50467415955"
 }
