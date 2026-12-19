@@ -61,6 +61,7 @@ jobs:
           venv/bin/pip install -q -U pip
           venv/bin/pip install -q -r requirements.txt
           venv/bin/python -c "import faster_whisper, rapidocr_onnxruntime; print('依賴就緒')"
+          venv/bin/yt-dlp --version
 
       - name: 偵測最新影片
         id: detect
