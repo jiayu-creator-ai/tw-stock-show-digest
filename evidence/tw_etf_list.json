@@ -1,0 +1,3464 @@
+{
+  "description": "VIDEO-AI 平台台股 ETF 完整名錄（自證交所公開 ISIN 頁抓取）。ETF 名稱以證交所 ISIN 簡稱為準；主動式 ETF 代號為 5 碼＋字母（如 00417A）。未列入 ISIN 清單的募集／待掛牌 ETF 以種子資料保留並標示 isin_listed=false，不編造。更新請用 bin/update_etf_list.py 重新抓取。",
+  "etfs": {
+    "00400A": {
+      "name": "主動國泰動能高息",
+      "market": "上市",
+      "isin": "TW00000400A3",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2026/04/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00401A": {
+      "name": "主動摩根台灣鑫收",
+      "market": "上市",
+      "isin": "TW00000401A1",
+      "cfi_code": "CEOILU",
+      "listed_date": "2026/04/10",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00402A": {
+      "name": "主動安聯美國科技",
+      "market": "上市",
+      "isin": "TW00000402A9",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/06/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00403A": {
+      "name": "主動統一升級50",
+      "market": "上市",
+      "isin": "TW00000403A7",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/05/12",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00404A": {
+      "name": "主動聯博動能50",
+      "market": "上市",
+      "isin": "TW00000404A5",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/06/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00405A": {
+      "name": "主動富邦台灣龍耀",
+      "market": "上市",
+      "isin": "TW00000405A2",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/06/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00406A": {
+      "name": "主動中信台灣收益",
+      "market": "上市",
+      "isin": "TW00000406A0",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/06/11",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00407A": {
+      "name": "主動凱基台灣",
+      "market": "上市",
+      "isin": "TW00000407A8",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2026/06/24",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00408A": {
+      "name": "主動第一金優股息",
+      "market": "上市",
+      "isin": "TW00000408A6",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/07/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00409A": {
+      "name": "主動復華全球50",
+      "market": "上市",
+      "isin": "TW00000409A4",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/09/02",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00410A": {
+      "name": "主動永豐科技趨勢",
+      "market": "上市",
+      "isin": "TW00000410A2",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/08/03",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00411A": {
+      "name": "主動統一前沿科技",
+      "market": "上櫃",
+      "isin": "TW00000411A0",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/08/26",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00412A": {
+      "name": "主動安聯亞半導體",
+      "market": "上市",
+      "isin": "TW00000412A8",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2026/10/13",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00413A": {
+      "name": "主動玉山關鍵科技",
+      "market": "上市",
+      "isin": "TW00000413A6",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/11/11",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00415A": {
+      "name": "主動群益核心50",
+      "market": "上市",
+      "isin": "TW00000415A1",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/10/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00416A": {
+      "name": "主動台新臺灣中小",
+      "market": "上市",
+      "isin": "TW00000416A9",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/11/03",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00417A": {
+      "full_name": "主動中信台灣聚焦證券投資信託基金",
+      "market": "上市",
+      "name": "主動中信台灣聚焦",
+      "source": "中信投信公告／經濟日報 2026-12-09（00417A 主動中信台灣聚焦，12/21–24 募集）",
+      "status": "募集 2026/12/21–24",
+      "isin_listed": false,
+      "note": "截至 2026-12-19 未列入證交所 ISIN 清單（募集／待掛牌），保留種子資料，須定期重抓核對"
+    },
+    "00418A": {
+      "name": "主動復華台灣新星",
+      "market": "上市",
+      "isin": "TW00000418A5",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2026/11/11",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00419A": {
+      "name": "主動施羅德AI台股",
+      "market": "上市",
+      "isin": "TW00000419A3",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/11/26",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00420A": {
+      "name": "主動野村亞洲科技",
+      "market": "上市",
+      "isin": "TW00000420A1",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/11/19",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00421A": {
+      "name": "主動摩根日本鑫收",
+      "market": "上市",
+      "isin": "TW00000421A9",
+      "cfi_code": "CEOILU",
+      "listed_date": "2026/12/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00422A": {
+      "name": "主動摩根歐洲鑫收",
+      "market": "上市",
+      "isin": "TW00000422A7",
+      "cfi_code": "CEOILU",
+      "listed_date": "2026/12/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00423A": {
+      "name": "主動聯博全球高息",
+      "market": "上市",
+      "isin": "TW00000423A5",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/12/10",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00425A": {
+      "name": "主動聯博未來龍頭",
+      "market": "上市",
+      "isin": "TW00000425A0",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/12/10",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00427A": {
+      "name": "匯豐PLUS台灣AI動能主動式ETF",
+      "market": "上市",
+      "isin": "TW00000427A6",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2027/01/11",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "0050": {
+      "name": "元大台灣50",
+      "market": "上市",
+      "isin": "TW0000050004",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2003/06/30",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "0051": {
+      "name": "元大中型100",
+      "market": "上市",
+      "isin": "TW0000051002",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2006/08/31",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "0052": {
+      "name": "富邦科技",
+      "market": "上市",
+      "isin": "TW0000052000",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2006/09/12",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "0053": {
+      "name": "元大科技市值",
+      "market": "上市",
+      "isin": "TW0000053008",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2007/07/16",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "0055": {
+      "name": "元大MSCI金融",
+      "market": "上市",
+      "isin": "TW0000055003",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2007/07/16",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "0056": {
+      "name": "元大高股息",
+      "market": "上市",
+      "isin": "TW0000056001",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2007/12/26",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "0057": {
+      "name": "富邦摩台",
+      "market": "上市",
+      "isin": "TW0000057009",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2008/02/27",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "0061": {
+      "name": "元大寶滬深",
+      "market": "上市",
+      "isin": "TW0000061001",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2009/08/17",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "006201": {
+      "name": "元大富櫃50",
+      "market": "上櫃",
+      "isin": "TW0000062017",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2011/01/27",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "006203": {
+      "name": "元大MSCI台灣",
+      "market": "上市",
+      "isin": "TW0000062033",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2011/05/12",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "006204": {
+      "name": "永豐臺灣加權",
+      "market": "上市",
+      "isin": "TW0000062041",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2011/09/28",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "006205": {
+      "name": "富邦上証",
+      "market": "上市",
+      "isin": "TW0000062058",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2011/09/26",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "006206": {
+      "name": "元大上證50",
+      "market": "上市",
+      "isin": "TW0000062066",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2012/05/11",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "006207": {
+      "name": "復華滬深",
+      "market": "上市",
+      "isin": "TW0000062074",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2012/06/22",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "006208": {
+      "name": "富邦台50",
+      "market": "上市",
+      "isin": "TW0000062082",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2012/07/17",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00625K": {
+      "name": "富邦上証+R",
+      "market": "上市",
+      "isin": "TW00000625K4",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2016/08/08",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00631L": {
+      "name": "元大台灣50正2",
+      "market": "上市",
+      "isin": "TW00000631L0",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2014/10/31",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00632R": {
+      "name": "元大台灣50反1",
+      "market": "上市",
+      "isin": "TW00000632R5",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2014/10/31",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00633L": {
+      "name": "富邦上証正2",
+      "market": "上市",
+      "isin": "TW00000633L6",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2014/11/25",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00634R": {
+      "name": "富邦上証反1",
+      "market": "上市",
+      "isin": "TW00000634R1",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2014/11/25",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00635U": {
+      "name": "期元大S&P黃金",
+      "market": "上市",
+      "isin": "TW00000635U2",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2015/04/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00636": {
+      "name": "國泰中國A50",
+      "market": "上市",
+      "isin": "TW0000063601",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2015/04/01",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00636K": {
+      "name": "國泰中國A50+U",
+      "market": "上市",
+      "isin": "TW00000636K1",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2017/10/24",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00637L": {
+      "name": "元大滬深300正2",
+      "market": "上市",
+      "isin": "TW00000637L7",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2015/05/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00638R": {
+      "name": "元大滬深300反1",
+      "market": "上市",
+      "isin": "TW00000638R2",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2015/05/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00639": {
+      "name": "富邦深100",
+      "market": "上市",
+      "isin": "TW0000063908",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2015/06/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00640L": {
+      "name": "富邦日本正2",
+      "market": "上市",
+      "isin": "TW00000640L1",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2015/09/10",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00641R": {
+      "name": "富邦日本反1",
+      "market": "上市",
+      "isin": "TW00000641R6",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2015/09/10",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00642U": {
+      "name": "期元大S&P石油",
+      "market": "上市",
+      "isin": "TW00000642U8",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2015/09/07",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00643": {
+      "name": "群益深証中小",
+      "market": "上市",
+      "isin": "TW0000064302",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2015/12/02",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00643K": {
+      "name": "群益深証中小+R",
+      "market": "上市",
+      "isin": "TW00000643K7",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2016/08/26",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00645": {
+      "name": "富邦日本",
+      "market": "上市",
+      "isin": "TW0000064500",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2015/11/06",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00646": {
+      "name": "元大S&P500",
+      "market": "上市",
+      "isin": "TW0000064609",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2015/12/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00647L": {
+      "name": "元大S&P500正2",
+      "market": "上市",
+      "isin": "TW00000647L6",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2015/12/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00648R": {
+      "name": "元大S&P500反1",
+      "market": "上市",
+      "isin": "TW00000648R1",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2015/12/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00650L": {
+      "name": "復華香港正2",
+      "market": "上市",
+      "isin": "TW00000650L0",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2016/01/27",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00651R": {
+      "name": "復華香港反1",
+      "market": "上市",
+      "isin": "TW00000651R5",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2016/01/27",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00652": {
+      "name": "富邦印度",
+      "market": "上市",
+      "isin": "TW0000065200",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2016/03/29",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00653L": {
+      "name": "富邦印度正2",
+      "market": "上市",
+      "isin": "TW00000653L4",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2016/03/29",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00654R": {
+      "name": "富邦印度反1",
+      "market": "上市",
+      "isin": "TW00000654R9",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2016/03/29",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00655L": {
+      "name": "國泰中國A50正2",
+      "market": "上市",
+      "isin": "TW00000655L9",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2016/03/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00656R": {
+      "name": "國泰中國A50反1",
+      "market": "上市",
+      "isin": "TW00000656R4",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2016/03/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00657": {
+      "name": "國泰日經225",
+      "market": "上市",
+      "isin": "TW0000065705",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2016/05/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00657K": {
+      "name": "國泰日經225+U",
+      "market": "上市",
+      "isin": "TW00000657K7",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2017/10/24",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00660": {
+      "name": "元大歐洲50",
+      "market": "上市",
+      "isin": "TW0000066000",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2016/07/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00661": {
+      "name": "元大日經225",
+      "market": "上市",
+      "isin": "TW0000066109",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2016/07/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00662": {
+      "name": "富邦NASDAQ",
+      "market": "上市",
+      "isin": "TW0000066208",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2016/06/24",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00663L": {
+      "name": "國泰臺灣加權正2",
+      "market": "上市",
+      "isin": "TW00000663L3",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2016/07/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00664R": {
+      "name": "國泰臺灣加權反1",
+      "market": "上市",
+      "isin": "TW00000664R8",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2016/07/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00665L": {
+      "name": "富邦恒生國企正2",
+      "market": "上市",
+      "isin": "TW00000665L8",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2016/08/05",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00666R": {
+      "name": "富邦恒生國企反1",
+      "market": "上市",
+      "isin": "TW00000666R3",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2016/08/05",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00668": {
+      "name": "國泰美國道瓊",
+      "market": "上市",
+      "isin": "TW0000066802",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2016/10/17",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00668K": {
+      "name": "國泰美國道瓊+U",
+      "market": "上市",
+      "isin": "TW00000668K4",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2017/10/24",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00669R": {
+      "name": "國泰美國道瓊反1",
+      "market": "上市",
+      "isin": "TW00000669R7",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2016/10/17",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00670L": {
+      "name": "富邦NASDAQ正2",
+      "market": "上市",
+      "isin": "TW00000670L8",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2017/02/21",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00671R": {
+      "name": "富邦NASDAQ反1",
+      "market": "上市",
+      "isin": "TW00000671R3",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2017/02/21",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00673R": {
+      "name": "期元大S&P原油反1",
+      "market": "上市",
+      "isin": "TW00000673R9",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2016/10/07",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00674R": {
+      "name": "期元大S&P黃金反1",
+      "market": "上市",
+      "isin": "TW00000674R7",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2016/10/07",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00675L": {
+      "name": "富邦臺灣加權正2",
+      "market": "上市",
+      "isin": "TW00000675L7",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2016/10/05",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00676R": {
+      "name": "富邦臺灣加權反1",
+      "market": "上市",
+      "isin": "TW00000676R2",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2016/10/05",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00678": {
+      "name": "群益那斯達克生技",
+      "market": "上市",
+      "isin": "TW0000067800",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2017/01/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00679B": {
+      "name": "元大美債20年",
+      "market": "上櫃",
+      "isin": "TW00000679B0",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2017/01/17",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00680L": {
+      "name": "元大美債20正2",
+      "market": "上市",
+      "isin": "TW00000680L7",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2017/01/17",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00681R": {
+      "name": "元大美債20反1",
+      "market": "上市",
+      "isin": "TW00000681R2",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2017/01/17",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00682U": {
+      "name": "期元大美元指數",
+      "market": "上市",
+      "isin": "TW00000682U4",
+      "cfi_code": "CEOGMU",
+      "listed_date": "2017/03/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00683L": {
+      "name": "期元大美元指正2",
+      "market": "上市",
+      "isin": "TW00000683L1",
+      "cfi_code": "CEOGMU",
+      "listed_date": "2017/03/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00684R": {
+      "name": "期元大美元指反1",
+      "market": "上市",
+      "isin": "TW00000684R6",
+      "cfi_code": "CEOGMU",
+      "listed_date": "2017/03/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00685L": {
+      "name": "群益臺灣加權正2",
+      "market": "上市",
+      "isin": "TW00000685L6",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2017/03/30",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00686R": {
+      "name": "群益臺灣加權反1",
+      "market": "上市",
+      "isin": "TW00000686R1",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2017/03/30",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00687B": {
+      "name": "國泰20年美債",
+      "market": "上櫃",
+      "isin": "TW00000687B3",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2017/04/13",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00687C": {
+      "name": "國泰20年美債+櫃U",
+      "market": "上櫃",
+      "isin": "TW00000687C1",
+      "cfi_code": "CEOGBU",
+      "listed_date": "2025/01/10",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00688L": {
+      "name": "國泰20年美債正2",
+      "market": "上市",
+      "isin": "TW00000688L0",
+      "cfi_code": "CEOGBU",
+      "listed_date": "2017/04/13",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00689R": {
+      "name": "國泰20年美債反1",
+      "market": "上市",
+      "isin": "TW00000689R5",
+      "cfi_code": "CEOGBU",
+      "listed_date": "2017/04/13",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00690": {
+      "name": "兆豐藍籌30",
+      "market": "上市",
+      "isin": "TW0000069004",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2017/03/31",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00692": {
+      "name": "富邦公司治理",
+      "market": "上市",
+      "isin": "TW0000069202",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2017/05/17",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00693U": {
+      "name": "期街口S&P黃豆",
+      "market": "上市",
+      "isin": "TW00000693U1",
+      "cfi_code": "CEOGCU",
+      "listed_date": "2017/04/25",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00694B": {
+      "name": "富邦美債1-3年",
+      "market": "上櫃",
+      "isin": "TW00000694B9",
+      "cfi_code": "CEOGBU",
+      "listed_date": "2017/06/08",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00695B": {
+      "name": "富邦美債7-10年",
+      "market": "上櫃",
+      "isin": "TW00000695B6",
+      "cfi_code": "CEOGBU",
+      "listed_date": "2017/06/08",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00696B": {
+      "name": "富邦美債20年",
+      "market": "上櫃",
+      "isin": "TW00000696B4",
+      "cfi_code": "CEOGBU",
+      "listed_date": "2017/06/08",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00697B": {
+      "name": "元大美債7-10",
+      "market": "上櫃",
+      "isin": "TW00000697B2",
+      "cfi_code": "CEOGBU",
+      "listed_date": "2017/06/23",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00700": {
+      "name": "富邦恒生國企",
+      "market": "上市",
+      "isin": "TW0000070002",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2017/07/21",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00701": {
+      "name": "國泰股利精選30",
+      "market": "上市",
+      "isin": "TW0000070101",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2017/08/17",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00702": {
+      "name": "國泰標普低波高息",
+      "market": "上市",
+      "isin": "TW0000070200",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2017/08/17",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00703": {
+      "name": "台新MSCI中國",
+      "market": "上市",
+      "isin": "TW0000070309",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2017/08/10",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00706L": {
+      "name": "期元大S&P日圓正2",
+      "market": "上市",
+      "isin": "TW00000706L0",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2017/09/01",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00707R": {
+      "name": "期元大S&P日圓反1",
+      "market": "上市",
+      "isin": "TW00000707R5",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2017/09/01",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00708L": {
+      "name": "期元大S&P黃金正2",
+      "market": "上市",
+      "isin": "TW00000708L6",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2017/09/01",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00709": {
+      "name": "富邦歐洲",
+      "market": "上市",
+      "isin": "TW0000070903",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2017/08/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00710B": {
+      "name": "復華彭博非投等債",
+      "market": "上市",
+      "isin": "TW00000710B3",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2017/08/21",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00711B": {
+      "name": "復華彭博新興債",
+      "market": "上市",
+      "isin": "TW00000711B1",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2017/08/21",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00712": {
+      "name": "復華富時不動產",
+      "market": "上市",
+      "isin": "TW0000071208",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2017/08/21",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00713": {
+      "name": "元大台灣高息低波",
+      "market": "上市",
+      "isin": "TW0000071307",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2017/09/27",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00714": {
+      "name": "群益道瓊美國地產",
+      "market": "上市",
+      "isin": "TW0000071406",
+      "cfi_code": "CEOIRU",
+      "listed_date": "2017/10/27",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00715L": {
+      "name": "期街口S&P布蘭特油正2",
+      "market": "上市",
+      "isin": "TW00000715L1",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2017/11/16",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00717": {
+      "name": "富邦美國特別股",
+      "market": "上市",
+      "isin": "TW0000071703",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2017/11/29",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00719B": {
+      "name": "元大美債1-3",
+      "market": "上櫃",
+      "isin": "TW00000719B4",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2018/02/01",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00720B": {
+      "name": "元大投資級公司債",
+      "market": "上櫃",
+      "isin": "TW00000720B2",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2018/02/01",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00722B": {
+      "name": "群益投資級電信債",
+      "market": "上櫃",
+      "isin": "TW00000722B8",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2017/12/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00723B": {
+      "name": "群益投資級科技債",
+      "market": "上櫃",
+      "isin": "TW00000723B6",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2017/12/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00724B": {
+      "name": "群益投資級金融債",
+      "market": "上櫃",
+      "isin": "TW00000724B4",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2017/12/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00725B": {
+      "name": "國泰投資級公司債",
+      "market": "上櫃",
+      "isin": "TW00000725B1",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2018/02/07",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00726B": {
+      "name": "國泰新興投等債",
+      "market": "上櫃",
+      "isin": "TW00000726B9",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2018/02/07",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00727B": {
+      "name": "國泰優選非投等債",
+      "market": "上櫃",
+      "isin": "TW00000727B7",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2018/02/07",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00728": {
+      "name": "第一金工業30",
+      "market": "上市",
+      "isin": "TW0000072800",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2018/04/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00730": {
+      "name": "富邦臺灣優質高息",
+      "market": "上市",
+      "isin": "TW0000073006",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2018/02/08",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00731": {
+      "name": "復華富時高息低波",
+      "market": "上市",
+      "isin": "TW0000073105",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2018/04/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00733": {
+      "name": "富邦臺灣中小",
+      "market": "上市",
+      "isin": "TW0000073303",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2018/05/17",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00734B": {
+      "name": "台新JPM新興債",
+      "market": "上櫃",
+      "isin": "TW00000734B3",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2018/05/24",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00735": {
+      "name": "國泰臺韓科技",
+      "market": "上市",
+      "isin": "TW0000073501",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2018/06/11",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00736": {
+      "name": "國泰新興市場",
+      "market": "上市",
+      "isin": "TW0000073600",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2018/06/11",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00737": {
+      "name": "國泰AI機器人",
+      "market": "上市",
+      "isin": "TW0000073709",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2018/06/11",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00738U": {
+      "name": "期元大道瓊白銀",
+      "market": "上市",
+      "isin": "TW00000738U4",
+      "cfi_code": "CEOGCU",
+      "listed_date": "2018/06/01",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00739": {
+      "name": "元大MSCIA股",
+      "market": "上市",
+      "isin": "TW0000073907",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2018/06/27",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00740B": {
+      "name": "富邦全球投等債",
+      "market": "上櫃",
+      "isin": "TW00000740B0",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2018/06/08",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00741B": {
+      "name": "富邦全球非投等債",
+      "market": "上櫃",
+      "isin": "TW00000741B8",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2018/06/08",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00746B": {
+      "name": "富邦A級公司債",
+      "market": "上櫃",
+      "isin": "TW00000746B7",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2018/08/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00749B": {
+      "name": "凱基新興債10+",
+      "market": "上櫃",
+      "isin": "TW00000749B1",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2018/09/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00750B": {
+      "name": "凱基科技債10+",
+      "market": "上櫃",
+      "isin": "TW00000750B9",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2018/09/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00751B": {
+      "name": "元大AAA至A公司債",
+      "market": "上櫃",
+      "isin": "TW00000751B7",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2018/10/03",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00752": {
+      "name": "中信中國50",
+      "market": "上市",
+      "isin": "TW0000075209",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2018/10/31",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00753L": {
+      "name": "中信中國50正2",
+      "market": "上市",
+      "isin": "TW00000753L2",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2018/10/31",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00754B": {
+      "name": "群益AAA-AA公司債",
+      "market": "上櫃",
+      "isin": "TW00000754B1",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2018/10/22",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00755B": {
+      "name": "群益投資級公用債",
+      "market": "上櫃",
+      "isin": "TW00000755B8",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2018/10/22",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00756B": {
+      "name": "群益投等新興公債",
+      "market": "上櫃",
+      "isin": "TW00000756B6",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2018/10/22",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00757": {
+      "name": "統一FANG+",
+      "market": "上市",
+      "isin": "TW0000075704",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2018/12/06",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00758B": {
+      "name": "復華能源債",
+      "market": "上櫃",
+      "isin": "TW00000758B2",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2018/11/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00759B": {
+      "name": "復華製藥債",
+      "market": "上櫃",
+      "isin": "TW00000759B0",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2018/11/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00760B": {
+      "name": "復華新興企業債",
+      "market": "上櫃",
+      "isin": "TW00000760B8",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2018/11/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00761B": {
+      "name": "國泰A級公司債",
+      "market": "上櫃",
+      "isin": "TW00000761B6",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2018/11/30",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00762": {
+      "name": "元大全球AI",
+      "market": "上市",
+      "isin": "TW0000076207",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2019/01/23",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00763U": {
+      "name": "期街口道瓊銅",
+      "market": "上市",
+      "isin": "TW00000763U2",
+      "cfi_code": "CEOGDU",
+      "listed_date": "2018/12/19",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00764B": {
+      "name": "群益25年美債",
+      "market": "上櫃",
+      "isin": "TW00000764B0",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2018/12/24",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00768B": {
+      "name": "復華20年美債",
+      "market": "上櫃",
+      "isin": "TW00000768B1",
+      "cfi_code": "CEOGBU",
+      "listed_date": "2019/01/28",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00770": {
+      "name": "國泰北美科技",
+      "market": "上市",
+      "isin": "TW0000077007",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2019/01/29",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00771": {
+      "name": "元大US高息特別股",
+      "market": "上市",
+      "isin": "TW0000077106",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2019/05/16",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00772B": {
+      "name": "中信高評級公司債",
+      "market": "上櫃",
+      "isin": "TW00000772B3",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2019/01/29",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00773B": {
+      "name": "中信優先金融債",
+      "market": "上櫃",
+      "isin": "TW00000773B1",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2019/01/29",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00775B": {
+      "name": "台新投等債15+",
+      "market": "上市",
+      "isin": "TW00000775B6",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/02/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00777B": {
+      "name": "凱基AAA至A公司債",
+      "market": "上櫃",
+      "isin": "TW00000777B2",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/02/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00778B": {
+      "name": "凱基金融債20+",
+      "market": "上櫃",
+      "isin": "TW00000778B0",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/02/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00779B": {
+      "name": "凱基美債25+",
+      "market": "上櫃",
+      "isin": "TW00000779B8",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/02/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00780B": {
+      "name": "國泰A級金融債",
+      "market": "上櫃",
+      "isin": "TW00000780B6",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2019/03/07",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00781B": {
+      "name": "國泰A級科技債",
+      "market": "上櫃",
+      "isin": "TW00000781B4",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2019/03/07",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00782B": {
+      "name": "國泰A級公用債",
+      "market": "上櫃",
+      "isin": "TW00000782B2",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2019/03/07",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00783": {
+      "name": "富邦中証500",
+      "market": "上市",
+      "isin": "TW0000078302",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2019/03/27",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00785B": {
+      "name": "富邦金融投等債",
+      "market": "上櫃",
+      "isin": "TW00000785B5",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/03/27",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00786B": {
+      "name": "元大10年IG銀行債",
+      "market": "上櫃",
+      "isin": "TW00000786B3",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2019/04/02",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00787B": {
+      "name": "元大10年IG醫療債",
+      "market": "上櫃",
+      "isin": "TW00000787B1",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2019/04/02",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00788B": {
+      "name": "元大10年IG電能債",
+      "market": "上櫃",
+      "isin": "TW00000788B9",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2019/04/02",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00789B": {
+      "name": "復華公司債A3",
+      "market": "上櫃",
+      "isin": "TW00000789B7",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/03/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00791B": {
+      "name": "復華信用債1-5",
+      "market": "上櫃",
+      "isin": "TW00000791B3",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/03/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00792B": {
+      "name": "群益A級公司債",
+      "market": "上櫃",
+      "isin": "TW00000792B1",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/04/03",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00795B": {
+      "name": "中信美國公債20年",
+      "market": "上櫃",
+      "isin": "TW00000795B4",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/04/11",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00799B": {
+      "name": "國泰A級醫療債",
+      "market": "上櫃",
+      "isin": "TW00000799B6",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2019/05/03",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00830": {
+      "name": "國泰費城半導體",
+      "market": "上市",
+      "isin": "TW0000083005",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2019/05/03",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00834B": {
+      "name": "第一金金融債10+",
+      "market": "上櫃",
+      "isin": "TW00000834B1",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/05/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00836B": {
+      "name": "永豐10年A公司債",
+      "market": "上櫃",
+      "isin": "TW00000836B6",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/05/22",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00838B": {
+      "name": "永豐7-10年中國債",
+      "market": "上櫃",
+      "isin": "TW00000838B2",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/06/13",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00840B": {
+      "name": "凱基IG精選15+",
+      "market": "上櫃",
+      "isin": "TW00000840B8",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/06/10",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00841B": {
+      "name": "凱基AAA-AA公司債",
+      "market": "上櫃",
+      "isin": "TW00000841B6",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/06/10",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00842B": {
+      "name": "台新美元銀行債",
+      "market": "上櫃",
+      "isin": "TW00000842B4",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/06/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00844B": {
+      "name": "台新15年IG金融債",
+      "market": "上櫃",
+      "isin": "TW00000844B0",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/07/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00845B": {
+      "name": "富邦新興投等債",
+      "market": "上櫃",
+      "isin": "TW00000845B7",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/07/16",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00846B": {
+      "name": "富邦歐洲銀行債",
+      "market": "上櫃",
+      "isin": "TW00000846B5",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/07/16",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00848B": {
+      "name": "中信新興亞洲債",
+      "market": "上櫃",
+      "isin": "TW00000848B1",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2019/07/30",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00849B": {
+      "name": "中信EM主權債0-5",
+      "market": "上櫃",
+      "isin": "TW00000849B9",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2019/07/30",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00850": {
+      "name": "元大臺灣ESG永續",
+      "market": "上市",
+      "isin": "TW0000085000",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2019/08/23",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00851": {
+      "name": "台新全球AI",
+      "market": "上市",
+      "isin": "TW0000085109",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2019/08/12",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00852L": {
+      "name": "國泰美國道瓊正2",
+      "market": "上市",
+      "isin": "TW00000852L2",
+      "cfi_code": "CEOJLU",
+      "listed_date": "2019/08/22",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00853B": {
+      "name": "統一美債10年Aa-A",
+      "market": "上櫃",
+      "isin": "TW00000853B1",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/09/04",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00856B": {
+      "name": "永豐1-3年美公債",
+      "market": "上櫃",
+      "isin": "TW00000856B4",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/09/30",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00857B": {
+      "name": "永豐20年美公債",
+      "market": "上櫃",
+      "isin": "TW00000857B2",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/09/30",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00858": {
+      "name": "永豐美國500大",
+      "market": "上櫃",
+      "isin": "TW0000085802",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2019/09/30",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00859B": {
+      "name": "群益0-1年美債",
+      "market": "上櫃",
+      "isin": "TW00000859B8",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/10/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00860B": {
+      "name": "群益1-5Y投資級債",
+      "market": "上櫃",
+      "isin": "TW00000860B6",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/10/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00861": {
+      "name": "元大全球未來通訊",
+      "market": "上市",
+      "isin": "TW0000086107",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2019/11/19",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00862B": {
+      "name": "中信投資級公司債",
+      "market": "上櫃",
+      "isin": "TW00000862B2",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/10/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00863B": {
+      "name": "中信全球電信債",
+      "market": "上櫃",
+      "isin": "TW00000863B0",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/10/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00864B": {
+      "name": "中信美國公債0-1",
+      "market": "上櫃",
+      "isin": "TW00000864B8",
+      "cfi_code": "CEOGBU",
+      "listed_date": "2019/10/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00865B": {
+      "name": "國泰US短期公債",
+      "market": "上市",
+      "isin": "TW00000865B5",
+      "cfi_code": "CEOGBU",
+      "listed_date": "2019/11/25",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00867B": {
+      "name": "台新A-BBB電信債",
+      "market": "上櫃",
+      "isin": "TW00000867B1",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2019/11/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00870B": {
+      "name": "元大15年EM主權債",
+      "market": "上櫃",
+      "isin": "TW00000870B5",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2020/01/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00875": {
+      "name": "國泰網路資安",
+      "market": "上市",
+      "isin": "TW0000087501",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2020/03/30",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00876": {
+      "name": "元大全球5G",
+      "market": "上市",
+      "isin": "TW0000087600",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2020/07/07",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00877": {
+      "name": "復華中國5G",
+      "market": "上櫃",
+      "isin": "TW0000087709",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2020/07/22",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00878": {
+      "name": "國泰永續高股息",
+      "market": "上市",
+      "isin": "TW0000087808",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2020/07/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00881": {
+      "name": "國泰台灣科技龍頭",
+      "market": "上市",
+      "isin": "TW0000088103",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2020/12/10",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00882": {
+      "name": "中信中國高股息",
+      "market": "上市",
+      "isin": "TW0000088202",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2021/02/04",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00884B": {
+      "name": "中信低碳新興債",
+      "market": "上櫃",
+      "isin": "TW00000884B6",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2021/02/04",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00885": {
+      "name": "富邦越南",
+      "market": "上市",
+      "isin": "TW0000088509",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2021/04/19",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00886": {
+      "name": "永豐美國科技",
+      "market": "上櫃",
+      "isin": "TW0000088608",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2021/03/31",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00887": {
+      "name": "永豐中國科技50大",
+      "market": "上櫃",
+      "isin": "TW0000088707",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2021/03/31",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00888": {
+      "name": "永豐台灣ESG",
+      "market": "上櫃",
+      "isin": "TW0000088806",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2021/03/31",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00890B": {
+      "name": "凱基ESGBBB債15+",
+      "market": "上櫃",
+      "isin": "TW00000890B3",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2021/05/10",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00891": {
+      "name": "中信關鍵半導體",
+      "market": "上市",
+      "isin": "TW0000089101",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2021/05/28",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00892": {
+      "name": "富邦台灣半導體",
+      "market": "上市",
+      "isin": "TW0000089200",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2021/06/10",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00893": {
+      "name": "國泰智能電動車",
+      "market": "上市",
+      "isin": "TW0000089309",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2021/07/01",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00894": {
+      "name": "中信小資高價30",
+      "market": "上市",
+      "isin": "TW0000089408",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2021/08/13",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00895": {
+      "name": "富邦未來車",
+      "market": "上市",
+      "isin": "TW0000089507",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2021/08/12",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00896": {
+      "name": "中信綠能及電動車",
+      "market": "上市",
+      "isin": "TW0000089606",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2021/09/16",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00897": {
+      "name": "富邦基因免疫生技",
+      "market": "上市",
+      "isin": "TW0000089705",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2021/10/04",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00898": {
+      "name": "國泰基因免疫革命",
+      "market": "上市",
+      "isin": "TW0000089804",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2021/11/22",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00899": {
+      "name": "FT潔淨能源",
+      "market": "上市",
+      "isin": "TW0000089903",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2022/01/21",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00900": {
+      "name": "富邦特選高股息30",
+      "market": "上市",
+      "isin": "TW0000090000",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2021/12/22",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00901": {
+      "name": "永豐智能車供應鏈",
+      "market": "上市",
+      "isin": "TW0000090109",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2021/12/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00902": {
+      "name": "中信電池及儲能",
+      "market": "上市",
+      "isin": "TW0000090208",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2022/01/25",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00903": {
+      "name": "富邦元宇宙",
+      "market": "上市",
+      "isin": "TW0000090307",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2022/01/24",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00904": {
+      "name": "台新臺灣半導體30",
+      "market": "上市",
+      "isin": "TW0000090406",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2022/03/07",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00905": {
+      "name": "FT臺灣SMART",
+      "market": "上市",
+      "isin": "TW0000090505",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2022/04/21",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00907": {
+      "name": "永豐優息存股",
+      "market": "上市",
+      "isin": "TW0000090703",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2022/05/24",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00908": {
+      "name": "富邦入息REITs+",
+      "market": "上市",
+      "isin": "TW0000090802",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2022/05/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00909": {
+      "name": "國泰數位支付服務",
+      "market": "上市",
+      "isin": "TW0000090901",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2022/07/13",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00910": {
+      "name": "第一金太空衛星",
+      "market": "上市",
+      "isin": "TW0000091008",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2022/07/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00911": {
+      "name": "兆豐洲際半導體",
+      "market": "上市",
+      "isin": "TW0000091107",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2022/06/27",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00912": {
+      "name": "中信臺灣智慧50",
+      "market": "上市",
+      "isin": "TW0000091206",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2022/06/29",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00913": {
+      "name": "兆豐台灣晶圓製造",
+      "market": "上市",
+      "isin": "TW0000091305",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2022/08/08",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00915": {
+      "name": "凱基優選高股息30",
+      "market": "上市",
+      "isin": "TW0000091503",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2022/08/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00916": {
+      "name": "國泰全球品牌50",
+      "market": "上市",
+      "isin": "TW0000091602",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2022/09/26",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00917": {
+      "name": "中信特選金融",
+      "market": "上市",
+      "isin": "TW0000091701",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2022/08/26",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00918": {
+      "name": "大華優利高填息30",
+      "market": "上市",
+      "isin": "TW0000091800",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2022/11/24",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00919": {
+      "name": "群益台灣精選高息",
+      "market": "上市",
+      "isin": "TW0000091909",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2022/10/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00920": {
+      "name": "富邦ESG綠色電力",
+      "market": "上市",
+      "isin": "TW0000092006",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2022/10/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00921": {
+      "name": "兆豐龍頭等權重",
+      "market": "上市",
+      "isin": "TW0000092105",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2023/01/13",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00922": {
+      "name": "國泰台灣領袖50",
+      "market": "上市",
+      "isin": "TW0000092204",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2023/03/27",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00923": {
+      "name": "群益台ESG低碳50",
+      "market": "上市",
+      "isin": "TW0000092303",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2023/03/08",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00924": {
+      "name": "復華S&P500成長",
+      "market": "上市",
+      "isin": "TW0000092402",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2023/04/26",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00926": {
+      "name": "凱基全球菁英55",
+      "market": "上市",
+      "isin": "TW0000092600",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2023/06/02",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00927": {
+      "name": "群益半導體收益",
+      "market": "上市",
+      "isin": "TW0000092709",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2023/06/06",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00928": {
+      "name": "中信上櫃ESG30",
+      "market": "上櫃",
+      "isin": "TW0000092808",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2023/05/24",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00929": {
+      "name": "復華台灣科技優息",
+      "market": "上市",
+      "isin": "TW0000092907",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2023/06/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00930": {
+      "name": "永豐ESG低碳高息",
+      "market": "上市",
+      "isin": "TW0000093004",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2023/07/13",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00931B": {
+      "name": "統一美債20年",
+      "market": "上櫃",
+      "isin": "TW00000931B5",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2023/08/07",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00932": {
+      "name": "兆豐永續高息等權",
+      "market": "上市",
+      "isin": "TW0000093202",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2023/09/01",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00933B": {
+      "name": "國泰10Y+金融債",
+      "market": "上櫃",
+      "isin": "TW00000933B1",
+      "cfi_code": "CEOJBU",
+      "listed_date": "2023/10/19",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00934": {
+      "name": "中信成長高股息",
+      "market": "上市",
+      "isin": "TW0000093400",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2023/11/01",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00935": {
+      "name": "野村臺灣新科技50",
+      "market": "上市",
+      "isin": "TW0000093509",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2023/11/01",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00936": {
+      "name": "台新永續高息中小",
+      "market": "上市",
+      "isin": "TW0000093608",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2023/11/08",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00937B": {
+      "name": "群益ESG投等債20+",
+      "market": "上櫃",
+      "isin": "TW00000937B2",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2023/12/05",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00938": {
+      "name": "凱基優選30",
+      "market": "上市",
+      "isin": "TW0000093806",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/10/23",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00939": {
+      "name": "統一台灣高息動能",
+      "market": "上市",
+      "isin": "TW0000093905",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/03/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00940": {
+      "name": "元大台灣價值高息",
+      "market": "上市",
+      "isin": "TW0000094002",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/04/01",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00941": {
+      "name": "中信上游半導體",
+      "market": "上市",
+      "isin": "TW0000094101",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/03/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00942B": {
+      "name": "台新美A公司債20+",
+      "market": "上櫃",
+      "isin": "TW00000942B2",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2024/04/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00943": {
+      "name": "兆豐電子高息等權",
+      "market": "上市",
+      "isin": "TW0000094309",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2024/05/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00944": {
+      "name": "野村趨勢動能高息",
+      "market": "上市",
+      "isin": "TW0000094408",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/05/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00945B": {
+      "name": "凱基美國非投等債",
+      "market": "上市",
+      "isin": "TW00000945B5",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2024/05/02",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00946": {
+      "name": "群益科技高息成長",
+      "market": "上市",
+      "isin": "TW0000094606",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/05/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00947": {
+      "name": "台新臺灣IC設計",
+      "market": "上市",
+      "isin": "TW0000094705",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/06/12",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00948B": {
+      "name": "中信優息投資級債",
+      "market": "上櫃",
+      "isin": "TW00000948B9",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2024/06/12",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00949": {
+      "name": "復華日本龍頭",
+      "market": "上市",
+      "isin": "TW0000094903",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/07/01",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00950B": {
+      "name": "凱基A級公司債",
+      "market": "上櫃",
+      "isin": "TW00000950B5",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2024/07/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00951": {
+      "name": "台新日本半導體",
+      "market": "上市",
+      "isin": "TW0000095108",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/07/25",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00952": {
+      "name": "凱基台灣AI50",
+      "market": "上市",
+      "isin": "TW0000095207",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/09/05",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00953B": {
+      "name": "群益優選非投等債",
+      "market": "上市",
+      "isin": "TW00000953B9",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2024/08/21",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00954": {
+      "name": "中信日本半導體",
+      "market": "上市",
+      "isin": "TW0000095405",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/08/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00955": {
+      "name": "中信日本商社",
+      "market": "上櫃",
+      "isin": "TW0000095504",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/08/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00956": {
+      "name": "中信日經高股息",
+      "market": "上市",
+      "isin": "TW0000095603",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/08/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00957B": {
+      "name": "兆豐US優選投等債",
+      "market": "上櫃",
+      "isin": "TW00000957B0",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2024/09/10",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00958B": {
+      "name": "永豐ESG銀行債15+",
+      "market": "上櫃",
+      "isin": "TW00000958B8",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2024/09/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00959B": {
+      "name": "大華投等美債15Y+",
+      "market": "上櫃",
+      "isin": "TW00000959B6",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2024/08/28",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00960": {
+      "name": "野村全球航運龍頭",
+      "market": "上市",
+      "isin": "TW0000096007",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/09/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00961": {
+      "name": "FT臺灣永續高息",
+      "market": "上市",
+      "isin": "TW0000096106",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/10/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00962": {
+      "name": "台新AI優息動能",
+      "market": "上市",
+      "isin": "TW0000096205",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/12/06",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00963": {
+      "name": "中信全球高股息",
+      "market": "上市",
+      "isin": "TW0000096304",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/11/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00964": {
+      "name": "中信亞太高股息",
+      "market": "上市",
+      "isin": "TW0000096403",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/11/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00965": {
+      "name": "元大航太防衛科技",
+      "market": "上市",
+      "isin": "TW0000096502",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2024/11/26",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00966B": {
+      "name": "統一ESG投等債15+",
+      "market": "上櫃",
+      "isin": "TW00000966B1",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2024/12/16",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00967B": {
+      "name": "元大優息美債",
+      "market": "上櫃",
+      "isin": "TW00000967B9",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2024/12/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00968B": {
+      "name": "元大優息投等債",
+      "market": "上櫃",
+      "isin": "TW00000968B7",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2024/12/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00969B": {
+      "name": "元大零息超長美債",
+      "market": "上櫃",
+      "isin": "TW00000969B5",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2024/12/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00970B": {
+      "name": "台新BBB投等債20+",
+      "market": "上櫃",
+      "isin": "TW00000970B3",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2024/12/17",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00971": {
+      "name": "野村美國研發龍頭",
+      "market": "上市",
+      "isin": "TW0000097104",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/01/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00972": {
+      "name": "野村日本動能高息",
+      "market": "上市",
+      "isin": "TW0000097203",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/01/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009800": {
+      "name": "中信NASDAQ",
+      "market": "上市",
+      "isin": "TW0000098003",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/02/11",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009801": {
+      "name": "中信美國創新科技",
+      "market": "上市",
+      "isin": "TW0000098011",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/02/11",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009802": {
+      "name": "富邦旗艦50",
+      "market": "上市",
+      "isin": "TW0000098029",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/03/19",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009803": {
+      "name": "玉山市值動能50",
+      "market": "上市",
+      "isin": "TW0000098037",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/03/13",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009804": {
+      "name": "聯邦台精彩50",
+      "market": "上市",
+      "isin": "TW0000098045",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/04/16",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009805": {
+      "name": "台新美國電力基建",
+      "market": "上市",
+      "isin": "TW0000098052",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/05/13",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009806": {
+      "name": "台新標普500",
+      "market": "上櫃",
+      "isin": "TW0000098060",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/05/28",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009807": {
+      "name": "台新標普科技精選",
+      "market": "上櫃",
+      "isin": "TW0000098078",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/05/28",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009808": {
+      "name": "華南永昌優選50",
+      "market": "上市",
+      "isin": "TW0000098086",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2025/05/16",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009809": {
+      "name": "富邦淨零ESG50",
+      "market": "上市",
+      "isin": "TW0000098094",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/10/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00980A": {
+      "name": "主動野村臺灣優選",
+      "market": "上市",
+      "isin": "TW00000980A4",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/05/05",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00980B": {
+      "name": "台新特選IG債10+",
+      "market": "上櫃",
+      "isin": "TW00000980B2",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2025/01/22",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00980D": {
+      "name": "主動聯博投等入息",
+      "market": "上櫃",
+      "isin": "TW00000980D8",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2025/08/04",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00980T": {
+      "name": "平衡凱基美國TOP",
+      "market": "上櫃",
+      "isin": "TW00000980T4",
+      "cfi_code": "CEOJLU",
+      "listed_date": "2025/08/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009810": {
+      "name": "玉山全球藍籌100",
+      "market": "上市",
+      "isin": "TW0000098102",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/07/16",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009811": {
+      "name": "統一美國50",
+      "market": "上市",
+      "isin": "TW0000098110",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/07/29",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009812": {
+      "name": "野村日本東證",
+      "market": "上市",
+      "isin": "TW0000098128",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2025/09/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009813": {
+      "name": "貝萊德標普卓越50",
+      "market": "上市",
+      "isin": "TW0000098136",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/10/20",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009814": {
+      "name": "富邦標普500",
+      "market": "上櫃",
+      "isin": "TW0000098144",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/12/19",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009815": {
+      "name": "大華美國MAG7+",
+      "market": "上櫃",
+      "isin": "TW0000098151",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/01/26",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009816": {
+      "name": "凱基台灣TOP50",
+      "market": "上市",
+      "isin": "TW0000098169",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/02/03",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009817": {
+      "name": "國泰日本不動產",
+      "market": "上市",
+      "isin": "TW0000098177",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2026/02/06",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009818": {
+      "name": "華南永昌NASDAQxT",
+      "market": "上市",
+      "isin": "TW0000098185",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2026/03/23",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009819": {
+      "name": "中信數據及電力",
+      "market": "上市",
+      "isin": "TW0000098193",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/04/23",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00981A": {
+      "name": "主動統一台股增長",
+      "market": "上市",
+      "isin": "TW00000981A2",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/05/27",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00981B": {
+      "name": "第一金優選非投債",
+      "market": "上櫃",
+      "isin": "TW00000981B0",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2025/03/10",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00981D": {
+      "name": "主動中信非投等債",
+      "market": "上櫃",
+      "isin": "TW00000981D6",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2025/09/16",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00981T": {
+      "name": "平衡凱基雙核收息",
+      "market": "上市",
+      "isin": "TW00000981T2",
+      "cfi_code": "CEOJLU",
+      "listed_date": "2025/09/24",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009820": {
+      "name": "元大納斯達克精選",
+      "market": "上市",
+      "isin": "TW0000098201",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/04/23",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009821": {
+      "name": "野村稀土關鍵資源",
+      "market": "上市",
+      "isin": "TW0000098219",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2026/06/17",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009822": {
+      "name": "華南永昌未來金融",
+      "market": "上櫃",
+      "isin": "TW0000098227",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2026/06/03",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009823": {
+      "name": "群益S&P500",
+      "market": "上櫃",
+      "isin": "TW0000098235",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/06/25",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009824": {
+      "name": "群益美國科技巨頭",
+      "market": "上市",
+      "isin": "TW0000098243",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/06/25",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009825": {
+      "name": "聯邦美國金融創新",
+      "market": "上櫃",
+      "isin": "TW0000098250",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/07/17",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009826": {
+      "name": "貝萊德世界股票",
+      "market": "上市",
+      "isin": "TW0000098268",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2026/08/03",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009827": {
+      "name": "玉山未來全球算力",
+      "market": "上市",
+      "isin": "TW0000098276",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/09/02",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009828": {
+      "name": "中信台日韓PCB",
+      "market": "上市",
+      "isin": "TW0000098284",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2026/09/02",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009829": {
+      "name": "大華韓國KOSPI50",
+      "market": "上市",
+      "isin": "TW0000098292",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/08/21",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00982A": {
+      "name": "主動群益台灣強棒",
+      "market": "上市",
+      "isin": "TW00000982A0",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/05/22",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00982B": {
+      "name": "FT投資級債20+",
+      "market": "上櫃",
+      "isin": "TW00000982B8",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2025/04/28",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00982D": {
+      "name": "主動富邦動態入息",
+      "market": "上市",
+      "isin": "TW00000982D4",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2025/10/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00982T": {
+      "name": "平衡兆豐台美動能",
+      "market": "上市",
+      "isin": "TW00000982T0",
+      "cfi_code": "CEOJLU",
+      "listed_date": "2025/12/26",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009830": {
+      "name": "中信金屬及礦業",
+      "market": "上市",
+      "isin": "TW0000098300",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2026/12/10",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009831": {
+      "name": "FT核心AI電力算力",
+      "market": "上市",
+      "isin": "TW0000098318",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2026/10/29",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009832": {
+      "name": "兆豐美國黃金",
+      "market": "上市",
+      "isin": "TW0000098326",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/10/29",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009833": {
+      "name": "野村韓國科技30",
+      "market": "上市",
+      "isin": "TW0000098334",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/11/19",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009834": {
+      "name": "貝萊德世界黃金",
+      "market": "上市",
+      "isin": "TW0000098342",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2026/12/01",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009835": {
+      "name": "貝萊德世界礦業",
+      "market": "上市",
+      "isin": "TW0000098359",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2026/12/01",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "009836": {
+      "name": "華南永昌娛樂科技",
+      "market": "上市",
+      "isin": "TW0000098367",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2026/12/23",
+      "isin_listed": true,
+      "source": "華南永昌投信公開說明書／stockbuddyletter 2026-12-09 核對（009836 華南永昌娛樂科技，追蹤彭博TIP全球娛樂科技優選指數）",
+      "full_name": "華南永昌全球娛樂科技優選ETF證券投資信託基金",
+      "status": "募集 2026/12/1–7，預計 2026/12/23 掛牌"
+    },
+    "009837": {
+      "full_name": "台新日本AI機器人ETF證券投資信託基金",
+      "market": "上市",
+      "name": "台新日本AI機器人",
+      "source": "台新投信／StockFeel 股感 2026-12-14（009837 台新日本AI機器人ETF，追蹤彭博TIP日本AI機器人科技精選指數）",
+      "status": "募集 2026/12/14–18，預計 2027/1 掛牌",
+      "isin_listed": false,
+      "note": "截至 2026-12-19 未列入證交所 ISIN 清單（募集／待掛牌），保留種子資料，須定期重抓核對"
+    },
+    "009838": {
+      "full_name": "第一金全球加密科技ETF證券投資信託基金",
+      "market": "上櫃",
+      "name": "第一金全球加密科技",
+      "source": "第一金投信／經濟日報 2026-12-14（009838 第一金全球加密科技ETF，追蹤 NYSE TIP 全球加密科技指數）",
+      "status": "募集 2026/12/9–17（延長）",
+      "isin_listed": false,
+      "note": "截至 2026-12-19 未列入證交所 ISIN 清單（募集／待掛牌），保留種子資料，須定期重抓核對"
+    },
+    "00983A": {
+      "name": "主動中信ARK創新",
+      "market": "上市",
+      "isin": "TW00000983A8",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/06/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00983B": {
+      "name": "大華優利美公債20",
+      "market": "上櫃",
+      "isin": "TW00000983B6",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2025/05/13",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00983D": {
+      "name": "主動富邦複合收益",
+      "market": "上市",
+      "isin": "TW00000983D2",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2025/10/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00984A": {
+      "name": "主動安聯台灣高息",
+      "market": "上市",
+      "isin": "TW00000984A6",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/07/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00984B": {
+      "name": "大華優利美A債15",
+      "market": "上櫃",
+      "isin": "TW00000984B4",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2025/05/13",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00984D": {
+      "name": "主動聯博全球非投",
+      "market": "上市",
+      "isin": "TW00000984D0",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2026/02/04",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00985A": {
+      "name": "主動野村台灣50",
+      "market": "上市",
+      "isin": "TW00000985A3",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/07/21",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00985B": {
+      "name": "群益ESG投等債0-5",
+      "market": "上市",
+      "isin": "TW00000985B1",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2025/09/11",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00985D": {
+      "name": "主動貝萊德優投等",
+      "market": "上櫃",
+      "isin": "TW00000985D7",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2026/03/30",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00986A": {
+      "name": "主動台新龍頭成長",
+      "market": "上市",
+      "isin": "TW00000986A1",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/08/27",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00986D": {
+      "name": "主動復華金融債息",
+      "market": "上櫃",
+      "isin": "TW00000986D5",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2026/04/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00987A": {
+      "name": "主動台新優勢成長",
+      "market": "上市",
+      "isin": "TW00000987A9",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/12/30",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00987B": {
+      "name": "野村10+澳洲公債",
+      "market": "上櫃",
+      "isin": "TW00000987B7",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2026/01/22",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00987D": {
+      "name": "主動統一美債量化",
+      "market": "上櫃",
+      "isin": "TW00000987D3",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2026/08/26",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00988A": {
+      "name": "主動統一全球創新",
+      "market": "上市",
+      "isin": "TW00000988A7",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/11/05",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00988B": {
+      "name": "玉山嚴選非投債",
+      "market": "上櫃",
+      "isin": "TW00000988B5",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2026/03/25",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00989A": {
+      "name": "主動摩根美國科技",
+      "market": "上市",
+      "isin": "TW00000989A5",
+      "cfi_code": "CEOJEU",
+      "listed_date": "2025/10/22",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00989B": {
+      "name": "台新美國非投等債",
+      "market": "上櫃",
+      "isin": "TW00000989B3",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2026/03/31",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00990A": {
+      "name": "主動元大AI新經濟",
+      "market": "上市",
+      "isin": "TW00000990A3",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2025/12/22",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00990B": {
+      "name": "國泰收益非投等債",
+      "market": "上櫃",
+      "isin": "TW00000990B1",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2026/07/09",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00991A": {
+      "name": "主動復華未來50",
+      "market": "上市",
+      "isin": "TW00000991A1",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/12/18",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00991B": {
+      "name": "貝萊德A級公司債",
+      "market": "上市",
+      "isin": "TW00000991B9",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2026/08/03",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00992A": {
+      "name": "主動群益科技創新",
+      "market": "上市",
+      "isin": "TW00000992A9",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2025/12/30",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00992B": {
+      "name": "街口優息非投債",
+      "market": "上櫃",
+      "isin": "TW00000992B7",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2026/10/08",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00993A": {
+      "name": "主動安聯台灣",
+      "market": "上市",
+      "isin": "TW00000993A7",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/02/03",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00993B": {
+      "name": "匯理A級公司債",
+      "market": "上櫃",
+      "isin": "TW00000993B5",
+      "cfi_code": "CEOIBU",
+      "listed_date": "2026/12/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00994A": {
+      "name": "主動第一金台股優",
+      "market": "上市",
+      "isin": "TW00000994A5",
+      "cfi_code": "CEOGEU",
+      "listed_date": "2026/01/07",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00995A": {
+      "name": "主動中信台灣卓越",
+      "market": "上市",
+      "isin": "TW00000995A2",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/01/22",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00996A": {
+      "name": "主動兆豐台灣豐收",
+      "market": "上市",
+      "isin": "TW00000996A0",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/03/25",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00997A": {
+      "name": "主動群益美國增長",
+      "market": "上市",
+      "isin": "TW00000997A8",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/04/14",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00998A": {
+      "name": "主動復華金融股息",
+      "market": "上櫃",
+      "isin": "TW00000998A6",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/04/15",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    },
+    "00999A": {
+      "name": "主動野村臺灣高息",
+      "market": "上市",
+      "isin": "TW00000999A4",
+      "cfi_code": "CEOIEU",
+      "listed_date": "2026/05/05",
+      "isin_listed": true,
+      "source": "TWSE ISIN（isin.twse.com.tw）"
+    }
+  },
+  "counts": {
+    "total": 381,
+    "listed": 259,
+    "otc": 119,
+    "seed_preserved": 3,
+    "seed_merged": 1
+  },
+  "discrepancies": [],
+  "fetched_at": "2026-12-19T09:44:15+08:00",
+  "note": "「聚惠」為 Gemini 誤寫，正確為「聚焦」。",
+  "page_stats": {
+    "上市": {
+      "data_rows": 43636,
+      "etf_rows": 259,
+      "discrepancies": 0
+    },
+    "上櫃": {
+      "data_rows": 14083,
+      "etf_rows": 119,
+      "discrepancies": 0
+    }
+  },
+  "sources": {
+    "listed": "https://isin.twse.com.tw/isin/C_public.jsp?strMode=2",
+    "otc": "https://isin.twse.com.tw/isin/C_public.jsp?strMode=4"
+  },
+  "updated": "2026-12-19",
+  "version": "2.0.0"
+}
