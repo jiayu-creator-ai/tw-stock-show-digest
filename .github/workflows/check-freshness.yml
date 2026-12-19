@@ -1,0 +1,78 @@
+# 新鮮度看門狗（A-stage）：每週檢查最新摘要是否停滯。
+#
+# 為何需要：每日流程若靜默停擺（例如排程被 60 天規則停用、或偵測長期
+# 失敗），不會留下失敗紀錄；本流程每週一看最新摘要的時間戳，超過 12 天
+# 未更新就開 issue 告警並提交一次 heartbeat（重置 60 天時鐘）。
+# 為何是 12 天：台股最長休市為農曆春節，約 5 個交易日＋前後週末，
+# 最長約 9 天無新集數；12 天可避開春節誤報，又能及時發現停擺。
+# 告警 issue 標題含日期去重；heartbeat 內容只有時間戳，無任何資料。
+
+name: Check Freshness
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  freshness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: 取出儲存庫
+        uses: actions/checkout@v4
+
+      - name: 檢查最新摘要新鮮度
+        id: check
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          latest = Path("data/latest.json")
+          stale = True
+          age_days = None
+          if latest.exists():
+              try:
+                  d = json.loads(latest.read_text(encoding="utf-8"))
+                  gen = datetime.strptime(d["generated_at_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+                  age_days = (datetime.now(timezone.utc) - gen).days
+                  stale = age_days > 12
+              except (KeyError, ValueError, json.JSONDecodeError):
+                  stale = True
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"stale={'true' if stale else 'false'}\n")
+              f.write(f"age_days={age_days if age_days is not None else -1}\n")
+          print(f"最新摘要天數：{age_days}，是否停滯：{stale}")
+          EOF
+
+      - name: 停滯告警（開 issue）
+        if: steps.check.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATE_TW=$(TZ=Asia/Taipei date +%F)
+          TITLE="摘要停滯 $DATE_TW 超過 12 天未更新"
+          if gh issue list --state open --search "摘要停滯 in:title" --json title --jq '.[].title' | grep -qx "$TITLE"; then
+            echo "停滯告警 issue 已存在，不重複開。"
+          else
+            gh issue create --title "$TITLE" --body "最新摘要已 ${{ steps.check.outputs.age_days }} 天未更新（門檻 12 天）。
+          可能原因：每日排程被 60 天規則停用、YouTube 擷取長期失敗、Gemini 金鑰失效。
+          請到 Actions 檢查 Daily Digest 最近執行紀錄：${{ github.server_url }}/${{ github.repository }}/actions/workflows/daily-digest.yml"
+            echo "已開停滯告警 issue。"
+          fi
+
+      - name: 提交 heartbeat（重置 60 天時鐘）
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p data
+          printf '看門狗檢查時間（UTC）：%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > data/heartbeat.md
+          git add data/heartbeat.md
+          git diff --cached --quiet || git commit -m "chore: watchdog heartbeat $(date -u +%F)"
+          git push
