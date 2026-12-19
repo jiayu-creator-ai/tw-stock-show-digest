@@ -42,7 +42,11 @@ def log(msg):
 
 
 def _ytdlp():
-    here = Path(sys.executable).resolve().parent / "yt-dlp"
+    # sys.executable 是 venv/bin/python；不可 .resolve()：venv 的 python
+    # 是指向系統 python 的 symlink，resolve 後 parent 變成 /usr/bin，
+    # 找不到 venv/bin/yt-dlp，fallback 的裸 'yt-dlp' 也不在 PATH 上。
+    # 2026-12-19 首次手動執行即因此在偵測步驟失敗（FileNotFoundError）。
+    here = Path(sys.executable).parent / "yt-dlp"
     if here.exists():
         return str(here)
     return "yt-dlp"
