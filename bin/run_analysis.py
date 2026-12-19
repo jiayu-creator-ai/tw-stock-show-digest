@@ -152,7 +152,8 @@ def fmt_mmss(s):
 
 def fetch_metadata(url, out_json):
     """yt-dlp --dump-json（不下載媒體）。"""
-    r = run([YTDLP, "--force-ipv4", "--dump-json", "--no-playlist", url],
+    r = run([YTDLP, "--force-ipv4"] + ytdlp_impersonate_args()
+            + ["--dump-json", "--no-playlist", url],
             timeout=180)
     if r.returncode != 0:
         raise SystemExit(f"yt-dlp 中繼資料失敗：{r.stderr[-800:]}")
@@ -249,7 +250,7 @@ sys.path.insert(0, str(BIN))
 from pipeline_lib import (parse_gemini_raw, video_id_from_url as _pl_vid,  # noqa: E402
                           evidence_path, resolve_evidence_file,
                           download_video, persist_run_dir,
-                          compute_trading_reference)
+                          compute_trading_reference, ytdlp_impersonate_args)
 from report_builder import (build_html, build_structured,  # noqa: E402
                             compose_quick_read_generic, fmt_time,
                             frame_to_jpeg_b64, viewpoint_for)
