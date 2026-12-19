@@ -3,6 +3,6 @@
   "outcome": "failed",
   "video_id": "nfd4CrpRGjw",
   "video_title": "【理財達人秀】美光沒拆彈 記憶體套牢重演？外資抄底PCB 盧特尼克挺輝達槓台廠？投信剛買高息 大戶隱藏新歡！｜李兆華、鍾國忠、黃豐凱、高憲容2026.12.18【電視完整版】",
-  "reason": "run #11 管線執行中自架 runner 因 VM 換機斷線（2026-12-19 22:02），摘要未產出；先前 staging 誤推的舊 status.json 已更正",
-  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/50495880675"
+  "reason": "上傳日 20261218 在接受窗口內、片長 2931 秒且未處理過",
+  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/50499526524"
 }
