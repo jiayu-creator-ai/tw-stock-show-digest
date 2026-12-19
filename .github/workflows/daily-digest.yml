@@ -39,7 +39,10 @@ concurrency:
 
 jobs:
   digest:
-    runs-on: ubuntu-24.04
+    # 2026-12-19 改為自架 runner（videoai-vm，本機 VM）：GitHub 共用機房 IP 被
+    # YouTube 擋（run #4–#6、#8），本機 IP 乾淨可下載。改回 ubuntu-24.04 即回到
+    # 機房路線（備援）。runner 以 ghrunner 帳號常駐服務執行。
+    runs-on: self-hosted
     timeout-minutes: 300
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -64,7 +67,10 @@ jobs:
 
       - name: 啟動 PO Token 供應器（解 YouTube BotGuard 挑戰）
         run: |
-          docker run -d --name pot-provider -p 4416:4416 --init brainicism/bgutil-ytdlp-pot-provider:2.0.2
+          # 自架 runner 無 docker，改用預裝在 /home/ghrunner/pot-provider/server
+          # 的 Node 供應器（2.0.2，已建置，/ping 可驗證）。結束時由最後一步停止。
+          nohup node /home/ghrunner/pot-provider/server/build/main.js --port 4416 > "$RUNNER_TEMP/pot-server.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/pot-server.pid"
           for i in $(seq 1 12); do
             if curl -sf http://127.0.0.1:4416/ping >/dev/null 2>&1; then
               echo "PO Token 供應器就緒（約 $((i * 5))s）"
@@ -76,7 +82,9 @@ jobs:
           echo "::warning::PO Token 供應器未就緒，yt-dlp 將在無 PO Token 下繼續（與目前行為相同）"
 
       - name: 安裝系統依賴
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+        # videoai-vm 已預裝 ffmpeg（8.1.2），ghrunner 無 sudo，故只在缺失時才安裝；
+        # GitHub 機房 runner 無預裝，走 sudo 安裝分支。
+        run: command -v ffmpeg >/dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
 
       - name: 建立 venv 並安裝依賴
         run: |
@@ -206,4 +214,12 @@ jobs:
           執行紀錄：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           請檢查執行紀錄；常見原因：YouTube 擷取 403（隔一段時間手動重跑）、Gemini 503／429（額度或容量）、GEMINI_API_KEY 未設定或失效。"
             echo "已開告警 issue。"
+          fi
+
+      - name: 停止 PO Token 供應器
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/pot-server.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/pot-server.pid")" 2>/dev/null || true
+            echo "PO Token 供應器已停止"
           fi
