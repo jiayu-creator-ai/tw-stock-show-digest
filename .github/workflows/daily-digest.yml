@@ -57,6 +57,24 @@ jobs:
           fi
           echo "GEMINI_API_KEY 已設定（值不會印出）。"
 
+      - name: 安裝 Deno（yt-dlp 的 JavaScript runtime）
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: 啟動 PO Token 供應器（解 YouTube BotGuard 挑戰）
+        run: |
+          docker run -d --name pot-provider -p 4416:4416 --init brainicism/bgutil-ytdlp-pot-provider:2.0.2
+          for i in $(seq 1 12); do
+            if curl -sf http://127.0.0.1:4416/ping >/dev/null 2>&1; then
+              echo "PO Token 供應器就緒（約 $((i * 5))s）"
+              curl -s http://127.0.0.1:4416/ping | head -c 300; echo
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::warning::PO Token 供應器未就緒，yt-dlp 將在無 PO Token 下繼續（與目前行為相同）"
+
       - name: 安裝系統依賴
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
