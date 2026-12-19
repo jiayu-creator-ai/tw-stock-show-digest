@@ -2,9 +2,9 @@
 #
 # 觸發：週一至週五 15:00 UTC＝23:00 台北時間（GitHub cron 一律用 UTC）。
 # 為何選 23:00：節目晚間播出，YouTube 完整版通常於 21:00–22:00 上傳，
-# 23:00 執行留有緩衝；若上傳逾時，偵測窗口含昨天（見 detect_new_video.py），
-# 隔天會補上，不會漏集。休市日無新片為正常跳過，非失敗。
-# 手動觸發（workflow_dispatch）可指定影片網址做測試。
+# 23:00 執行留有緩衝；若上傳逾時，偵測窗口含前一個開市日（見 detect_new_video.py），
+# 隔天會補上，不會漏集。休市日抓前一個開市日的節目；無新片為正常跳過，非失敗。
+# 手動觸發（workflow_dispatch）可指定影片網址做測試，或關閉防呆重跑同一集。
 # 排程只在預設分支（main）生效；公開儲存庫 60 天無活動會靜默停用排程，
 # 本流程每天提交 data/status.json（有產出或跳過皆提交），活動不斷，時鐘歸零。
 #
@@ -23,6 +23,11 @@ on:
         description: "手動指定 YouTube 影片網址（測試用；空白則自動偵測最新一集）"
         required: false
         default: ""
+      allow_reprocess:
+        description: "關閉防呆，允許重複產製同一集數（測試階段用；預設關閉＝防呆開啟）"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -69,7 +74,11 @@ jobs:
           if [ -n "${{ inputs.video_url }}" ]; then
             venv/bin/python bin/detect_new_video.py --force-url "${{ inputs.video_url }}" --out detect.json
           else
-            venv/bin/python bin/detect_new_video.py --out detect.json
+            FLAGS=""
+            if [ "${{ inputs.allow_reprocess }}" = "true" ]; then
+              FLAGS="--allow-reprocess"
+            fi
+            venv/bin/python bin/detect_new_video.py $FLAGS --out detect.json
           fi
           python3 - <<'EOF'
           import json, os
