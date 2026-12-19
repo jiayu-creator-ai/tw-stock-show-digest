@@ -3,6 +3,6 @@
   "outcome": "skipped",
   "video_id": "",
   "video_title": "",
-  "reason": "偵測步驟未產出 detect.json",
-  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/50465522945"
+  "reason": "最新影片 y3EX7bQhu5o（上傳日 ）不在接受窗口 ['20261218', '20261219'] 內，跳過（休市日無新片為正常跳過）",
+  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/50466545120"
 }
