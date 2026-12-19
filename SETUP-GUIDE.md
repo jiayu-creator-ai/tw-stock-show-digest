@@ -46,7 +46,9 @@
    - Expiration：選 30 天（用完就失效，安全）
    - Repository access：選「Only select repositories」，勾選
      `tw-stock-show-digest`
-   - Permissions：找到 Contents，設為「Read and write」，其他不用動
+   - Permissions：找到 Contents，設為「Read and write」；再找到 Workflows，
+     也設為「Read and write」（流程檔案放在 `.github/workflows/`，沒有
+     Workflows 權限會被 GitHub 拒絕），其他不用動
    - 點 Generate token，複製那串以 `github_pat_` 開頭的 token（只顯示一次，
      存進密碼管理工具，**不要貼到對話裡，也不要給子瑜**）。
 2. 在電腦終端機執行：
