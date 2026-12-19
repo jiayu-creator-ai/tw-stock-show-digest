@@ -111,6 +111,22 @@ def _ytdlp():
     return "yt-dlp"
 
 
+def _impersonate_args():
+    """--impersonate chrome（curl_cffi 已裝時才回傳，否則回 []，行為不變）。
+
+    與 pipeline_lib.ytdlp_impersonate_args 相同邏輯；本檔為獨立程式不 import
+    pipeline_lib，故自帶一份。2026-12-19 GitHub runner 下載被 YouTube 403 擋
+    而補（TLS 指紋偽裝成 Chrome）＋ PO Token 供應器＋ Deno。
+    """
+    try:
+        import importlib.util
+        if importlib.util.find_spec("curl_cffi") is not None:
+            return ["--impersonate", "chrome"]
+    except Exception:
+        pass
+    return []
+
+
 def _run(argv, timeout=180):
     return subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
 
@@ -124,8 +140,9 @@ def fetch_playlist(playlist_id):
     url = f"https://www.youtube.com/playlist?list={playlist_id}"
     last_err = ""
     for n in range(1, 4):
-        r = _run([_ytdlp(), "--force-ipv4", "--flat-playlist",
-                  "--dump-single-json", "--playlist-end", str(PLAYLIST_END), url])
+        r = _run([_ytdlp(), "--force-ipv4"] + _impersonate_args()
+                 + ["--flat-playlist",
+                    "--dump-single-json", "--playlist-end", str(PLAYLIST_END), url])
         if r.returncode == 0:
             try:
                 return json.loads(r.stdout)
@@ -178,7 +195,8 @@ def fetch_video_meta(video_id):
     須有其他來源（RSS）或接受缺失。
     """
     url = f"https://www.youtube.com/watch?v={video_id}"
-    r = _run([_ytdlp(), "--force-ipv4", "--dump-json", "--no-playlist", url])
+    r = _run([_ytdlp(), "--force-ipv4"] + _impersonate_args()
+             + ["--dump-json", "--no-playlist", url])
     if r.returncode != 0:
         return None
     try:
