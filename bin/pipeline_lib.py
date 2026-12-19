@@ -1544,7 +1544,7 @@ def _dump_json_with_retry(ytdlp, url, timeout=180, log=None):
 
 def download_video(ytdlp, url, out_path, log=None, max_attempts=5,
                    delays=DOWNLOAD_RETRY_DELAYS,
-                   min_bytes=DOWNLOAD_MIN_BYTES, download_timeout=900,
+                   min_bytes=DOWNLOAD_MIN_BYTES, download_timeout=1800,
                    test_slice=None):
     """下載影片（S4 G2）：先探測格式，再依偏好順序嘗試，每次失敗遇可重試
     錯誤（403/429/503）時退避重試（間隔遞增，總等待 < 10 分鐘）。
