@@ -94,6 +94,11 @@ jobs:
           venv/bin/python -c "import faster_whisper, rapidocr_onnxruntime; print('依賴就緒')"
           venv/bin/yt-dlp --version
 
+      - name: 合併 egress 代理 CA（避免憑證驗證失敗）
+        run: |
+          CACERT=$(ls venv/lib/python*/site-packages/certifi/cacert.pem | head -1)
+          python3 bin/ca_merge.py --cacert "$CACERT" --bundle /run/hatch/egress-tls/ca-bundle.pem
+
       - name: 偵測最新影片
         id: detect
         run: |
