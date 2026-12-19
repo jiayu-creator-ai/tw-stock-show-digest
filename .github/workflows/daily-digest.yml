@@ -85,7 +85,7 @@ jobs:
         id: pipeline
         if: steps.detect.outputs.status == 'new'
         run: |
-          bin/sh bin/gh_retry.sh venv/bin/python bin/run_analysis.py \
+          sh bin/gh_retry.sh venv/bin/python bin/run_analysis.py \
             --url "${{ steps.detect.outputs.url }}" \
             --outdir "$RUNNER_TEMP/reports" \
             --workdir "$RUNNER_TEMP/videoai"
@@ -157,6 +157,9 @@ jobs:
           else
             DATE_TW=$(TZ=Asia/Taipei date +%F)
             git commit -m "digest: $DATE_TW ${{ steps.detect.outputs.video_id }} (${{ steps.detect.outputs.status }})"
+            # 執行期間可能有其他提交進 main（例如修復推送），先 rebase 再推，
+            # 否則 push 會因 non-fast-forward 被拒（2026-12-19 run #3 教訓）。
+            git pull --rebase
             git push
           fi
 
