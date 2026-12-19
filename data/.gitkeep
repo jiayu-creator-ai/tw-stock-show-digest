@@ -1,0 +1,3 @@
+# 此檔案僅為讓 data/ 目錄進入版本庫（git 不追蹤空目錄）。
+# 每日摘要產物（digest.json／digest.csv／latest.json／index.json／
+# processed.json／status.json）由 workflow 寫入此目錄。
