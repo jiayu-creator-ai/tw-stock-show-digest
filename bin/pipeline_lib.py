@@ -1501,13 +1501,29 @@ def choose_video_format_candidates(dump):
     return cands
 
 
+def ytdlp_impersonate_args():
+    """--impersonate chrome（curl_cffi 已裝時才回傳，否則回 []，行為不變）。
+
+    2026-12-19 GitHub runner 下載被 YouTube 403 擋，補 impersonation（TLS 指紋
+    偽裝成 Chrome）＋ PO Token 供應器＋ Deno。curl_cffi 未安裝時不加此旗標，
+    避免 yt-dlp 因無可用 impersonate 目標而直接失敗。
+    """
+    try:
+        import importlib.util
+        if importlib.util.find_spec("curl_cffi") is not None:
+            return ["--impersonate", "chrome"]
+    except Exception:
+        pass
+    return []
+
+
 def _dump_json_with_retry(ytdlp, url, timeout=180, log=None):
     """--dump-json 格式探測（本身遇 403/429/503 時退避重試，最多 3 次）。
     回傳 parsed dump；皆失敗時 raise RuntimeError。"""
     last_err = ""
     for n in range(1, 4):
-        r = subprocess.run([ytdlp, "--force-ipv4", "--dump-json",
-                            "--no-playlist", url],
+        r = subprocess.run([ytdlp, "--force-ipv4"] + ytdlp_impersonate_args()
+                           + ["--dump-json", "--no-playlist", url],
                            capture_output=True, text=True, timeout=timeout)
         if r.returncode == 0:
             try:
@@ -1562,8 +1578,8 @@ def download_video(ytdlp, url, out_path, log=None, max_attempts=5,
     for n in range(1, max_attempts + 1):
         fmt = candidates[(n - 1) % len(candidates)]
         tried.append(fmt)
-        r = subprocess.run([ytdlp, "--force-ipv4", "-f", fmt, "-o",
-                            str(out_path), url] + extra,
+        r = subprocess.run([ytdlp, "--force-ipv4"] + ytdlp_impersonate_args()
+                           + ["-f", fmt, "-o", str(out_path), url] + extra,
                            capture_output=True, text=True,
                            timeout=download_timeout)
         ok = (r.returncode == 0 and out_path.exists()
