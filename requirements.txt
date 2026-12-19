@@ -6,6 +6,11 @@ rapidocr-onnxruntime==1.4.4
 onnxruntime==1.32.0
 numpy==2.5.5
 yt-dlp==2026.12.12
+# 2026-12-19 補 YouTube 403 對策：curl-cffi（--impersonate chrome 需用，
+# yt-dlp 2026.07+ 不支援 0.16.x，故釘 <0.16）＋ bgutil PO Token 外掛
+# （版本須與 workflow 的 provider docker 映像一致，皆為 2.0.2）。
+curl-cffi<0.16
+bgutil-ytdlp-pot-provider==2.0.2
 Pillow==13.0.0
 opencc-python-reimplemented==0.1.7
 # 間接依賴（av、ctranslate2、opencv-python-headless、tokenizers 等）由 pip 解析；
