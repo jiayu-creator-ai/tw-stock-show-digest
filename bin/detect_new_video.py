@@ -26,6 +26,8 @@ import json
 import subprocess
 import sys
 import time
+import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -81,6 +83,34 @@ def fetch_playlist(playlist_id):
         log(f"可重試錯誤，等待 {RETRY_DELAYS[n - 1]}s 後重試（{n}/3）…")
         time.sleep(RETRY_DELAYS[n - 1])
     raise SystemExit(f"播放清單讀取失敗（3 次嘗試）：{last_err}")
+
+
+def fetch_rss_dates(channel_id):
+    """從頻道公開 RSS 讀取最近影片的上傳日（免金鑰、免 yt-dlp）。
+
+    回傳 {video_id: "YYYYMMDD"}；失敗回傳 {}（不拋錯，交給其他來源）。
+    published 為 UTC 時間，與台北日差至多 1 天，兩天窗口可吸收此誤差。
+    2026-12-19 run #2 教訓：runner 上 flat 清單條目缺 upload_date 且
+    單部 --dump-json 也取不到，導致當日新片被誤判跳過；RSS 是不經
+    yt-dlp 的獨立來源，優先於單部查詢。
+    """
+    url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            root = ET.fromstring(r.read())
+    except Exception as e:  # noqa: BLE001 - RSS 只是備援來源，失敗就換來源
+        log(f"RSS 讀取失敗：{e}（改用其他來源）")
+        return {}
+    ns = {"a": "http://www.w3.org/2005/Atom",
+          "yt": "http://www.youtube.com/xml/schemas/2015"}
+    dates = {}
+    for e in root.findall("a:entry", ns):
+        vid = (e.findtext("yt:videoId", "", ns) or "").strip()
+        pub = (e.findtext("a:published", "", ns) or "").strip()
+        if vid and len(pub) >= 10:
+            dates[vid] = pub[:10].replace("-", "")
+    return dates
 
 
 def fetch_upload_date(video_id):
@@ -141,6 +171,9 @@ def main():
     data = fetch_playlist(playlist_id)
     entries = data.get("entries") or []
     log(f"清單取回 {len(entries)} 筆")
+    rss_dates = fetch_rss_dates(args.channel_id)
+    if rss_dates:
+        log(f"RSS 取回 {len(rss_dates)} 筆上傳日")
 
     result = {"status": "skip", "video_id": "", "url": "", "title": "",
               "upload_date": "", "reason": ""}
@@ -149,11 +182,13 @@ def main():
         vid = e.get("id", "")
         if not vid:
             continue
-        up = e.get("upload_date") or fetch_upload_date(vid) or ""
+        up = (e.get("upload_date") or rss_dates.get(vid)
+              or fetch_upload_date(vid) or "")
         title = e.get("title", "")
         if up not in accepted:
             # 條目依新到舊排列，超出窗口者之後皆更舊，可停止掃描。
-            result["reason"] = (f"最新影片 {vid}（上傳日 {up}）不在接受窗口 "
+            why = f"上傳日 {up}" if up else "無法取得上傳日（播放清單、RSS、單部查詢皆無）"
+            result["reason"] = (f"最新影片 {vid}（{why}）不在接受窗口 "
                                 f"{sorted(accepted)} 內，跳過（休市日無新片為正常跳過）")
             break
         saw_in_window = True
