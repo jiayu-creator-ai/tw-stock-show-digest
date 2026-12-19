@@ -1,0 +1,12 @@
+# A-stage GitHub runner 依賴（版本與本機 venv 實測一致，2026-12-19）
+# faster-whisper 模型為 base（CPU int8，見 A-STAGE-REPORT.md 說明）；
+# runner 為 ubuntu-24.04（2 vCPU／7 GB RAM），另須系統套件 ffmpeg（workflow 安裝）。
+faster-whisper==1.2.1
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.32.0
+numpy==2.5.5
+yt-dlp==2026.12.12
+Pillow==13.0.0
+opencc-python-reimplemented==0.1.7
+# 間接依賴（av、ctranslate2、opencv-python-headless、tokenizers 等）由 pip 解析；
+# 若未來版本解析失敗，以本機 venv 的 pip freeze 為準鎖定。
