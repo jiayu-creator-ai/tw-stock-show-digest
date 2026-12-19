@@ -1,0 +1,19 @@
+# A-stage .gitignore：不提交的內容
+# 執行期產物（runner 每次重建，不進版本庫）
+venv/
+__pycache__/
+reports/
+evidence/*
+!evidence/tw_etf_list.json
+# 媒體與暫存（管線規定：音訊／影片轉完即刪；殘留亦不提交）
+*.mp4
+*.wav
+*.webm
+*.m4a
+*.jpg
+*.jpeg
+*.png
+# 機密（絕不提交；金鑰只放 GitHub Secrets）
+.env
+*.pem
+*.key
