@@ -1,8 +1,8 @@
 {
   "date_taipei": "2026-12-24",
-  "outcome": "failed",
+  "outcome": "produced",
   "video_id": "1EnvOZUtNmM",
-  "video_title": "",
+  "video_title": "【理財達人秀】又崩1396不打腳？打底不受傷 ASIC.CPO 2027羊威股！輝達降評 資安.PCB新舊愛攻略！鎖集團作帳！｜李兆華、朱家泓、股魚、翁士峻2026.12.23【電視完整版】",
   "reason": "手動指定（workflow_dispatch），跳過偵測與已處理檢查",
-  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/51514338455"
+  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/51527283177"
 }
