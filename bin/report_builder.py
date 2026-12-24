@@ -26,6 +26,7 @@ except ImportError:  # pragma: no cover
 
 from pipeline_lib import resegment_gemini_transcript  # S8-1：Gemini 逐字稿後處理重切
 from pipeline_lib import compute_trading_reference  # S13-1c：交易參考水位（眾數參考價＋機械停利停損）
+from pipeline_lib import load_price_corrections  # S20-A：人工核實價位更正表
 
 VERSION = "1.10.0"  # S19：R02 完整章節重點（compose_chapter_summary）＋R04 個股深度分析（compose_stock_profiles）；S17-2：requested_scope 改由 scope 傳入（片段執行寫實際範圍，全片預設 "full"）；S14：片段報告 quick-read 升級 v2（segment_range 片段口徑＋segment_crosscheck_view）；S13-1a：快速閱讀通用版 v2（證據衍生要點）；S13-1c：交易參考水位區塊（眾數參考價＋機械停利停損）＋股票全表價格說明更新；S12-2：後續觀測對照（cross_references）呈現；S8-1：Gemini 逐字稿後處理重切接入（固定 30 秒一段，原始段數保留並標示）；S3：報告欄位改由當次執行資料計算，不再沿用樣本片硬編碼文字；S5 G10：Gemini 時間戳漂移分析；S5 G11：ETF 分區透傳；S5：crosscheck_summary 透傳（修正「其中 N 檔與本機核實一致」恒為 0 的顯示臭蟲）＋_render 參數補齊（etf_html／drift_html）
 
@@ -665,12 +666,15 @@ def build_structured(evidence_dir, video_meta, asr_corrected, ocr_corrected,
     # 者標示無資料，不推估。最新價取自 M07 外部查證（無查證者為無資料）。
     verified_codes = {e["code"] for e in crosscheck["local_verified"]}
     trading_items = []
+    # S20-A：人工核實價位更正表（無檔案時為空，不影響舊行為）。
+    price_corrections = load_price_corrections()
     for e, s in zip(crosscheck["local_verified"], stocks):
         tr = compute_trading_reference(
             e, verified_codes,
             latest_close=_latest_close_from_verification(
                 external_verification, e["code"]),
-            viewpoint=s["viewpoint"], confidence=s["confidence"])
+            viewpoint=s["viewpoint"], confidence=s["confidence"],
+            price_corrections=price_corrections)
         s["trading"] = tr
         trading_items.append(tr)
     n_with_ref = sum(1 for t in trading_items
