@@ -28,7 +28,7 @@ from pipeline_lib import resegment_gemini_transcript  # S8-1：Gemini 逐字稿�
 from pipeline_lib import compute_trading_reference  # S13-1c：交易參考水位（眾數參考價＋機械停利停損）
 from pipeline_lib import load_price_corrections  # S20-A：人工核實價位更正表
 
-VERSION = "1.10.0"  # S19：R02 完整章節重點（compose_chapter_summary）＋R04 個股深度分析（compose_stock_profiles）；S17-2：requested_scope 改由 scope 傳入（片段執行寫實際範圍，全片預設 "full"）；S14：片段報告 quick-read 升級 v2（segment_range 片段口徑＋segment_crosscheck_view）；S13-1a：快速閱讀通用版 v2（證據衍生要點）；S13-1c：交易參考水位區塊（眾數參考價＋機械停利停損）＋股票全表價格說明更新；S12-2：後續觀測對照（cross_references）呈現；S8-1：Gemini 逐字稿後處理重切接入（固定 30 秒一段，原始段數保留並標示）；S3：報告欄位改由當次執行資料計算，不再沿用樣本片硬編碼文字；S5 G10：Gemini 時間戳漂移分析；S5 G11：ETF 分區透傳；S5：crosscheck_summary 透傳（修正「其中 N 檔與本機核實一致」恒為 0 的顯示臭蟲）＋_render 參數補齊（etf_html／drift_html）
+VERSION = "1.11.1"  # S20-C：analyze_gemini_timestamps 決定性修正（grams／候選排序，消除逐程跳動）＋compose_stock_profiles 帶入 price_flags（S20-A 價位旗標不遺失）。S19：R02 完整章節重點（compose_chapter_summary）＋R04 個股深度分析（compose_stock_profiles）；S17-2：requested_scope 改由 scope 傳入（片段執行寫實際範圍，全片預設 "full"）；S14：片段報告 quick-read 升級 v2（segment_range 片段口徑＋segment_crosscheck_view）；S13-1a：快速閱讀通用版 v2（證據衍生要點）；S13-1c：交易參考水位區塊（眾數參考價＋機械停利停損）＋股票全表價格說明更新；S12-2：後續觀測對照（cross_references）呈現；S8-1：Gemini 逐字稿後處理重切接入（固定 30 秒一段，原始段數保留並標示）；S3：報告欄位改由當次執行資料計算，不再沿用樣本片硬編碼文字；S5 G10：Gemini 時間戳漂移分析；S5 G11：ETF 分區透傳；S5：crosscheck_summary 透傳（修正「其中 N 檔與本機核實一致」恒為 0 的顯示臭蟲）＋_render 參數補齊（etf_html／drift_html）
 
 # Key frames: default sampling times (seconds). Labels are NOT content claims:
 # the frame label is derived from that frame's own OCR first line (see
@@ -226,14 +226,17 @@ def analyze_gemini_timestamps(gemini_segments, asr_segments, duration_s,
         if len(gt) < 6:
             continue
         grams = sorted({gt[j:j + 2] for j in range(len(gt) - 1)},
-                       key=lambda b: df.get(b, 10 ** 9))[:3]
+                       key=lambda b: (df.get(b, 10 ** 9), b))[:3]
+        # S20-C：候選以索引排序遍歷（set 迭代順序受 PYTHONHASHSEED 影響，
+        # 逐程不同會使對齊結果／判定在 isolated-errors 與 clean 間跳動；
+        # 排序後同分取最小索引，結果可重現）。
         cands = set()
         for b in grams:
             cands.update(index.get(b, [])[:60])
         if not cands:
             continue
         best_frac, best_size, best_t = 0.0, 0, None
-        for ci in cands:
+        for ci in sorted(cands):
             frac, size = _longest_match_frac(gt, asr_norm[ci])
             if (frac, size) > (best_frac, best_size):
                 best_frac, best_size, best_t = frac, size, asr_time[ci]
@@ -567,6 +570,10 @@ def compose_stock_profiles(stocks, asr_segs, external_verification=None):
                 "band_status": tr.get("band_status"),
                 "priority_tier": tr.get("priority_tier"),
                 "no_entry_reasons": tr.get("no_entry_reasons") or [],
+                # S20-C：帶入 S20-A 價位旗標（3231 decimal_shift_suspect、
+                # 3623 cross_run_decimal_shift_unresolved），否則 R04 檔案
+                # 會遺失 A 線已寫入歸檔報告的旗標。
+                "price_flags": tr.get("price_flags") or [],
             },
             "external_verification": ext,
             "data_gaps": gaps,
