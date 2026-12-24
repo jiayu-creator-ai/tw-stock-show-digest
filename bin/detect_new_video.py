@@ -251,8 +251,33 @@ def main():
         from urllib.parse import urlparse, parse_qs
         q = parse_qs(urlparse(args.force_url).query)
         vid = (q.get("v") or [""])[0] or args.force_url.rstrip("/").split("/")[-1]
+        # 手動指定模式也要補中繼資料：否則 upload_date / title 為空，
+        # workflow 算出的 program-date 會變 "--"，build_digest.py 的
+        # argparse 會把 "--" 當選項結束符而報錯（run #27 教訓）。
+        # 先取線上中繼資料，失敗則讀 checkpoint 種子的 yt-dlp-dump.json；
+        # 兩邊都拿不到就直接失敗，不要等管線跑完 25 分鐘才在摘要步驟死掉。
+        title, upload_date = "", ""
+        meta = fetch_video_meta(vid)
+        if meta:
+            title = meta.get("title") or ""
+            upload_date = meta.get("upload_date") or ""
+        if not upload_date:
+            seed_dump = Path(f"/home/ghrunner/checkpoints-seed/{vid}/yt-dlp-dump.json")
+            try:
+                seed = json.loads(seed_dump.read_text(encoding="utf-8"))
+                title = title or seed.get("title") or ""
+                upload_date = seed.get("upload_date") or ""
+                if upload_date:
+                    log(f"upload_date 取自 checkpoint 種子：{upload_date}")
+            except (OSError, json.JSONDecodeError):
+                pass
+        if not upload_date:
+            print("::error::手動指定模式取不到 upload_date，"
+                  "無法算出 program-date（線上中繼資料與 checkpoint 種子皆失敗）",
+                  file=sys.stderr)
+            sys.exit(1)
         result = {"status": "new", "video_id": vid, "url": args.force_url,
-                  "title": "", "upload_date": "",
+                  "title": title, "upload_date": upload_date,
                   "reason": "手動指定（workflow_dispatch），跳過偵測與已處理檢查"}
         Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2),
                                   encoding="utf-8")
