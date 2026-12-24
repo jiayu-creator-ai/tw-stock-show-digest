@@ -5,6 +5,7 @@ __pycache__/
 reports/
 evidence/*
 !evidence/tw_etf_list.json
+!evidence/tw_stock_list_isin.json
 # 媒體與暫存（管線規定：音訊／影片轉完即刪；殘留亦不提交）
 *.mp4
 *.wav
