@@ -497,12 +497,17 @@ def main():
             Path(args.csv).read_text(encoding="utf-8-sig"), encoding="utf-8")
 
     n = digest["summary"]["n_stocks"]
+    # 公開路徑前綴取自 --data-dir（向後相容：data-dir=data 時與舊版
+    # 寫死的 "data/<date>/digest.json" 完全一致；data-dir=data/fortune
+    # 時正確指向 data/fortune/<date>/digest.json，否則 fortune 的
+    # latest.json／index.json 會誤指 moneyshow 的目錄）。
+    public_prefix = Path(args.data_dir).as_posix()
     _write_json(Path(args.data_dir) / "latest.json", {
         "date": args.program_date,
         "video_id": args.video_id,
         "video_title": args.video_title,
-        "path": f"data/{args.program_date}/digest.json",
-        "csv_path": f"data/{args.program_date}/digest.csv",
+        "path": f"{public_prefix}/{args.program_date}/digest.json",
+        "csv_path": f"{public_prefix}/{args.program_date}/digest.csv",
         "n_stocks": n,
         "generated_at_utc": digest["generated_at_utc"],
     })
@@ -511,7 +516,7 @@ def main():
                if d.get("date") != args.program_date]
     digests.append({"date": args.program_date, "video_id": args.video_id,
                     "video_title": args.video_title, "n_stocks": n,
-                    "path": f"data/{args.program_date}/digest.json"})
+                    "path": f"{public_prefix}/{args.program_date}/digest.json"})
     digests.sort(key=lambda d: d["date"], reverse=True)
     _write_json(Path(args.data_dir) / "index.json",
                 {"digests": digests[:365]})
