@@ -200,6 +200,13 @@ jobs:
         run: |
           VID="${{ steps.detect.outputs.video_id }}"
           UP="${{ steps.detect.outputs.upload_date }}"
+          # 防呆（run #27 教訓）：UP 為空時 DATE 會變 "--"，argparse 會把
+          # "--" 當選項結束符，--program-date 拿不到參數而 exit 2。
+          # detect 的 --force-url 模式已補中繼資料，此處是第二道防線。
+          if ! [[ "$UP" =~ ^[0-9]{8}$ ]]; then
+            echo "::error::upload_date 無效（'$UP'），無法算出 program-date"
+            exit 1
+          fi
           DATE="${UP:0:4}-${UP:4:2}-${UP:6:2}"
           echo "program_date=$DATE" >> "$GITHUB_OUTPUT"
           venv/bin/python bin/build_digest.py \
