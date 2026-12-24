@@ -1,0 +1,84 @@
+# 節目設定檔（VIDEO-AI 全報告／偵測共用）
+#
+# 用途：報告生成器（bin/build_full_report.py）與偵測（bin/detect_new_video.py）
+# 依此檔驅動，不再寫死「理財達人秀／每天 3 位固定分析師」的假設。
+# 加新節目時只需在此加一組設定，不必改程式（見 docs/full-report-design.md）。
+#
+# 欄位：
+#   key               節目鍵值（--show 參數、workflow_dispatch input 用）
+#   display_name      節目顯示名稱（報告標頭用）
+#   channel_id        YouTube 頻道 ID（偵測 --channel-id 用）
+#   channel_name      頻道顯示名稱（build_digest.py --channel 用）
+#   host              主持人姓名（開場「我是ＸＸ」／Gemini「ＸＸ／主持人」標籤對照用）
+#   airtime           平日播出時間（台北時間，僅供說明；排程不依此自動改）
+#   analyst_mode      分析師模式：
+#                       fixed         固定班底（analysts 為每集出演名單）
+#                       rotation_pool 輪換池（analysts 為可能出演者，
+#                                     當集實際出演者由證據決定，未出演者不列）
+#                       none          無固定分析師（通用版，不做分析師對照）
+#   analysts          分析師名單，每項 name＋aliases（逐字稿常見稱呼）
+#   detect            偵測條件（供未來 detect_new_video.py 擴充用，見設計文件）：
+#                       title_must_contain  標題必須包含的字串（例如「全集」）
+#                       max_duration_s      片長上限（秒；過濾數小時直播回放）
+#                       min_duration_s      片長下限（秒；現有 --min-duration 已有）
+#   notes             補充說明（標題格式、來賓輪換情形等）
+
+shows:
+  - key: moneyshow
+    display_name: 理財達人秀
+    channel_id: UCQvsuaih5lE0n_Ne54nNezg
+    channel_name: 理財達人秀 EBCmoneyshow
+    host: 李兆華
+    airtime: "21:00"
+    analyst_mode: fixed
+    analysts:
+      - name: 朱家泓
+        aliases: [朱家泓, 朱老師]
+      - name: 股魚
+        aliases: [股魚]
+      - name: 翁士峻
+        aliases: [翁士峻, 士峻]
+    detect: {}
+    notes: 每集 3 位固定來賓，各有主題（朱家泓打底／股魚產業／翁士峻新舊主流）。
+
+  - key: fortune
+    display_name: 財富達給厚
+    channel_id: UCYo8FANgeH2ONA898HbzHKg
+    channel_name: 財富達給厚
+    host: 蔡侑達
+    airtime: "19:00"
+    analyst_mode: rotation_pool
+    analysts:
+      - name: 張甄薇
+        aliases: [張甄薇, 甄薇]
+      - name: 蘇威元
+        aliases: [蘇威元, 威元]
+      - name: 謝宗霖
+        aliases: [謝宗霖, 宗霖]
+      - name: 陳唯泰
+        aliases: [陳唯泰, 唯泰]
+    detect:
+      title_must_contain: 全集
+      max_duration_s: 7200
+    notes: >-
+      東森財經台，週一至週五晚間 19:00 播出；來賓分析師輪換，
+      當集實際出演者由證據（開場介紹／逐字稿說話人標籤／交棒詞）決定，
+      未出演的輪換池成員不列入報告。全集標題格式：
+      「……《財富達給厚》全集 YYYY.MM.DD」；該頻道另有「愛的股勵」
+      盤中直播 VOD（時長數小時），偵測須以標題含「全集」優先、
+      或設時長上限，避免誤選直播回放（見 docs/full-report-design.md
+      的偵測配合說明；detect_new_video.py 尚未改，現階段不排程此節目）。
+
+  - key: generic
+    display_name: 通用節目
+    channel_id: ""
+    channel_name: ""
+    host: ""
+    airtime: ""
+    analyst_mode: none
+    analysts: []
+    detect: {}
+    notes: 無分析師名單的通用版；報告不做分析師對照、不寫死任何人名。
+
+# 預設節目（排程用；workflow_dispatch 可用 show input 覆寫）
+default_show: moneyshow
