@@ -52,6 +52,13 @@ GEMINI_PY = (
 # （直接呼叫 Gemini REST API，金鑰來自環境變數 GEMINI_API_KEY）；以環境變數
 # VIDEOAI_GEMINI_PY 覆寫，未設定時沿用本機 Muse helper，行為不變。
 MODEL = "gemini-3.5-flash-lite"
+# 斷點續傳 A（2026-12-24）：checkpoint 根目錄（可由 --checkpoint-root 或
+# 環境變數 VIDEOAI_CHECKPOINT_ROOT 覆寫；預設 workflow 工作目錄下的
+# checkpoints/）。checkpoint 只含本集暫存（活幾天），成功後刪除；絕不進
+# 公開庫 git／artifacts／data/；--allow-reprocess 時以 --ignore-checkpoint
+# 全部忽略。
+CHECKPOINT_ROOT = Path(os.environ.get(
+    "VIDEOAI_CHECKPOINT_ROOT", "/tmp/videoai/checkpoints"))
 VERSION = "1.8.0"  # S17-2：片段執行 quick_read 改用片段口徑（_quick_read 遇 --segment-only 傳 segment_range，交易水位行省略）＋scope 帶 requested_scope 實際範圍；S13-1a：快速閱讀通用版 v2（證據衍生要點；手寫樣本片版歸檔，僅該片可用）；S13-1c：交易參考水位（眾數參考價＋機械停利停損，CSV 新增參考價欄位）；S10：S10-1 片段執行完成後自動持久保存執行目錄到 evidence/<vid>/segments/；S8：S8-1 片段報告指定重切範圍（gemini_resegment_range）；S5 G12：提示詞強制列出所有股票（表格股不得省略、代號存疑標示不省略）
 
 # S2：Gemini 可重試錯誤（provider 容量／限流）與退避間隔（秒）
@@ -250,7 +257,12 @@ sys.path.insert(0, str(BIN))
 from pipeline_lib import (parse_gemini_raw, video_id_from_url as _pl_vid,  # noqa: E402
                           evidence_path, resolve_evidence_file,
                           download_video, persist_run_dir,
-                          compute_trading_reference, ytdlp_impersonate_args)
+                          compute_trading_reference,
+                          ytdlp_impersonate_args,
+                          checkpoint_dir_for, new_checkpoint_manifest,
+                          write_checkpoint_manifest, read_checkpoint_manifest,
+                          verify_checkpoint, record_checkpoint_stage,
+                          checkpoint_stage_status, prune_checkpoint_dir)
 from report_builder import (build_html, build_structured,  # noqa: E402
                             compose_quick_read_generic, fmt_time,
                             frame_to_jpeg_b64, viewpoint_for)
@@ -807,19 +819,77 @@ def mode_segment(args):
     return result
 
 
+def _restore_checkpoint(ckpt_dir, manifest, vid):
+    """把 checkpoint 中 done 階段的檔案複製回 evidence/<vid>/（缺檔或大小
+    不符時才複製；.part 續傳檔與 frames 階段（無檔）不處理）。"""
+    for stage, entry in (manifest.get("stages") or {}).items():
+        if (entry or {}).get("status") != "done":
+            continue
+        files = []
+        if entry.get("file"):
+            files.append({"name": entry["file"], "bytes": entry.get("bytes")})
+        for f in entry.get("files") or []:
+            files.append(f)
+        for f in files:
+            src = Path(ckpt_dir) / f["name"]
+            if not src.is_file():
+                continue
+            dst = EVIDENCE / vid / f["name"]
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            if not dst.is_file() or dst.stat().st_size != f.get("bytes"):
+                shutil.copyfile(src, dst)
+
+
 def mode_full(args):
-    """全片模式：Gemini 2 段＋本機全片管線＋crosscheck＋報告。"""
+    """全片模式：Gemini 2 段＋本機全片管線＋crosscheck＋報告。
+
+    斷點續傳 A（2026-12-24）：開頭還原 checkpoint（manifest 驗證通過才
+    用；損毀／竄改視為無 checkpoint，從頭重跑）；metadata／Gemini 每段
+    完成即寫 checkpoint，有 valid raw 即跳過；s0e 以 --workdir
+    <workdir>/s0e（取代寫死的 /tmp/s0e）＋ --checkpoint-dir 執行；成功後
+    清理該 video_id 的 checkpoint。--ignore-checkpoint 時全部忽略。"""
     t_all = time.time()
     vid = args.video_id
     workdir = Path(args.workdir) / f"{vid}_full"
     workdir.mkdir(parents=True, exist_ok=True)
-    meta = video_meta_from_dump(
-        fetch_metadata(args.url, workdir / "yt-dlp-dump.json"))
+    ckpt = None
+    manifest = None
+    if not args.ignore_checkpoint:
+        ckpt = checkpoint_dir_for(args.checkpoint_root, vid)
+        manifest = read_checkpoint_manifest(ckpt)
+        if manifest is not None:
+            ver = verify_checkpoint(ckpt, manifest)
+            if not ver["ok"]:
+                log(f"checkpoint 驗證失敗（{ver['mismatches'] or ver['missing']}），"
+                    "視為無 checkpoint，從頭重跑")
+                manifest = None
+            else:
+                _restore_checkpoint(ckpt, manifest, vid)
+                done = sorted(s for s, e in ver["stages"].items()
+                              if e["status"] == "done")
+                log(f"checkpoint 還原：已完成階段 {done}")
+        if manifest is None:
+            manifest = new_checkpoint_manifest(vid)
+            write_checkpoint_manifest(ckpt, manifest)
+    dump_path = workdir / "yt-dlp-dump.json"
+    evid_dump = EVIDENCE / vid / "yt-dlp-dump.json"
+    if (manifest is not None
+            and checkpoint_stage_status(manifest, "metadata") == "done"
+            and evid_dump.is_file()):
+        shutil.copyfile(evid_dump, dump_path)
+        dump = json.loads(evid_dump.read_text(encoding="utf-8"))
+        log("metadata 已在 checkpoint，跳過 yt-dlp --dump-json")
+    else:
+        dump = fetch_metadata(args.url, dump_path)
+        # G3：中繼資料 dump 一併存入證據目錄（workdir 在 /tmp，非持久位置）。
+        shutil.copyfile(dump_path, evid_write(vid, "yt-dlp-dump.json"))
+        if ckpt is not None:
+            manifest = record_checkpoint_stage(
+                ckpt, vid, "metadata",
+                [{"src": evid_dump, "name": "yt-dlp-dump.json"}], status="done")
+    meta = video_meta_from_dump(dump)
     duration = meta["duration_s"]
     log(f"全片模式：{meta['title'][:40]}… 片長 {duration}s")
-    # G3：中繼資料 dump 一併存入證據目錄（workdir 在 /tmp，非持久位置）。
-    shutil.copyfile(workdir / "yt-dlp-dump.json",
-                    evid_write(vid, "yt-dlp-dump.json"))
     # (b) Gemini 2 段：0–1500s、1460–duration（重疊 40 秒，沿用 S0-E 切法）
     mid = 1500
     segs = [(0, mid), (mid - 40, duration)]
@@ -827,6 +897,19 @@ def mode_full(args):
     gemini_parts = []  # (tag, per-part segments in RAW order) for timestamp checks
     if not args.skip_gemini:
         for i, (a, b) in enumerate(segs):
+            stage = f"gemini_seg{i+1}"
+            raw_path = evid_read(vid, f"gemini_full_seg{i+1}_raw.json")
+            if (ckpt is not None
+                    and checkpoint_stage_status(manifest, stage) == "done"
+                    and raw_path.exists()):
+                raw = json.loads(raw_path.read_text(encoding="utf-8"))
+                s, st = parse_gemini_raw(raw)
+                gemini_parts.append((f"第{i+1}段", s))
+                gemini_segments += s
+                gemini_stocks += st
+                raws.append((f"{a}-{b}s", raw))
+                log(f"Gemini 全片第 {i+1} 段已在 checkpoint，跳過呼叫")
+                continue
             try:
                 raw, usage, el, _att = run_gemini(
                     args.url, a, b, workdir, f"full_seg{i+1}")
@@ -843,12 +926,20 @@ def mode_full(args):
             # 存入證據目錄（G3：evidence/<video_id>/，沿用 S0-E 命名）
             evid_write(vid, f"gemini_full_seg{i+1}_raw.json").write_text(
                 json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
+            if ckpt is not None:
+                manifest = record_checkpoint_stage(
+                    ckpt, vid, stage,
+                    [{"src": evid_read(vid, f"gemini_full_seg{i+1}_raw.json"),
+                      "name": f"gemini_full_seg{i+1}_raw.json"}], status="done")
         gemini_segments = sorted(gemini_segments, key=lambda s: s["time_s"])
     usage = _gemini_usage_totals(raws) if raws else {"segments": [], "total": 0}
     # (c) 本機全片管線（s0e_pipeline.py；音訊／影片轉完即刪）
     if not args.skip_local:
-        r = run([VENV_PY, str(BIN / "s0e_pipeline.py"),
-                 "--url", args.url, "--workdir", "/tmp/s0e"], timeout=3600)
+        s0e_cmd = [VENV_PY, str(BIN / "s0e_pipeline.py"),
+                   "--url", args.url, "--workdir", str(workdir / "s0e")]
+        if ckpt is not None:
+            s0e_cmd += ["--checkpoint-dir", str(ckpt)]
+        r = run(s0e_cmd, timeout=3600)
         log("s0e_pipeline stdout tail: " + (r.stdout or "")[-500:])
         if r.returncode != 0:
             raise SystemExit(f"s0e_pipeline 失敗：{r.stderr[-2000:]}")
@@ -882,6 +973,9 @@ def mode_full(args):
         f"逐字稿 {result['transcript']['n_segments']} 段、"
         f"股票 {len(result['stocks'])} 檔")
     print(f"JSON: {jp}\nHTML: {hp}")
+    if ckpt is not None:
+        prune_checkpoint_dir(ckpt)
+        log(f"全片成功，checkpoint {vid} 已清理")
     return result
 
 
@@ -901,6 +995,11 @@ def main():
     ap.add_argument("--external-verification",
                     help="S2 M07 外部查證 JSON（查核結果寫入報告獨立分區）")
     ap.add_argument("--workdir", default="/tmp/videoai", help="臨時工作目錄")
+    ap.add_argument("--checkpoint-root", default=str(CHECKPOINT_ROOT),
+                    help="斷點續傳 checkpoint 根目錄（預設 /tmp/videoai/checkpoints，"
+                         "可由環境變數 VIDEOAI_CHECKPOINT_ROOT 覆寫）")
+    ap.add_argument("--ignore-checkpoint", action="store_true",
+                    help="忽略 checkpoint，從頭重跑（對應 --allow-reprocess）")
     ap.add_argument("--skip-persist", action="store_true",
                     help="S10-1：片段執行完成後不自動持久保存執行目錄到 evidence/")
     ap.add_argument("--dry-run", action="store_true", help="只印出計畫，不執行")
