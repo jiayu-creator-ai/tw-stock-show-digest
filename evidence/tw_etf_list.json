@@ -152,7 +152,7 @@
       "source": "中信投信公告／經濟日報 2026-12-09（00417A 主動中信台灣聚焦，12/21–24 募集）",
       "status": "募集 2026/12/21–24",
       "isin_listed": false,
-      "note": "截至 2026-12-19 未列入證交所 ISIN 清單（募集／待掛牌），保留種子資料，須定期重抓核對"
+      "note": "截至 2026-12-24 未列入證交所 ISIN 清單（募集／待掛牌），保留種子資料，須定期重抓核對"
     },
     "00418A": {
       "name": "主動復華台灣新星",
@@ -3133,7 +3133,7 @@
       "source": "台新投信／StockFeel 股感 2026-12-14（009837 台新日本AI機器人ETF，追蹤彭博TIP日本AI機器人科技精選指數）",
       "status": "募集 2026/12/14–18，預計 2027/1 掛牌",
       "isin_listed": false,
-      "note": "截至 2026-12-19 未列入證交所 ISIN 清單（募集／待掛牌），保留種子資料，須定期重抓核對"
+      "note": "截至 2026-12-24 未列入證交所 ISIN 清單（募集／待掛牌），保留種子資料，須定期重抓核對"
     },
     "009838": {
       "full_name": "第一金全球加密科技ETF證券投資信託基金",
@@ -3142,7 +3142,7 @@
       "source": "第一金投信／經濟日報 2026-12-14（009838 第一金全球加密科技ETF，追蹤 NYSE TIP 全球加密科技指數）",
       "status": "募集 2026/12/9–17（延長）",
       "isin_listed": false,
-      "note": "截至 2026-12-19 未列入證交所 ISIN 清單（募集／待掛牌），保留種子資料，須定期重抓核對"
+      "note": "截至 2026-12-24 未列入證交所 ISIN 清單（募集／待掛牌），保留種子資料，須定期重抓核對"
     },
     "00983A": {
       "name": "主動中信ARK創新",
@@ -3438,19 +3438,19 @@
     "listed": 259,
     "otc": 119,
     "seed_preserved": 3,
-    "seed_merged": 1
+    "seed_merged": 378
   },
   "discrepancies": [],
-  "fetched_at": "2026-12-19T09:44:15+08:00",
+  "fetched_at": "2026-12-24T22:14:00+08:00",
   "note": "「聚惠」為 Gemini 誤寫，正確為「聚焦」。",
   "page_stats": {
     "上市": {
-      "data_rows": 43636,
+      "data_rows": 43774,
       "etf_rows": 259,
       "discrepancies": 0
     },
     "上櫃": {
-      "data_rows": 14083,
+      "data_rows": 14089,
       "etf_rows": 119,
       "discrepancies": 0
     }
@@ -3459,6 +3459,6 @@
     "listed": "https://isin.twse.com.tw/isin/C_public.jsp?strMode=2",
     "otc": "https://isin.twse.com.tw/isin/C_public.jsp?strMode=4"
   },
-  "updated": "2026-12-19",
+  "updated": "2026-12-24",
   "version": "2.0.0"
 }
