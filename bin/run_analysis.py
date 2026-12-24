@@ -257,7 +257,7 @@ sys.path.insert(0, str(BIN))
 from pipeline_lib import (parse_gemini_raw, video_id_from_url as _pl_vid,  # noqa: E402
                           evidence_path, resolve_evidence_file,
                           download_video, persist_run_dir,
-                          compute_trading_reference,
+                          compute_trading_reference, load_price_corrections,
                           ytdlp_impersonate_args,
                           checkpoint_dir_for, new_checkpoint_manifest,
                           write_checkpoint_manifest, read_checkpoint_manifest,
@@ -488,15 +488,18 @@ def _trading_refs_for_quick_read(cc, gemini_stocks):
 
     快速閱讀在 build_structured 之前產生，故此處先以無 M07 最新價
     預算一次；計數（有價證據檔數、優先研究檔數）與 build_structured
-    內含 M07 的版本一致（波段狀態不影響計數）。"""
+    內含 M07 的版本一致（波段狀態不影響計數）。
+    S20-A：人工核實價位更正表亦在此套用，與報告內文計數一致。"""
     verified = {e["code"] for e in cc.get("local_verified", [])}
+    corrections = load_price_corrections()
     out = []
     for e in cc.get("local_verified", []):
         out.append(compute_trading_reference(
             e, verified, latest_close=None,
             viewpoint=viewpoint_for(e["code"], gemini_stocks or [],
                                     e.get("name")),
-            confidence=e.get("confidence", "strong")))
+            confidence=e.get("confidence", "strong"),
+            price_corrections=corrections))
     return out
 
 
