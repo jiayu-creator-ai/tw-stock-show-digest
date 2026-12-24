@@ -21,6 +21,7 @@
 """
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -1458,8 +1459,181 @@ def verify_persisted(dest):
             "mismatches": mismatches, "missing": missing}
 
 
+# ---------------------------------------------------------------- 斷點續傳
+# 方案 A（2026-12-24 設計文件 checkpoint-resume-design.md §5）：
+# 管線每階段完成後把產出寫入 <checkpoint_root>/<video_id>/（manifest.json
+# 最後寫入、atomic rename），root 同步程序每 5 分鐘複製到
+# /home/hatch/videoai-checkpoints/<video_id>/；VM 換機重建後由 bootstrap
+# 還原為種子，下一 run 開頭還原並跳過已完成階段。
+# 規則：checkpoint 只含本集暫存（活幾天），成功後刪除；絕不進公開庫
+# git／artifacts／data/；--allow-reprocess（--ignore-checkpoint）時全部忽略。
+# 寫入順序是安全的關鍵：檔案先寫完、manifest 最後寫——同步程序看到
+# manifest，即代表此前寫入的階段檔已完整；雜湊驗證在還原端再做一次。
+CHECKPOINT_VERSION = 1
+CHECKPOINT_MANIFEST = "manifest.json"
+CHECKPOINT_STAGES = ("metadata", "gemini_seg1", "gemini_seg2", "audio",
+                     "asr", "video_download", "frames", "ocr", "crosscheck")
+
+
+def checkpoint_dir_for(checkpoint_root, video_id):
+    """checkpoint 目錄：<root>/<video_id>（video_id 非法 → ValueError）。"""
+    if not _LABEL_RE.match(video_id or ""):
+        raise ValueError(f"checkpoint video_id 非法：{video_id!r}")
+    return Path(checkpoint_root) / video_id
+
+
+def new_checkpoint_manifest(video_id):
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    return {"version": CHECKPOINT_VERSION, "video_id": video_id,
+            "created_at_utc": now, "updated_at_utc": now, "stages": {}}
+
+
+def read_checkpoint_manifest(ckpt_dir):
+    """讀 manifest；不存在／損毀／版本或 video_id 不符 → None（視為無 checkpoint）。"""
+    ckpt_dir = Path(ckpt_dir)
+    p = ckpt_dir / CHECKPOINT_MANIFEST
+    if not p.is_file():
+        return None
+    try:
+        m = json.loads(p.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError, OSError):
+        return None
+    if (not isinstance(m, dict) or m.get("version") != CHECKPOINT_VERSION
+            or m.get("video_id") != ckpt_dir.name
+            or not isinstance(m.get("stages"), dict)):
+        return None
+    return m
+
+
+def write_checkpoint_manifest(ckpt_dir, manifest):
+    """atomic 寫入 manifest（寫 temp 檔再 rename；manifest 永遠最後寫入）。"""
+    ckpt_dir = Path(ckpt_dir)
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    manifest = dict(manifest)
+    manifest["updated_at_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ",
+                                               time.gmtime())
+    tmp = ckpt_dir / (CHECKPOINT_MANIFEST + ".tmp")
+    tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2),
+                   encoding="utf-8")
+    os.replace(tmp, ckpt_dir / CHECKPOINT_MANIFEST)
+    return ckpt_dir / CHECKPOINT_MANIFEST
+
+
+def verify_checkpoint(ckpt_dir, manifest=None):
+    """驗證 checkpoint：done 階段逐檔重算 SHA-256；partial 階段只驗存在性
+    （缺檔列入 missing_partial，不影響 ok——缺失片段由 yt-dlp 重抓）。
+    回傳 {"ok", "checked", "mismatches", "missing", "missing_partial",
+    "partial", "stages"}；ok 僅代表「無 done 階段損毀或缺檔」。"""
+    ckpt_dir = Path(ckpt_dir)
+    if manifest is None:
+        manifest = read_checkpoint_manifest(ckpt_dir)
+    if manifest is None:
+        return {"ok": False, "checked": 0, "mismatches": [],
+                "missing": [CHECKPOINT_MANIFEST], "missing_partial": [],
+                "partial": [], "stages": {}}
+    mismatches, missing, missing_partial, partial = [], [], [], []
+    stages_out, checked = {}, 0
+    for stage, entry in manifest.get("stages", {}).items():
+        entry = entry or {}
+        status = entry.get("status")
+        if status == "done":
+            ok = True
+            for name, want in _done_stage_files(entry):
+                p = ckpt_dir / name
+                if not p.is_file():
+                    missing.append(f"{stage}:{name}")
+                    ok = False
+                    continue
+                if want:
+                    checked += 1
+                    if _sha256_file(p) != want:
+                        mismatches.append(f"{stage}:{name}")
+                        ok = False
+            stages_out[stage] = {"status": status, "ok": ok}
+        elif status == "partial":
+            partial.append(stage)
+            ok = True
+            for f in entry.get("files") or []:
+                if not (ckpt_dir / f["name"]).is_file():
+                    missing_partial.append(f"{stage}:{f['name']}")
+                    ok = False
+            stages_out[stage] = {"status": status, "ok": ok}
+        else:  # degraded 或其他：視為未完成，不驗證、不影響 ok
+            stages_out[stage] = {"status": status, "ok": False}
+    ok = not mismatches and not missing
+    return {"ok": ok, "checked": checked, "mismatches": mismatches,
+            "missing": missing, "missing_partial": missing_partial,
+            "partial": partial, "stages": stages_out}
+
+
+def _done_stage_files(entry):
+    """done 階段的 (檔名, 期望 SHA-256) 清單（單檔 "file" 或多檔 "files"）。"""
+    out = []
+    if entry.get("file"):
+        out.append((entry["file"], entry.get("sha256")))
+    for f in entry.get("files") or []:
+        out.append((f["name"], f.get("sha256")))
+    return out
+
+
+def record_checkpoint_stage(ckpt_dir, video_id, stage, entries, status="done",
+                            extra=None):
+    """把一階段產出寫入 checkpoint 並更新 manifest（atomic）。
+
+    entries：[{"src": Path, "name": str}]；src 已在 ckpt_dir 內時不複製
+    （只算雜湊）；否則 copyfile 進 ckpt_dir。status="done" 時逐檔算
+    SHA-256；status="partial" 時只記檔名與大小（.part 續傳檔無雜湊）。
+    單檔 done 階段記 "file"／"sha256"／"bytes"（設計文件 §5.2 格式），
+    多檔或 partial 記 "files" 清單。回傳更新後的 manifest。"""
+    ckpt_dir = Path(ckpt_dir)
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    manifest = read_checkpoint_manifest(ckpt_dir) or new_checkpoint_manifest(video_id)
+    files = []
+    for e in entries:
+        src = Path(e["src"])
+        name = e["name"]
+        dst = ckpt_dir / name
+        if src.resolve() != dst.resolve():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+        rec = {"name": name, "bytes": dst.stat().st_size}
+        if status == "done":
+            rec["sha256"] = _sha256_file(dst)
+        files.append(rec)
+    entry = {"status": status}
+    if len(files) == 1 and status == "done":
+        entry.update({"file": files[0]["name"],
+                      "sha256": files[0]["sha256"],
+                      "bytes": files[0]["bytes"]})
+    else:
+        entry["files"] = files
+    if extra:
+        entry.update(extra)
+    manifest.setdefault("stages", {})[stage] = entry
+    write_checkpoint_manifest(ckpt_dir, manifest)
+    return manifest
+
+
+def checkpoint_stage_status(manifest, stage):
+    """manifest 中某階段的狀態（"done"／"partial"／"degraded"／None）。"""
+    if not manifest:
+        return None
+    entry = (manifest.get("stages") or {}).get(stage) or {}
+    return entry.get("status")
+
+
+def prune_checkpoint_dir(ckpt_dir):
+    """成功後刪除該 video_id 的 checkpoint（整個目錄）。不存在 → False。"""
+    ckpt_dir = Path(ckpt_dir)
+    if not ckpt_dir.is_dir():
+        return False
+    shutil.rmtree(ckpt_dir)
+    return True
+
+
 # ---------------------------------------------------------------- 影片下載（S4 G2）
 DOWNLOAD_RETRY_DELAYS = (30, 60, 120, 180)  # 4 次等待，共 390 秒 < 10 分鐘
+DOWNLOAD_CONCURRENT_FRAGMENTS = 8  # 斷點續傳 A：多線併發下載（2026-12-24 實測快約 1.7 倍）
 DOWNLOAD_RETRYABLE_MARKERS = ("403", "429", "503", "Forbidden",
                               "Too Many Requests", "Service Unavailable")
 DOWNLOAD_MIN_BYTES = 1_000_000
@@ -1545,13 +1719,21 @@ def _dump_json_with_retry(ytdlp, url, timeout=180, log=None):
 def download_video(ytdlp, url, out_path, log=None, max_attempts=5,
                    delays=DOWNLOAD_RETRY_DELAYS,
                    min_bytes=DOWNLOAD_MIN_BYTES, download_timeout=7200,
-                   test_slice=None):
+                   test_slice=None,
+                   concurrent_fragments=DOWNLOAD_CONCURRENT_FRAGMENTS,
+                   checkpoint_dir=None, checkpoint_stage=None,
+                   checkpoint_video_id=None):
     """下載影片（S4 G2）：先探測格式，再依偏好順序嘗試，每次失敗遇可重試
     錯誤（403/429/503）時退避重試（間隔遞增，總等待 < 10 分鐘）。
     test_slice=(start_s, dur_s) 時只下載該切片（供下載探測回歸測試，
     不下載全片）。回傳 {"format", "bytes", "attempts", "candidates"}。
-    失敗時 raise RuntimeError，訊息含已嘗試格式與最後錯誤，不靜默跳過。"""
+    失敗時 raise RuntimeError，訊息含已嘗試格式與最後錯誤，不靜默跳過。
+    斷點續傳 A：--concurrent-fragments 併發下載（2026-12-24 實測快約 1.7 倍）；
+    yt-dlp 預設即續傳（.part＋.part-Frag*＋.ytdl 整組保留時，已完成片段
+    不重抓）。checkpoint_dir 指定時，下載前記 partial、成功後記 done
+    （out_path 須位於 checkpoint 目錄內，續傳檔才會被同步程序帶走）。"""
     out_path = Path(out_path)
+    dump = None
     try:
         dump = _dump_json_with_retry(ytdlp, url, log=log)
         candidates = choose_video_format_candidates(dump)
@@ -1564,6 +1746,22 @@ def download_video(ytdlp, url, out_path, log=None, max_attempts=5,
         candidates = ["bv[height<=360]", "bv[height<=480]", "bv", "best"]
     if not candidates:
         candidates = ["bv[height<=360]", "bv[height<=480]", "bv", "best"]
+    if checkpoint_dir and checkpoint_stage and checkpoint_video_id:
+        _ckpt = Path(checkpoint_dir)
+        total = None
+        try:
+            for f in (dump or {}).get("formats") or []:
+                if str(f.get("format_id")) == str(candidates[0]):
+                    total = f.get("filesize") or f.get("filesize_approx")
+                    break
+        except (TypeError, ValueError, AttributeError):
+            total = None
+        extra_info = {"format": str(candidates[0])}
+        if total:
+            extra_info["bytes_total"] = int(total)
+        record_checkpoint_stage(_ckpt, checkpoint_video_id,
+                                checkpoint_stage, [], status="partial",
+                                extra=extra_info)
     attempts = []
     tried = []
     last_err = ""
@@ -1579,7 +1777,9 @@ def download_video(ytdlp, url, out_path, log=None, max_attempts=5,
         fmt = candidates[(n - 1) % len(candidates)]
         tried.append(fmt)
         r = subprocess.run([ytdlp, "--force-ipv4"] + ytdlp_impersonate_args()
-                           + ["-f", fmt, "-o", str(out_path), url] + extra,
+                           + ["--concurrent-fragments", str(concurrent_fragments),
+                              "-f", fmt, "-o",
+                              str(out_path), url] + extra,
                            capture_output=True, text=True,
                            timeout=download_timeout)
         ok = (r.returncode == 0 and out_path.exists()
@@ -1593,6 +1793,12 @@ def download_video(ytdlp, url, out_path, log=None, max_attempts=5,
             log(f"影片下載第 {n} 次嘗試（格式 {fmt}）："
                 f"{'成功' if ok else '失敗 rc=' + str(r.returncode)} {tail}")
         if ok:
+            if checkpoint_dir and checkpoint_stage and checkpoint_video_id:
+                record_checkpoint_stage(
+                    Path(checkpoint_dir), checkpoint_video_id,
+                    checkpoint_stage,
+                    [{"src": out_path, "name": out_path.name}],
+                    status="done", extra={"format": fmt})
             return {"format": fmt, "bytes": out_path.stat().st_size,
                     "attempts": attempts, "candidates": candidates}
         last_err = err
@@ -1606,3 +1812,17 @@ def download_video(ytdlp, url, out_path, log=None, max_attempts=5,
     raise RuntimeError(
         f"影片下載失敗（{max_attempts} 次嘗試，格式 {tried}）："
         f"{last_err[-500:]}")
+
+
+if __name__ == "__main__":
+    # 斷點續傳小工具（供 bin/sync_checkpoints.sh 驗證用；不影響 import）。
+    # 用法：python3 pipeline_lib.py verify-checkpoint <checkpoint_dir>
+    # 驗證通過（無 done 階段損毀或缺檔）印出 JSON 並 exit 0，否則 exit 1。
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] == "verify-checkpoint":
+        _res = verify_checkpoint(sys.argv[2])
+        print(json.dumps(_res, ensure_ascii=False, indent=2))
+        raise SystemExit(0 if _res["ok"] else 1)
+    print("用法：pipeline_lib.py verify-checkpoint <checkpoint_dir>",
+          file=sys.stderr)
+    raise SystemExit(2)
