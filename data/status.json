@@ -1,8 +1,8 @@
 {
-  "date_taipei": "2026-12-24",
-  "outcome": "skipped",
-  "video_id": "",
-  "video_title": "",
-  "reason": "偵測步驟未產出 detect.json",
-  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/51616566580"
+  "date_taipei": "2026-12-25",
+  "outcome": "produced",
+  "video_id": "u9vjNnUNRhg",
+  "video_title": "【理財達人秀】川普晶片法不簽？ PCB.記憶體看籌碼！資安還沒完 機器人網通大戶買！砍價卻喊買 外資割韭菜？大錢回流股｜李兆華、林信富、高憲容、不魯2026.12.24【電視完整版】",
+  "reason": "上傳日 20261224 在接受窗口內、片長 2983 秒且未處理過",
+  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/51626048626"
 }

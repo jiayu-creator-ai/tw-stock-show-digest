@@ -1,0 +1,1193 @@
+{
+  "schema_version": "tw-stock-show-digest/1",
+  "generated_at_utc": "2026-12-24T17:09:33Z",
+  "program_date": "2026-12-24",
+  "video_id": "u9vjNnUNRhg",
+  "video_title": "【理財達人秀】川普晶片法不簽？ PCB.記憶體看籌碼！資安還沒完 機器人網通大戶買！砍價卻喊買 外資割韭菜？大錢回流股｜李兆華、林信富、高憲容、不魯2026.12.24【電視完整版】",
+  "channel": "理財達人秀 EBCmoneyshow",
+  "duration_s": null,
+  "source_url": "https://www.youtube.com/watch?v=u9vjNnUNRhg",
+  "close_basis": "未含 M07 外部查證：自動產製不含外部查核，波段狀態為無最新價資料",
+  "disclaimer": "本資料為節目內容整理，僅供研究參考，不構成投資建議；價格為節目播出時畫面表格價位，非即時行情。",
+  "summary": {
+    "n_stocks": 58,
+    "n_with_reference_price": 18,
+    "n_without_reference_price": 40,
+    "n_priority": 3,
+    "n_watch": 15
+  },
+  "stocks": [
+    {
+      "code": "1109",
+      "name": "信大",
+      "market": "上市",
+      "first_mentioned_s": 561.2,
+      "first_mentioned": "09:21",
+      "sources": [
+        "ASR"
+      ],
+      "context": "土洋對作換股PCB.記憶體何時破底翻？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "1259",
+      "name": "安心",
+      "market": "上櫃",
+      "first_mentioned_s": 1050,
+      "first_mentioned": "17:30",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "1303",
+      "name": "南亞",
+      "market": "上市",
+      "first_mentioned_s": 540,
+      "first_mentioned": "09:00",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "土洋對作換股PCB.記憶體何時破底翻？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 10,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "1519",
+      "name": "華城",
+      "market": "上市",
+      "first_mentioned_s": 2260,
+      "first_mentioned": "37:40",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 8,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "1536",
+      "name": "和大",
+      "market": "上市",
+      "first_mentioned_s": 790,
+      "first_mentioned": "13:10",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "看多（Gemini 觀點）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 32,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2049",
+      "name": "上銀",
+      "market": "上市",
+      "first_mentioned_s": 790,
+      "first_mentioned": "13:10",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "看多（Gemini 觀點）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 30,
+      "reference_price": 394.5,
+      "stop_loss": 374.77,
+      "take_profit": 433.95,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "優先研究"
+    },
+    {
+      "code": "2204",
+      "name": "中華",
+      "market": "上市",
+      "first_mentioned_s": 729.7,
+      "first_mentioned": "12:10",
+      "sources": [
+        "ASR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）；單次提及存疑",
+      "n_mentions": 1,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2231",
+      "name": "為升",
+      "market": "上市",
+      "first_mentioned_s": 360,
+      "first_mentioned": "06:00",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2303",
+      "name": "聯電",
+      "market": "上市",
+      "first_mentioned_s": 2270,
+      "first_mentioned": "37:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "收盤價（元",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 6,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2317",
+      "name": "鴻海",
+      "market": "上市",
+      "first_mentioned_s": 790,
+      "first_mentioned": "13:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 3,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2327",
+      "name": "國巨*",
+      "market": "上市",
+      "first_mentioned_s": 2270,
+      "first_mentioned": "37:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "收盤價（元",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 7,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2328",
+      "name": "廣宇",
+      "market": "上市",
+      "first_mentioned_s": 790,
+      "first_mentioned": "13:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 8,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2330",
+      "name": "台積電",
+      "market": "上市",
+      "first_mentioned_s": 450,
+      "first_mentioned": "07:30",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "中立（Gemini 觀點）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 17,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2332",
+      "name": "友訊",
+      "market": "上市",
+      "first_mentioned_s": 1780,
+      "first_mentioned": "29:40",
+      "sources": [
+        "OCR"
+      ],
+      "context": "通見龍在田複製資安？跟單大戶？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 5,
+      "reference_price": 19.7,
+      "stop_loss": 18.71,
+      "take_profit": 21.67,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "2344",
+      "name": "華邦電",
+      "market": "上市",
+      "first_mentioned_s": 550,
+      "first_mentioned": "09:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "土洋對作換股PCB.記憶體何時破底翻？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 5,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "market": "上市",
+      "first_mentioned_s": 1780,
+      "first_mentioned": "29:40",
+      "sources": [
+        "OCR"
+      ],
+      "context": "通見龍在田複製資安？跟單大戶？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 23,
+      "reference_price": 1590.0,
+      "stop_loss": 1510.5,
+      "take_profit": 1749.0,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "2359",
+      "name": "所羅門",
+      "market": "上市",
+      "first_mentioned_s": 830,
+      "first_mentioned": "13:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "機器人25兆藍海台廠結盟打團體",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 6,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2368",
+      "name": "金像電",
+      "market": "上市",
+      "first_mentioned_s": 550,
+      "first_mentioned": "09:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "土洋對作換股PCB.記憶體何時破底翻？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 5,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2374",
+      "name": "佳能",
+      "market": "上市",
+      "first_mentioned_s": 830,
+      "first_mentioned": "13:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "機器人25兆藍海台廠結盟打團體",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 6,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2395",
+      "name": "研華",
+      "market": "上市",
+      "first_mentioned_s": 830,
+      "first_mentioned": "13:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "機器人25兆藍海台廠結盟打團體",
+      "viewpoint": "看多（Gemini 觀點）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 24,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2408",
+      "name": "南亞科",
+      "market": "上市",
+      "first_mentioned_s": 540,
+      "first_mentioned": "09:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "土洋對作換股PCB.記憶體何時破底翻？",
+      "viewpoint": "看空（Gemini 觀點）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 46,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2451",
+      "name": "創見",
+      "market": "上市",
+      "first_mentioned_s": 550,
+      "first_mentioned": "09:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "土洋對作換股PCB.記憶體何時破底翻？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 4,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2454",
+      "name": "聯發科",
+      "market": "上市",
+      "first_mentioned_s": 490,
+      "first_mentioned": "08:10",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "中立（Gemini 觀點）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 20,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2464",
+      "name": "盟立",
+      "market": "上市",
+      "first_mentioned_s": 830,
+      "first_mentioned": "13:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "機器人25兆藍海台廠結盟打團體",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 6,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2471",
+      "name": "資通",
+      "market": "上市",
+      "first_mentioned_s": 1320,
+      "first_mentioned": "22:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "資安形龍在天續飛？見龍在田怎卡位？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 12,
+      "reference_price": 94.3,
+      "stop_loss": 89.58,
+      "take_profit": 103.73,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "2474",
+      "name": "可成",
+      "market": "上市",
+      "first_mentioned_s": 528.4,
+      "first_mentioned": "08:48",
+      "sources": [
+        "ASR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）；單次提及存疑",
+      "n_mentions": 1,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3025",
+      "name": "星通",
+      "market": "上市",
+      "first_mentioned_s": 1780,
+      "first_mentioned": "29:40",
+      "sources": [
+        "OCR"
+      ],
+      "context": "通見龍在田複製資安？跟單大戶？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 5,
+      "reference_price": 54.5,
+      "stop_loss": 51.77,
+      "take_profit": 59.95,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "3029",
+      "name": "零壹",
+      "market": "上市",
+      "first_mentioned_s": 1320,
+      "first_mentioned": "22:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "資安形龍在天續飛？見龍在田怎卡位？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 6,
+      "reference_price": 165.5,
+      "stop_loss": 157.22,
+      "take_profit": 182.05,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "3045",
+      "name": "台灣大",
+      "market": "上市",
+      "first_mentioned_s": 1701.1,
+      "first_mentioned": "28:21",
+      "sources": [
+        "ASR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）；單次提及存疑",
+      "n_mentions": 1,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3189",
+      "name": "景碩",
+      "market": "上市",
+      "first_mentioned_s": 550,
+      "first_mentioned": "09:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "土洋對作換股PCB.記憶體何時破底翻？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 43,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3260",
+      "name": "威剛",
+      "market": "上櫃",
+      "first_mentioned_s": 550,
+      "first_mentioned": "09:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "土洋對作換股PCB.記憶體何時破底翻？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 5,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3443",
+      "name": "創意",
+      "market": "上市",
+      "first_mentioned_s": 2859.3,
+      "first_mentioned": "47:39",
+      "sources": [
+        "ASR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）；單次提及存疑",
+      "n_mentions": 1,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3481",
+      "name": "群創",
+      "market": "上市",
+      "first_mentioned_s": 2290,
+      "first_mentioned": "38:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "大合保原命解",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 1,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3515",
+      "name": "華擎",
+      "market": "上市",
+      "first_mentioned_s": 2280,
+      "first_mentioned": "38:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 1,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3596",
+      "name": "智易",
+      "market": "上市",
+      "first_mentioned_s": 1780,
+      "first_mentioned": "29:40",
+      "sources": [
+        "OCR"
+      ],
+      "context": "通見龍在田複製資安？跟單大戶？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 43,
+      "reference_price": 208.0,
+      "stop_loss": 197.6,
+      "take_profit": 228.8,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "3661",
+      "name": "世芯-KY",
+      "market": "上市",
+      "first_mentioned_s": 2700,
+      "first_mentioned": "45:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "月MACD往上先注意",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 11,
+      "reference_price": 4125.0,
+      "stop_loss": 3918.75,
+      "take_profit": 4537.5,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "3694",
+      "name": "海華",
+      "market": "上市",
+      "first_mentioned_s": 1780,
+      "first_mentioned": "29:40",
+      "sources": [
+        "OCR"
+      ],
+      "context": "通見龍在田複製資安？跟單大戶？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 5,
+      "reference_price": 42.0,
+      "stop_loss": 39.9,
+      "take_profit": 46.2,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "4540",
+      "name": "全球傳動",
+      "market": "上市",
+      "first_mentioned_s": 850,
+      "first_mentioned": "14:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "機器人25兆藍海台廠結盟打團體",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "4576",
+      "name": "大銀微系統",
+      "market": "上市",
+      "first_mentioned_s": 830,
+      "first_mentioned": "13:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "機器人25兆藍海台廠結盟打團體",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 6,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "4743",
+      "name": "合一",
+      "market": "上櫃",
+      "first_mentioned_s": 2760,
+      "first_mentioned": "46:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 14,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "4746",
+      "name": "台耀",
+      "market": "上市",
+      "first_mentioned_s": 2260,
+      "first_mentioned": "37:40",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 42,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "4906",
+      "name": "正文",
+      "market": "上市",
+      "first_mentioned_s": 1780,
+      "first_mentioned": "29:40",
+      "sources": [
+        "OCR"
+      ],
+      "context": "通見龍在田複製資安？跟單大戶？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 44,
+      "reference_price": 3.0,
+      "stop_loss": 2.85,
+      "take_profit": 3.3,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "4958",
+      "name": "臻鼎-KY",
+      "market": "上市",
+      "first_mentioned_s": 550,
+      "first_mentioned": "09:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "土洋對作換股PCB.記憶體何時破底翻？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 5,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "5287",
+      "name": "數字",
+      "market": "上櫃",
+      "first_mentioned_s": 306.3,
+      "first_mentioned": "05:06",
+      "sources": [
+        "ASR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "5324",
+      "name": "士開",
+      "market": "上櫃",
+      "first_mentioned_s": 1113.2,
+      "first_mentioned": "18:33",
+      "sources": [
+        "ASR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）；單次提及存疑",
+      "n_mentions": 1,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "5347",
+      "name": "世界",
+      "market": "上櫃",
+      "first_mentioned_s": 875.3,
+      "first_mentioned": "14:35",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 9,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "5388",
+      "name": "中磊",
+      "market": "上市",
+      "first_mentioned_s": 1780,
+      "first_mentioned": "29:40",
+      "sources": [
+        "OCR"
+      ],
+      "context": "通見龍在田複製資安？跟單大戶？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 52,
+      "reference_price": 109.5,
+      "stop_loss": 104.02,
+      "take_profit": 120.45,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "6166",
+      "name": "凌華",
+      "market": "上市",
+      "first_mentioned_s": 830,
+      "first_mentioned": "13:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "機器人25兆藍海台廠結盟打團體",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 6,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6174",
+      "name": "安碁",
+      "market": "上櫃",
+      "first_mentioned_s": 1570,
+      "first_mentioned": "26:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6214",
+      "name": "精誠",
+      "market": "上市",
+      "first_mentioned_s": 1320,
+      "first_mentioned": "22:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "資安形龍在天續飛？見龍在田怎卡位？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 23,
+      "reference_price": 235.5,
+      "stop_loss": 223.72,
+      "take_profit": 259.05,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "6285",
+      "name": "啟碁",
+      "market": "上市",
+      "first_mentioned_s": 2710,
+      "first_mentioned": "45:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "月MACD往上先注意續攻補漲",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 5,
+      "reference_price": 278.5,
+      "stop_loss": 264.57,
+      "take_profit": 306.35,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "6690",
+      "name": "安碁資訊",
+      "market": "上櫃",
+      "first_mentioned_s": 1320,
+      "first_mentioned": "22:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "資安形龍在天續飛？見龍在田怎卡位？",
+      "viewpoint": "看多（Gemini 觀點）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 12,
+      "reference_price": 376.0,
+      "stop_loss": 357.2,
+      "take_profit": 413.6,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "6902",
+      "name": "GOGOLOOK",
+      "market": "上市",
+      "first_mentioned_s": 1320,
+      "first_mentioned": "22:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "資安形龍在天續飛？見龍在田怎卡位？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 18,
+      "reference_price": 1.84,
+      "stop_loss": 1.75,
+      "take_profit": 2.02,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "7765",
+      "name": "中華資安",
+      "market": "上市",
+      "first_mentioned_s": 1320,
+      "first_mentioned": "22:00",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "資安形龍在天續飛？見龍在田怎卡位？",
+      "viewpoint": "看多（Gemini 觀點）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 52,
+      "reference_price": 688.0,
+      "stop_loss": 653.6,
+      "take_profit": 756.8,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "優先研究"
+    },
+    {
+      "code": "7767",
+      "name": "仁大資訊",
+      "market": "上櫃",
+      "first_mentioned_s": 1320,
+      "first_mentioned": "22:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "資安形龍在天續飛？見龍在田怎卡位？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 6,
+      "reference_price": 86.4,
+      "stop_loss": 82.08,
+      "take_profit": 95.04,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "8046",
+      "name": "南電",
+      "market": "上市",
+      "first_mentioned_s": 550,
+      "first_mentioned": "09:10",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "土洋對作換股PCB.記憶體何時破底翻？",
+      "viewpoint": "看空（Gemini 觀點）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 92,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "8234",
+      "name": "新漢",
+      "market": "上櫃",
+      "first_mentioned_s": 850,
+      "first_mentioned": "14:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "機器人25兆藍海台廠結盟打團體",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 5,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "8272",
+      "name": "全景軟體",
+      "market": "上櫃",
+      "first_mentioned_s": 1320,
+      "first_mentioned": "22:00",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "資安形龍在天續飛？見龍在田怎卡位？",
+      "viewpoint": "看多（Gemini 觀點）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 12,
+      "reference_price": 221.5,
+      "stop_loss": 210.42,
+      "take_profit": 243.65,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "優先研究"
+    }
+  ]
+}
