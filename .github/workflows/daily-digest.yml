@@ -121,14 +121,43 @@ jobs:
           print(f"偵測結果：{d['status']} {d.get('video_id','')} — {d.get('reason','')}")
           EOF
 
+      - name: 還原 checkpoint（斷點續傳 A）
+        if: steps.detect.outputs.status == 'new'
+        run: |
+          # VM 換機後 checkpoint 只剩 /home/hatch 的備份（ghrunner 讀不到），
+          # bootstrap 已把它還原為 /home/ghrunner/checkpoints-seed/；
+          # 本步再複製到工作目錄的 checkpoints/，供 run_analysis.py 續跑。
+          # 無種子時為全新執行（不報錯）。checkpoint 絕不進 git／artifacts。
+          VID="${{ steps.detect.outputs.video_id }}"
+          SEED="/home/ghrunner/checkpoints-seed/$VID"
+          DEST="$GITHUB_WORKSPACE/checkpoints/$VID"
+          if [ -d "$SEED" ]; then
+            mkdir -p "$GITHUB_WORKSPACE/checkpoints"
+            cp -a "$SEED" "$DEST"
+            echo "checkpoint 已還原：$VID（$(ls "$DEST" | wc -l) 個檔案）"
+            if python3 bin/pipeline_lib.py verify-checkpoint "$DEST"; then
+              echo "checkpoint 驗證通過"
+            else
+              echo "::warning::checkpoint 驗證失敗，改為全新執行"
+              rm -rf "$DEST"
+            fi
+          else
+            echo "無 checkpoint 種子，全新執行：$VID"
+          fi
+
       - name: 執行管線（失敗隔 60 秒重試一次）
         id: pipeline
         if: steps.detect.outputs.status == 'new'
         run: |
+          FLAGS=""
+          if [ "${{ inputs.allow_reprocess }}" = "true" ]; then
+            FLAGS="--ignore-checkpoint"
+          fi
           sh bin/gh_retry.sh venv/bin/python bin/run_analysis.py \
             --url "${{ steps.detect.outputs.url }}" \
             --outdir "$RUNNER_TEMP/reports" \
-            --workdir "$RUNNER_TEMP/videoai"
+            --workdir "$RUNNER_TEMP/videoai" \
+            --checkpoint-root "$GITHUB_WORKSPACE/checkpoints" $FLAGS
 
       - name: 產出公開摘要
         id: digest
