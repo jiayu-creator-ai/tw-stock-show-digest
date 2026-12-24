@@ -43,7 +43,7 @@ from pipeline_lib import (  # noqa: E402
     load_isin, match_asr_segments, match_names_in_text, match_ocr_frames,
     parse_gemini_raw, to_traditional)
 
-VERSION = "1.6.0"  # S13-1c：_merge_matches 帶出 first_price／first_price_time_s（舊版遺失致全片 None）；S8-2：整段判定排除規則（scope=="segment"，基金名稱類 pattern；行為變更來自 pipeline_lib 與詞典 v1.4.0）；S6：年份欄頭規則（pipeline_lib）＋詞典 v1.3.0（3167 量能語境排除）
+VERSION = "1.7.0"  # S20-A：單次 OCR 名稱提及不進核實集（_exclude_single_ocr_name_only）；S13-1c：_merge_matches 帶出 first_price／first_price_time_s（舊版遺失致全片 None）；S8-2：整段判定排除規則（scope=="segment"，基金名稱類 pattern；行為變更來自 pipeline_lib 與詞典 v1.4.0）；S6：年份欄頭規則（pipeline_lib）＋詞典 v1.3.0（3167 量能語境排除）
 PROJECT = Path(__file__).resolve().parent.parent
 EVIDENCE = PROJECT / "evidence"
 
@@ -100,6 +100,50 @@ def _merge_matches(*match_dicts):
                            for mm in e["mentions"])
         e["table_backed"] = table_backed
     return merged
+
+
+def _exclude_single_ocr_name_only(local_verified, gemini_codes):
+    """S20-A：單次 OCR 名稱提及不進核實集（通用規則）。
+
+    排除條件（須同時成立）：
+    - 全片僅 1 次提及（n_total == 1）；
+    - 唯一提及來自 OCR，且方法為名稱比對（method == "name"，非
+      table_code* 代號鄰接配對——表格配對為強證據，3623／3718
+      單次表格提及仍保留）；
+    - 唯一提及無價位（first_price 為空）；
+    - Gemini 清單亦未列入（無任何佐證）。
+    ASR 單次提及不在此限（口述單次仍列 single-suspect、只標示不剔除，
+    沿用 S5 政策）；提及 ≥2 次者亦不在此限。
+    背景：run #15 的 1435 中福、2614 東森皆為此型（OCR 單次、本地
+    ASR／OCR 皆無、Gemini 未列），舊政策「只標示、不剔除」使兩檔
+    誤判流入公開摘要。排除者寫入回傳的 excluded 清單（代號、原因、
+    首次提及），資訊不遺失，供人工覆核。
+    回傳 (kept_dict, excluded_list)；不修改傳入的 dict。
+    """
+    kept = {}
+    excluded = []
+    for code, e in local_verified.items():
+        if e.get("n_total") != 1:
+            kept[code] = e
+            continue
+        mentions = e.get("mentions", [])
+        if len(mentions) != 1:
+            kept[code] = e
+            continue
+        m = mentions[0]
+        if (m.get("source") == "OCR" and m.get("method") == "name"
+                and not m.get("first_price")
+                and code not in (gemini_codes or set())):
+            excluded.append({
+                "code": code, "name": e.get("name"),
+                "market": e.get("market", "—"),
+                "first_time_s": e.get("first_time_s"),
+                "reason": ("單次 OCR 名稱提及，無價位、無 ASR、"
+                           "Gemini 清單亦未列入，證據不足，不計入核實數"),
+                "mention": m})
+            continue
+        kept[code] = e
+    return kept, excluded
 
 
 def _confidence(entry, gemini_codes):
@@ -225,6 +269,10 @@ def main():
     gem_etf_codes = {s["code"] for s in gemini_stocks
                      if s["code"] and s["kind"] in ("etf", "etf-format-unknown")}
     local_codes = set(local_verified)
+    # S20-A：單次 OCR 名稱提及不進核實集（見 _exclude_single_ocr_name_only）。
+    local_verified, single_ocr_excluded = _exclude_single_ocr_name_only(
+        local_verified, gem_codes)
+    local_codes = set(local_verified)
     # S5 G9：逐檔可信度分級；單次提及存疑清單（不剔除，只標示）。
     for e in local_verified.values():
         e["confidence"] = _confidence(e, gem_codes)
@@ -292,6 +340,8 @@ def main():
              "mentions": e["mentions"]}
             for e in sorted(local_verified.values(), key=lambda x: x["code"])],
         "single_mention_suspects": single_suspects,
+        # S20-A：單次 OCR 名稱提及排除清單（不計入核實數，留稽核紀錄）。
+        "single_mention_excluded": single_ocr_excluded,
         "both_gemini_and_local": sorted(local_codes & gem_codes),
         "gemini_only": sorted(gem_codes - local_codes),
         "local_only": sorted(local_codes - gem_codes),
@@ -306,6 +356,7 @@ def main():
             "asr_correction_events": len(asr_apps),
             "ocr_correction_events": len(ocr_apps),
             "single_mention_suspects": len(single_suspects),
+            "single_mention_excluded": len(single_ocr_excluded),
             "etf_codes": len(etf_matches),
             "gemini_etf_codes": len(gem_etf_codes),
         },
@@ -352,7 +403,9 @@ def main():
           f"疑似 {s['suspects']} 筆，模糊建議 {s['fuzzy_suggests']} 筆）")
     print(f"local_verified 聯集：{s['local_verified_codes']} 檔"
           f"（單次提及存疑 {s['single_mention_suspects']} 檔："
-          f"{'、'.join(single_suspects) if single_suspects else '無'}）")
+          f"{'、'.join(single_suspects) if single_suspects else '無'}；"
+          f"單次 OCR 名稱提及排除 {s['single_mention_excluded']} 檔"
+          f"{'：' + '、'.join(e['code'] for e in single_ocr_excluded) if single_ocr_excluded else ''}）")
     print(f"Gemini: {s['gemini_codes']} 檔，旗標 {s['gemini_flags']} 項；"
           f"ETF 本地 {s['etf_codes']} 檔、Gemini {s['gemini_etf_codes']} 檔")
     print(f"三方交集：{len(result['both_gemini_and_local'])} 檔；"
