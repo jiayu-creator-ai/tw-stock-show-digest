@@ -28,6 +28,10 @@ on:
         required: false
         type: boolean
         default: false
+      show:
+        description: "節目鍵值（shows.yaml 的 key；空白＝預設理財達人秀）"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -134,15 +138,51 @@ jobs:
           CACERT=$(ls venv/lib/python*/site-packages/certifi/cacert.pem | head -1)
           python3 bin/ca_merge.py --cacert "$CACERT" --bundle /run/hatch/egress-tls/ca-bundle.pem
 
+      - name: 解析節目設定（shows.yaml）
+        id: show
+        run: |
+          # 依 workflow_dispatch 的 show input（排程時為空 → 預設理財達人秀）
+          # 從 shows.yaml 讀 channel_id／channel_name／display_name，
+          # 供偵測與摘要步驟使用；設定檔缺失或無此節目時退回預設值。
+          python3 - <<'EOF'
+          import os, re
+          show_key = "${{ inputs.show }}" or "moneyshow"
+          want = show_key.strip() or "moneyshow"
+          cur, found = None, {}
+          for line in open("shows.yaml", encoding="utf-8"):
+              m = re.match(r"\s*- key:\s*(\S+)\s*$", line)
+              if m:
+                  cur = m.group(1)
+                  continue
+              if cur == want:
+                  for field in ("channel_id", "channel_name", "display_name"):
+                      m = re.match(rf"\s*{field}:\s*(.+?)\s*$", line)
+                      if m:
+                          found[field] = m.group(1).strip('"').strip("'")
+          if not found.get("channel_id"):
+              print(f"::warning::shows.yaml 無節目 {want}，退回理財達人秀預設")
+              want = "moneyshow"
+              found = {"channel_id": "UCQvsuaih5lE0n_Ne54nNezg",
+                       "channel_name": "理財達人秀 EBCmoneyshow",
+                       "display_name": "理財達人秀"}
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"show_key={want}\n")
+              f.write(f"channel_id={found.get('channel_id','')}\n")
+              f.write(f"channel_name={found.get('channel_name','')}\n")
+              f.write(f"display_name={found.get('display_name','')}\n")
+          print(f"節目：{want}（{found.get('display_name','')}），"
+                f"頻道 {found.get('channel_id','')}")
+          EOF
+
       - name: 偵測最新影片
         id: detect
         run: |
           if [ -n "${{ inputs.video_url }}" ]; then
             venv/bin/python bin/detect_new_video.py --force-url "${{ inputs.video_url }}" --out detect.json
           else
-            FLAGS=""
+            FLAGS="--channel-id ${{ steps.show.outputs.channel_id }}"
             if [ "${{ inputs.allow_reprocess }}" = "true" ]; then
-              FLAGS="--allow-reprocess"
+              FLAGS="$FLAGS --allow-reprocess"
             fi
             venv/bin/python bin/detect_new_video.py $FLAGS --out detect.json
           fi
@@ -215,7 +255,7 @@ jobs:
             --data-dir data --program-date "$DATE" --video-id "$VID" \
             --video-title "${{ steps.detect.outputs.title }}" \
             --video-url "${{ steps.detect.outputs.url }}" \
-            --channel "理財達人秀 EBCmoneyshow"
+            --channel "${{ steps.show.outputs.channel_name }}"
 
       - name: 寫入執行狀態
         if: always()
@@ -279,6 +319,48 @@ jobs:
             # base64 在執行時才算，不會印進 log）。
             git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(echo -n "x-access-token:$GH_TOKEN" | base64 -w0)" push
           fi
+
+      # 2026-12-24：完整報告（A1–A9＋B10–B12）＋ B 類公開市場資料。
+      # 報告失敗絕不能拖垮摘要產製：兩步皆 continue-on-error，且只在
+      # 摘要成功時執行；HTML 不進公開庫，只以 workflow artifact 留存。
+      - name: 抓取公開市場資料（B10–B12）
+        id: market
+        if: steps.detect.outputs.status == 'new' && steps.pipeline.outcome == 'success' && steps.digest.outcome == 'success'
+        continue-on-error: true
+        run: |
+          venv/bin/python bin/market_data.py \
+            --digest "data/${{ steps.digest.outputs.program_date }}/digest.json" \
+            --program-date "${{ steps.digest.outputs.program_date }}" \
+            --out market_data.json
+
+      - name: 生成完整報告
+        id: report
+        if: steps.detect.outputs.status == 'new' && steps.pipeline.outcome == 'success' && steps.digest.outcome == 'success'
+        continue-on-error: true
+        run: |
+          VID="${{ steps.detect.outputs.video_id }}"
+          DATE="${{ steps.digest.outputs.program_date }}"
+          MD_FLAG=""
+          if [ -f market_data.json ]; then
+            MD_FLAG="--market-data market_data.json"
+          else
+            echo "market_data.json 缺失，B10–B12 將標無資料"
+          fi
+          mkdir -p full-report
+          venv/bin/python bin/build_full_report.py \
+            --evidence-dir "evidence/$VID" \
+            --digest "data/$DATE/digest.json" $MD_FLAG \
+            --out "full-report/$VID-full-report.html" \
+            --show "${{ steps.show.outputs.show_key }}" \
+            --show-config shows.yaml
+
+      - name: 上傳完整報告（artifact，保留 90 天）
+        if: steps.report.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-report-${{ steps.digest.outputs.program_date }}-${{ steps.detect.outputs.video_id }}
+          path: full-report/
+          retention-days: 90
 
       - name: 失敗告警（開 issue）
         if: failure()
