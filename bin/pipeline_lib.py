@@ -145,11 +145,20 @@ def load_isin(isin_all_path, isin_listed_path=None):
     - 名稱與代號皆以正規化後（to_traditional）的名稱為鍵；
       code_to_name 保留原始 ISIN 名稱供輸出顯示。
     - market：上市（在 tw_stock_list_isin.json 內）／上櫃／—（不在清單內）。
+    - 上市清單缺檔時直接報錯，不靜默退回空集合：空集合會讓全體代號
+      皆判為「上櫃」（run #15 摘要即因此全標上櫃，A-stage 庫內缺
+      evidence/tw_stock_list_isin.json）。isin_listed_path 為 None
+      時維持舊行為（全判上櫃），僅用於明確不需要市場別的呼叫端。
     """
     all_map = json.loads(Path(isin_all_path).read_text(encoding="utf-8"))
     listed = {}
-    if isin_listed_path and Path(isin_listed_path).exists():
-        listed = json.loads(Path(isin_listed_path).read_text(encoding="utf-8"))
+    if isin_listed_path is not None:
+        listed_path = Path(isin_listed_path)
+        if not listed_path.exists():
+            raise ValueError(
+                f"上市清單缺檔：{listed_path}（市場別將全判為上櫃，"
+                "拒絕靜默錯判；請確認檔案已同步，見 S20 待辦第 1 項）")
+        listed = json.loads(listed_path.read_text(encoding="utf-8"))
     name_to_code = {}
     code_to_name = {}
     code_to_market = {}
@@ -186,11 +195,17 @@ def load_dict(dict_path):
             "homographs": homographs}
 
 
-def apply_dict(text, dict_data, scope, window_texts=None):
+def apply_dict(text, dict_data, scope, window_texts=None,
+               segment_context=None):
     """對一段已轉繁文字套用財經詞典。
 
     scope: "asr" 或 "ocr"。window_texts：ASR 用，相鄰段落的文字
     （供 require_context_window 檢查，如「天息」需鄰段出現除息）。
+    segment_context：ASR 用，(full_texts, index)——全片已轉繁段落
+    清單與本段索引；有 require_context_window 的條目依該條目的
+    窗口半徑自 full_texts 取鄰段（半徑預設 2，與 window_texts 的
+    ±2 一致；半徑 >2 時取更寬的鄰段，如「中電」需 ±4 段內的 LBF
+    才認定為景碩誤聽）。無 segment_context 時沿用 window_texts。
     回傳 (corrected_text, applications)，applications 為
     [{wrong, correct, count}]。
     """
@@ -208,7 +223,17 @@ def apply_dict(text, dict_data, scope, window_texts=None):
             continue
         req = e.get("require_context", [])
         if req:
-            pool = out + "\n" + "\n".join(window_texts)
+            # S20-todo：require_context_window 終於生效（此前詞典
+            # 註解與本函式文件皆提及此鍵，但程式未實作，一律以 ±2
+            # 檢查；「天息」設 2 故行為不變，僅半徑 >2 的條目取寬窗）。
+            w = int(e.get("require_context_window", 2))
+            if segment_context is not None:
+                full, i = segment_context
+                pool_texts = (full[max(0, i - w):i]
+                              + full[i + 1:i + 1 + w])
+            else:
+                pool_texts = window_texts
+            pool = out + "\n" + "\n".join(pool_texts)
             if not any(r in pool for r in req):
                 continue
         n = out.count(wrong)
@@ -433,7 +458,8 @@ def match_asr_segments(segments, name_to_code, code_to_name,
     for i, seg in enumerate(segments):
         window = trad[max(0, i - 2):i] + trad[i + 1:i + 3]
         corr, apps = apply_dict(trad[i], dict_data, "asr",
-                                window_texts=window)
+                                window_texts=window,
+                                segment_context=(trad, i))
         corrected.append({
             "source_start_ms": int(seg["start"] * 1000),
             "source_end_ms": int(seg["end"] * 1000),
