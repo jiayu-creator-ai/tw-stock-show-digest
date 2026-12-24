@@ -140,9 +140,13 @@ def main():
             + ytdlp_impersonate_args()
             + ["-f", "bestaudio",
                "-o", os.path.join(MEDIA_DIR, "full_audio.%(ext)s"), URL], LOG)
-        # 注意：音訊不加 --concurrent-fragments——2026-12-24 實測，DASH 音訊
-        # format 251 加 8 併發會立即 403（兩次重現），不加則可下載（慢速約
-        # 40 KiB/s）；影片（HLS format 230）加 8 併發無損（§6.1 驗證通過）。
+        # 注意：音訊不加 --concurrent-fragments（與 A-stage 一致的保守做法）。
+        # S22-D 定案（checkpoint-resume-design.md §10）：無 impersonate 時
+        # 251 立即 403 是 redirect_loop 所致，與併發／251 無關（sequential
+        # 與 140 亦 403）；加 --impersonate chrome 後全片 251 下載＋斷點續傳
+        # 皆通過（SHA 與一次抓完一致）。併發 8＋impersonate 實測亦可（26 秒、
+        # 1.40 MiB/s），若日後要提速再評估；影片（HLS format 230）加 8 併發
+        # 無損（§6.1 驗證通過）。
         audio = find_audio()
         if audio is None:
             raise SystemExit("音訊下載後找不到檔案")
