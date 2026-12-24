@@ -43,7 +43,7 @@ import sys
 from collections import Counter
 from difflib import SequenceMatcher
 
-VERSION = "1.2.1"
+VERSION = "1.2.2"
 
 # ---------------------------------------------------------------------------
 # Column definitions (frozen interface)
@@ -233,6 +233,19 @@ def _shares_block(a, b):
     return False
 
 
+# Generic market suffixes (KY / DR / TDR): a shared suffix is not name
+# evidence.  The fuzzy match below is therefore computed on the name
+# stem (suffix stripped from both sides).  This is a suffix *class*,
+# not a list of stocks: every -KY / -DR / -TDR name is treated the
+# same way.
+_MARKET_SUFFIX_RE = re.compile(r"[-‐‑‒–—―－](KY|DR|TDR)$", re.IGNORECASE)
+
+
+def _strip_market_suffix(name):
+    """Remove a trailing generic market suffix (-KY / -DR / -TDR)."""
+    return _MARKET_SUFFIX_RE.sub("", name)
+
+
 class _NameIndex:
     """Exact / substring / fuzzy lookup of stock names to codes."""
 
@@ -246,10 +259,11 @@ class _NameIndex:
         """Resolve one OCR name token to exactly one code, else None.
 
         Exact match wins; then a token that is (or contains) exactly one
-        stock name; then a fuzzy match (ratio >= 0.65) that is clearly
-        better than the runner-up.  Anything ambiguous returns None.
-        Results are cached: a full fuzzy scan over the list is ~ms per
-        token and a 293-frame OCR repeats the same tokens constantly.
+        stock name; then a fuzzy match (stem ratio >= 0.65) that is
+        clearly better than the runner-up.  Anything ambiguous returns
+        None.  Results are cached: a full fuzzy scan over the list is
+        ~ms per token and a 293-frame OCR repeats the same tokens
+        constantly.
         """
         if not token or len(token) < 2:
             return None
@@ -276,12 +290,25 @@ class _NameIndex:
             return None
         best, second = None, 0.0
         best_ratio = 0.0
+        # _NameIndex threshold fix 2026-12-24: fuzzy evidence must come
+        # from the name stem, not a shared generic market suffix.
+        # "宇-KY" (OCR-truncated 環宇-KY) scored 0.667 against 世芯-KY
+        # on the "-KY" suffix alone (stem 宇 vs 世芯: zero overlap)
+        # and was misresolved to 3661 when the digest-only list lacked
+        # 4991.  Compare stems instead, so a shared suffix can never
+        # by itself carry a match.
+        token_stem = _strip_market_suffix(token)
+        if not token_stem:
+            return None
         for name in self.names:
-            # ratio >= 0.65 needs similar lengths; skip hopeless pairs
-            if 2 * min(len(token), len(name)) \
-                    / (len(token) + len(name)) < 0.65:
+            stem = _strip_market_suffix(name)
+            if not stem:
                 continue
-            r = SequenceMatcher(None, token, name).ratio()
+            # ratio >= 0.65 needs similar lengths; skip hopeless pairs
+            if 2 * min(len(token_stem), len(stem)) \
+                    / (len(token_stem) + len(stem)) < 0.65:
+                continue
+            r = SequenceMatcher(None, token_stem, stem).ratio()
             if r > best_ratio:
                 second, best_ratio, best = best_ratio, r, name
             elif r > second:
@@ -290,13 +317,17 @@ class _NameIndex:
                 or best_ratio - second < 0.05:
             return None
         # A fuzzy match must share a contiguous 2-char block with the
-        # name, or share first and last characters: this rejects
-        # scattered 2-char coincidences such as 中源 -> 中聯資源
-        # (ratio 0.667, blocks "中" and "源" only), while keeping real
-        # OCR misreads such as 德而得 -> 億而得 (shares "而得") and
-        # 玉昌光 -> 玉晶光 (shares first 玉 and last 光).
-        if not _shares_block(token, best) \
-                and not (token[0] == best[0] and token[-1] == best[-1]):
+        # name stem, or share the stem's first and last characters:
+        # this rejects scattered 2-char coincidences such as 中源 ->
+        # 中聯資源 (ratio 0.667, blocks "中" and "源" only), while
+        # keeping real OCR misreads such as 德而得 -> 億而得 (shares
+        # "而得") and 玉昌光 -> 玉晶光 (shares first 玉 and last 光).
+        # The check runs on stems, so the "-KY" suffix can no longer
+        # supply the shared block or the shared last character.
+        best_stem = _strip_market_suffix(best)
+        if not _shares_block(token_stem, best_stem) \
+                and not (token_stem[0] == best_stem[0]
+                         and token_stem[-1] == best_stem[-1]):
             return None
         return self.by_name[best]
 
