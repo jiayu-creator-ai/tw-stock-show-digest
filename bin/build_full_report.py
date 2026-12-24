@@ -19,6 +19,9 @@ stock_matches、Gemini 兩段摘要 raw JSON、yt-dlp-dump.json）
   無檔時嘗試以該模組即時解析 OCR；皆無時兩節顯示未檢出，不報錯。
   投影片數值一律標註為「節目投影片數據」，非報告自算；B10–B12
   補算欄位與投影片數據明確區分。缺值標「—」，未解析出代號標「未解析」。
+  二十節另可併入選填的 evidence/oral_supplements.json 口述補充
+  （見 CPO_ORAL_SUPPLEMENT）：逐條標「節目口述」與時間，與投影片
+  萃取的條文明確區分；無檔時二十節僅呈現投影片內容。
 B13 事後驗證不在本報告內（見 bin/verify_next_day.py，隔日介面）。
 
 鐵律：
@@ -36,7 +39,17 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
+
+# CPO_ORAL_SUPPLEMENT（S22 item 3）：二十節口述補充併入機制（通用，
+# 非單集寫死）。選填來源檔 <evidence-dir>/oral_supplements.json：
+#   {"supplements": [{"logic_title": "CPO評語", "time_s": 1657,
+#                     "time_end_s": 1688, "text": "…"}]}
+# 併入二十節對應標題的邏輯條目，逐條以 source="oral" 標示，渲染時標
+# 「節目口述」與時間，與投影片萃取的條文區分；無檔、格式錯誤或標題
+# 對不上既有邏輯條目時不併入、不報錯（標題對不上者記一則警告）。
+ORAL_SUPPLEMENTS_FILE = "oral_supplements.json"
+ORAL_SUPPLEMENT_MARKER = "CPO_ORAL_SUPPLEMENT"
 
 # 已知名稱易與常用詞混淆的股票（S6／S7 實證：成交量用語「大量」誤判為
 # 3167 大量；此表為專案知識，非單集寫死，見 A9 說明）。
@@ -376,7 +389,9 @@ def load_evidence(ev_dir, digest_path):
             # <evidence-dir>/../tw_stock_list_all.json（主程式與 A-stage
             # 皆有）；缺檔時才退回 digest 的當集名錄。digest 名錄缺
             # 4991／3363 時，模糊比對曾把 CPO「環宇-KY」誤判為 3661
-            # 世芯-KY（實測），完整名錄可避免此類誤判。
+            # 世芯-KY（S21 實測）；S22 item 5 已根治 _NameIndex 模糊
+            # 比對（主幹證據制，見 slide_tables.py v1.2.2），該誤判
+            # 不再發生，完整名錄優先順序仍保留為縱深防禦。
             list_path = ev.parent / "tw_stock_list_all.json"
             if list_path.exists():
                 stock_list = str(list_path)
@@ -395,6 +410,18 @@ def load_evidence(ev_dir, digest_path):
         except Exception:  # noqa: BLE001
             # 模組缺失或解析失敗皆視為未檢出，不中斷報告產生。
             pass
+
+    # 口述補充（二十節，見 CPO_ORAL_SUPPLEMENT）：選填的
+    # oral_supplements.json；無檔／解析失敗時不併入、不報錯。
+    data["oral_supplements"] = []
+    osp = ev / ORAL_SUPPLEMENTS_FILE
+    if osp.exists():
+        try:
+            osj = _load_json(osp)
+            data["oral_supplements"] = osj.get("supplements") or []
+            data["files_used"]["oral_supplements"] = osp.name
+        except Exception as e:  # noqa: BLE001
+            data["warnings"].append(f"{osp.name} 解析失敗：{e}")
     return data
 
 
@@ -757,6 +784,44 @@ def count_keywords(asr_text, words):
 
 
 # ------------------------------------------------------------ 模型組裝
+def _merge_oral_supplements(logics, supplements, warnings):
+    """把口述補充併入二十節邏輯條目（CPO_ORAL_SUPPLEMENT）。
+
+    每條 supplement 以 logic_title 對應既有邏輯條目，附加為
+    {"text", "time_s", "source": "oral"} 的條目（置於該條投影片條文
+    之後）；標題對不上、無文字或 time_s 非數字者略過並記警告。
+    回傳 (合併後 logics, 併入條數)。不修改傳入的 logics。
+    """
+    merged = []
+    for lg in logics or []:
+        cp = dict(lg)
+        cp["items"] = list(lg.get("items") or [])
+        merged.append(cp)
+    by_title = {lg.get("title"): lg for lg in merged}
+    n = 0
+    for sp in supplements or []:
+        if not isinstance(sp, dict):
+            continue
+        title = sp.get("logic_title")
+        text = (sp.get("text") or "").strip()
+        t = sp.get("time_s")
+        target = by_title.get(title)
+        if target is None:
+            warnings.append(
+                f"[{ORAL_SUPPLEMENT_MARKER}] 口述補充標題無對應邏輯"
+                f"條目，已略過：{title}")
+            continue
+        if not text or not isinstance(t, (int, float)):
+            warnings.append(
+                f"[{ORAL_SUPPLEMENT_MARKER}] 口述補充缺文字或時間，"
+                f"已略過：{title}")
+            continue
+        target["items"].append({"text": text, "time_s": int(t),
+                                "source": "oral"})
+        n += 1
+    return merged, n
+
+
 def build_model(data, show, market):
     tm = build_transcript_model(data)
     lines = tm["lines"]
@@ -849,6 +914,11 @@ def build_model(data, show, market):
     else:
         cast = []
 
+    # 二十節口述補充：併入對應標題的邏輯條目（無檔時 n 為 0，不變）。
+    slide_logics, n_oral = _merge_oral_supplements(
+        (data.get("slide_tables") or {}).get("logics") or [],
+        data.get("oral_supplements") or [], data["warnings"])
+
     model = {
         "show": show, "digest": digest, "matches": matches,
         "stats": stats, "lines": lines, "slides": tm["slides"],
@@ -863,7 +933,8 @@ def build_model(data, show, market):
         "market": market or {},
         "video_id": data["video_id"],
         "slide_tables": (data.get("slide_tables") or {}).get("tables") or [],
-        "slide_logics": (data.get("slide_tables") or {}).get("logics") or [],
+        "slide_logics": slide_logics,
+        "n_oral_supplements": n_oral,
         "slide_tables_source": data.get("slide_tables_source") or "none",
         "stock_name_by_code": {s["code"]: s["name"] for s in stocks},
         "stock_codes": {s["code"] for s in stocks},
@@ -1676,14 +1747,27 @@ def _sec_disciplines(m):
                 if isinstance(it, dict):
                     tx = it.get("text") or ""
                     it_t = it.get("time_s")
-                    h.append(f"<li>{esc(tx)}"
-                             + (f" <span class=\"small\">"
-                                f"[{fmt_time(it_t)}]</span>" if it_t is not None
-                                else "")
-                             + "</li>")
+                    if it.get("source") == "oral":
+                        # 口述補充：與投影片萃取區分，標「節目口述」與時間。
+                        tag = ("節目口述 " + fmt_time(it_t)
+                               if it_t is not None else "節目口述")
+                        h.append(f"<li>{esc(tx)}"
+                                 f" <span class=\"small\">[{tag}]</span>"
+                                 "</li>")
+                    else:
+                        h.append(f"<li>{esc(tx)}"
+                                 + (f" <span class=\"small\">"
+                                    f"[{fmt_time(it_t)}]</span>" if it_t is not None
+                                    else "")
+                                 + "</li>")
                 else:
                     h.append(f"<li>{esc(it)}</li>")
             h.append("</ol>")
+            if any(isinstance(it, dict) and it.get("source") == "oral"
+                   for it in items):
+                h.append('<p class="small">標「節目口述」者為節目口頭補充'
+                         '（ASR 逐字稿，見 oral_supplements.json），'
+                         '非投影片文字。</p>')
         note = lg.get("note") or ""
         if note:
             h.append(f'<p class="small">{esc(note)}</p>')
@@ -1752,7 +1836,10 @@ def render_html(m):
          f"僅投影片列出 {len(m['slide_only'])} 檔｜投影片數據表 "
          f"{len(m['slide_tables'])} 張（"
          f"{sum(len(t.get('rows') or []) for t in m['slide_tables'])} 列）"
-         f"｜選股紀律 {len(m['slide_logics'])} 條</p>",
+         f"｜選股紀律 {len(m['slide_logics'])} 條"
+         + (f"（含口述補充 {m.get('n_oral_supplements', 0)} 條）"
+            if m.get("n_oral_supplements") else "")
+         + "</p>",
          toc]
     sections = [
         _sec_market(m), _sec_stocks(m), _sec_themes(m), _sec_support(m),
@@ -1820,7 +1907,12 @@ def render_html(m):
              "數值皆為節目投影片數據，非報告自算；缺值標「—」，投影片未列"
              "代號者標「未解析」；選股紀律的連結股票僅指向附表已有錨點者。"
              "</li>"
-             f"<li>節目設定：{esc(show['display_name'])}（{esc(show['key'])}，"
+             + (f"<li>二十節口述補充：共 {m.get('n_oral_supplements', 0)} 條，"
+                "來源為 evidence/oral_supplements.json（ASR 逐字稿），"
+                "逐條標「節目口述」與時間，與投影片萃取區分；無該檔時"
+                "二十節僅呈現投影片內容。</li>"
+                if m.get("n_oral_supplements") else "")
+             + f"<li>節目設定：{esc(show['display_name'])}（{esc(show['key'])}，"
              f"分析師模式 {esc(show.get('analyst_mode', ''))}）；"
              "設定檔見 shows.yaml。</li>"
              "</ul>")
