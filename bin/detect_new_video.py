@@ -23,6 +23,13 @@
 - 已在 data/processed.json 的影片跳過（成功跳過，非失敗）。防呆機制
   預設開啟；測試階段可以 --allow-reprocess 關掉（只供手動觸發使用，
   排程永遠開啟防呆）。
+- 節目偵測條件（shows.yaml 的 detect，依 --channel-id 對應節目）：
+  title_must_contain（標題須含該字串，例「全集」）、max_duration_s
+  （片長上限，例 7200 秒，過濾數小時直播 VOD）、min_duration_s
+  （片長下限，與 --min-duration 取較大者）。條件為空的節目行為不變。
+  標題不符者整筆排除（不是只降優先順序：VOD 片長更長，若只降順序
+  仍會以「同日最長」勝出）；上限內無符合者退到前一個開市日，兩日
+  皆無則跳過當日。--force-url 手動指定模式不套用此過濾。
 
 輸出 JSON（同時寫 --out 與 stdout）：
   {"status": "new"|"skip", "video_id": ..., "url": ..., "title": ...,
@@ -35,6 +42,8 @@
 """
 import argparse
 import json
+import os
+import re
 import subprocess
 import sys
 import time
@@ -160,13 +169,16 @@ def fetch_playlist(playlist_id):
 
 
 def fetch_rss_dates(channel_id):
-    """從頻道公開 RSS 讀取最近影片的上傳日（免金鑰、免 yt-dlp）。
+    """從頻道公開 RSS 讀取最近影片的上傳日與標題（免金鑰、免 yt-dlp）。
 
-    回傳 {video_id: "YYYYMMDD"}；失敗回傳 {}（不拋錯，交給其他來源）。
+    回傳 ({video_id: "YYYYMMDD"}, {video_id: title})；失敗回傳 ({}, {})。
     published 為 UTC 時間，與台北日差至多 1 天，兩天窗口可吸收此誤差。
     2026-12-19 run #2 教訓：runner 上 flat 清單條目缺 upload_date 且
     單部 --dump-json 也取不到，導致當日新片被誤判跳過；RSS 是不經
     yt-dlp 的獨立來源，優先於單部查詢。
+    2026-12-24 fortune 乾跑教訓：flat 清單標題有時是 YouTube 自動翻譯
+    的英文版（不含「全集」），RSS 標題為原始中文；標題比對須以 RSS
+    標題、再以單部中繼資料標題為備援，否則真全集會被誤排除。
     """
     url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
     try:
@@ -175,16 +187,18 @@ def fetch_rss_dates(channel_id):
             root = ET.fromstring(r.read())
     except Exception as e:  # noqa: BLE001 - RSS 只是備援來源，失敗就換來源
         log(f"RSS 讀取失敗：{e}（改用其他來源）")
-        return {}
+        return {}, {}
     ns = {"a": "http://www.w3.org/2005/Atom",
           "yt": "http://www.youtube.com/xml/schemas/2015"}
-    dates = {}
+    dates, titles = {}, {}
     for e in root.findall("a:entry", ns):
         vid = (e.findtext("yt:videoId", "", ns) or "").strip()
         pub = (e.findtext("a:published", "", ns) or "").strip()
         if vid and len(pub) >= 10:
             dates[vid] = pub[:10].replace("-", "")
-    return dates
+        if vid:
+            titles[vid] = (e.findtext("a:title", "", ns) or "").strip()
+    return dates, titles
 
 
 def fetch_video_meta(video_id):
@@ -222,6 +236,199 @@ def load_processed(path):
     return data.get("videos", {}) if isinstance(data, dict) else {}
 
 
+def _unquote(v):
+    v = v.strip()
+    if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+        return v[1:-1]
+    return v
+
+
+def _parse_shows_yaml(path):
+    """極簡 shows.yaml 解析（stdlib only，不依賴 PyYAML）。
+
+    只讀 shows 清單中每節目的 key／channel_id／detect 三層
+    （title_must_contain／max_duration_s／min_duration_s）。
+    格式不符或檔案缺失時回傳 {}（不拋錯，呼叫端退回無條件行為）。
+    """
+    shows, cur, in_detect = {}, None, False
+    try:
+        lines = Path(path).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return shows
+    for raw in lines:
+        line = raw.rstrip()
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        indent = len(line) - len(line.lstrip())
+        s = line.strip()
+        m = re.match(r"-\s+key:\s*(\S+)\s*$", s)
+        if m and indent <= 2:
+            cur = _unquote(m.group(1))
+            shows[cur] = {"channel_id": "", "detect": {}}
+            in_detect = False
+            continue
+        if cur is None:
+            continue
+        if indent <= 4:
+            in_detect = False
+            if s.startswith("detect:"):
+                if s != "detect: {}":
+                    in_detect = True
+                continue
+            m = re.match(r"channel_id:\s*(.+)$", s)
+            if m:
+                shows[cur]["channel_id"] = _unquote(m.group(1))
+            continue
+        if in_detect:
+            m = re.match(r"title_must_contain:\s*(.+)$", s)
+            if m:
+                shows[cur]["detect"]["title_must_contain"] = _unquote(m.group(1))
+                continue
+            m = re.match(r"(max_duration_s|min_duration_s):\s*(\d+)", s)
+            if m:
+                shows[cur]["detect"][m.group(1)] = int(m.group(2))
+    return shows
+
+
+def find_shows_yaml(explicit=""):
+    """找 shows.yaml：--shows-yaml＞SHOWS_YAML 環境變數＞bin/../shows.yaml
+    ＞cwd/shows.yaml＞cwd/github-a-stage/shows.yaml。找不到回 None。"""
+    cands = []
+    if explicit:
+        cands.append(Path(explicit))
+    if os.environ.get("SHOWS_YAML"):
+        cands.append(Path(os.environ["SHOWS_YAML"]))
+    here = Path(__file__).resolve().parent
+    cands += [here.parent / "shows.yaml", Path.cwd() / "shows.yaml",
+              Path.cwd() / "github-a-stage" / "shows.yaml"]
+    for p in cands:
+        if p.is_file():
+            return p
+    return None
+
+
+def load_show_detect(channel_id, shows_yaml=""):
+    """依 channel_id 從 shows.yaml 讀偵測條件；找不到檔案／節目／條件
+    時回 {}（行為不變）。回傳例：{"title_must_contain": "全集",
+    "max_duration_s": 7200}。"""
+    path = find_shows_yaml(shows_yaml)
+    if path is None:
+        log("未找到 shows.yaml，偵測條件為空（行為不變）")
+        return {}
+    shows = _parse_shows_yaml(path)
+    for key, show in shows.items():
+        if show.get("channel_id") == channel_id:
+            detect = show.get("detect") or {}
+            if detect:
+                log(f"節目 {key} 偵測條件（{path}）：{detect}")
+            return detect
+    return {}
+
+
+def select_candidate(entries, accepted, target, prev, processed,
+                     min_duration, detect, fetch_meta, rss_dates,
+                     rss_titles=None):
+    """候選影片選擇（純邏輯，可單元測試；不做網路呼叫以外的事）。
+
+    entries：flat 清單條目；fetch_meta：vid -> dict|None（單部中繼資料，
+    呼叫端可帶快取）；rss_dates：{vid: YYYYMMDD}；rss_titles：
+    {vid: title}（RSS 原始標題）。
+    detect：{"title_must_contain": str, "max_duration_s": int}（可空）。
+    回傳 (result, logs)：result 與 main 輸出的 JSON 同格式。
+
+    選片順序：先比目標日再比片長（見 main 註解）；detect 條件為硬性
+    過濾——標題不含 title_must_contain 者整筆排除（VOD 片長更長，
+    只降順序仍會以同日最長勝出），片長超過 max_duration_s 者排除；
+    兩日皆無符合者跳過當日，不退回不符條件的影片。
+    標題來源順序（2026-12-24 fortune 乾跑教訓）：flat 清單標題有時
+    是 YouTube 自動翻譯的英文版（不含「全集」），故比對先用 flat
+    標題，不符再看 RSS 原始標題，最後以單部中繼資料標題為準；
+    三者皆不含才排除。
+    """
+    logs = []
+    title_must = (detect or {}).get("title_must_contain") or ""
+    max_dur = (detect or {}).get("max_duration_s")
+    meta_cache = {}
+
+    def _meta(vid):
+        if vid not in meta_cache:
+            meta_cache[vid] = fetch_meta(vid)
+        return meta_cache[vid]
+
+    by_date = {}  # upload_date -> best candidate dict
+    best_dur = {}  # upload_date -> best duration
+    saw_in_window = False
+    saw_processed = False
+    saw_title_mismatch = False
+    saw_over_max = False
+    for e in entries:
+        vid = e.get("id", "")
+        if not vid:
+            continue
+        meta = _meta(vid) if not (e.get("upload_date") or rss_dates.get(vid)) else None
+        up = (e.get("upload_date") or rss_dates.get(vid)
+              or (meta or {}).get("upload_date") or "")
+        if up not in accepted:
+            continue
+        saw_in_window = True
+        title = e.get("title") or ""
+        if title_must and title_must not in title:
+            title = (rss_titles or {}).get(vid) or title
+        if title_must and title_must not in title:
+            meta = meta if meta is not None else _meta(vid)
+            title = (meta or {}).get("title") or title
+        if title_must and title_must not in title:
+            saw_title_mismatch = True
+            logs.append(f"影片 {vid}（上傳日 {up}）標題不含「{title_must}」，跳過")
+            continue
+        dur = e.get("duration")
+        if dur is None:
+            meta = meta if meta is not None else _meta(vid)
+            dur = (meta or {}).get("duration")
+        if dur is None or dur < min_duration:
+            logs.append(f"影片 {vid}（上傳日 {up}，片長 {dur} 秒）低於門檻，跳過")
+            continue
+        if max_dur is not None and dur > max_dur:
+            saw_over_max = True
+            logs.append(f"影片 {vid}（上傳日 {up}，片長 {dur} 秒）"
+                        f"超過上限 {max_dur} 秒（疑似直播 VOD），跳過")
+            continue
+        if vid in processed:
+            saw_processed = True
+            logs.append(f"影片 {vid}（上傳日 {up}，片長 {dur} 秒）已處理過，跳過")
+            continue
+        if dur > best_dur.get(up, -1):
+            best_dur[up] = dur
+            by_date[up] = {"status": "new", "video_id": vid,
+                           "url": f"https://www.youtube.com/watch?v={vid}",
+                           "title": title, "upload_date": up,
+                           "reason": f"上傳日 {up} 在接受窗口內、片長 {dur} 秒且未處理過"}
+    result = {"status": "skip", "video_id": "", "url": "", "title": "",
+              "upload_date": "", "reason": ""}
+    for d in (target.strftime("%Y%m%d"), prev.strftime("%Y%m%d")):
+        if d in by_date:
+            result = by_date[d]
+            break
+    else:
+        if saw_processed:
+            result["reason"] = "接受窗口內的影片皆已處理過，跳過"
+        elif saw_title_mismatch or saw_over_max:
+            bits = []
+            if saw_title_mismatch:
+                bits.append(f"標題須含「{title_must}」")
+            if saw_over_max:
+                bits.append(f"片長上限 {max_dur} 秒")
+            result["reason"] = ("接受窗口內無符合偵測條件（" + "／".join(bits)
+                                + "）的未處理影片，跳過")
+        elif saw_in_window:
+            result["reason"] = "接受窗口內無符合片長門檻的未處理影片，跳過"
+        else:
+            result["reason"] = "清單為空或無可用條目，跳過"
+    if not result["reason"]:
+        result["reason"] = "無符合條件的新片，跳過"
+    return result, logs
+
+
 def main():
     ap = argparse.ArgumentParser(description="偵測理財達人秀最新一集（未處理者）")
     ap.add_argument("--channel-id", default=CHANNEL_ID)
@@ -233,6 +440,8 @@ def main():
                     help="關閉防呆：忽略已處理紀錄，允許重複產製同一集數。只供測試階段手動觸發使用，排程永遠開啟防呆")
     ap.add_argument("--force-url", default="",
                     help="手動指定影片網址（workflow_dispatch 測試用），跳過偵測")
+    ap.add_argument("--shows-yaml", default="",
+                    help="shows.yaml 路徑（預設自動尋找：bin/../shows.yaml、cwd/shows.yaml 等）")
     ap.add_argument("--out", required=True, help="偵測結果 JSON 輸出路徑")
     args = ap.parse_args()
 
@@ -290,18 +499,27 @@ def main():
     data = fetch_playlist(playlist_id)
     entries = data.get("entries") or []
     log(f"清單取回 {len(entries)} 筆")
-    rss_dates = fetch_rss_dates(args.channel_id)
+    rss_dates, rss_titles = fetch_rss_dates(args.channel_id)
     if rss_dates:
         log(f"RSS 取回 {len(rss_dates)} 筆上傳日")
 
-    result = {"status": "skip", "video_id": "", "url": "", "title": "",
-              "upload_date": "", "reason": ""}
-    # 候選影片：上傳日在接受窗口內、片長達門檻、未處理過（防呆開啟時）。
+    # 節目偵測條件（shows.yaml 的 detect，依 --channel-id 對應節目）：
+    # 無條件的節目（例理財達人秀 detect: {}）回 {}，行為不變。
+    detect = load_show_detect(args.channel_id, args.shows_yaml)
+    min_duration = args.min_duration
+    if detect.get("min_duration_s"):
+        min_duration = max(min_duration, int(detect["min_duration_s"]))
+        log(f"片長下限改為 {min_duration} 秒（shows.yaml detect）")
+
+    # 候選影片：上傳日在接受窗口內、符合偵測條件（標題／片長上限）、
+    # 片長達門檻、未處理過（防呆開啟時）。
     # 選片順序：先比目標日（今天是開市日就是今天，休市日就是前一個開市日），
     # 目標日無候選才退到前一個開市日（逾時上傳的補上）；同一日內取片長最長者
     # （完整節目最長，分段次之，短片最短）；平手取清單較前者（較新）。
     # 教訓：2026-12-19 實測，跨日直接比片長會選到 12/17 的 2984 秒完整版，
     # 而非目標日 12/18 的 2931 秒完整版——長短差 53 秒不能凌駕目標日。
+    # 偵測條件為硬性過濾（見 select_candidate）：標題不含指定字串或片長
+    # 超過上限者整筆排除，兩日皆無符合者跳過當日，不退回不符條件的影片。
     meta_cache = {}
 
     def _meta(vid):
@@ -309,51 +527,12 @@ def main():
             meta_cache[vid] = fetch_video_meta(vid)
         return meta_cache[vid]
 
-    by_date = {}  # upload_date -> best candidate dict
-    best_dur = {}  # upload_date -> best duration
-    saw_in_window = False
-    saw_processed = False
-    for e in entries:
-        vid = e.get("id", "")
-        if not vid:
-            continue
-        meta = _meta(vid) if not (e.get("upload_date") or rss_dates.get(vid)) else None
-        up = (e.get("upload_date") or rss_dates.get(vid)
-              or (meta or {}).get("upload_date") or "")
-        if up not in accepted:
-            continue
-        saw_in_window = True
-        dur = e.get("duration")
-        if dur is None:
-            meta = meta if meta is not None else _meta(vid)
-            dur = (meta or {}).get("duration")
-        if dur is None or dur < args.min_duration:
-            log(f"影片 {vid}（上傳日 {up}，片長 {dur} 秒）低於門檻，跳過")
-            continue
-        if vid in processed:
-            saw_processed = True
-            log(f"影片 {vid}（上傳日 {up}，片長 {dur} 秒）已處理過，跳過")
-            continue
-        if dur > best_dur.get(up, -1):
-            best_dur[up] = dur
-            by_date[up] = {"status": "new", "video_id": vid,
-                           "url": f"https://www.youtube.com/watch?v={vid}",
-                           "title": e.get("title", ""), "upload_date": up,
-                           "reason": f"上傳日 {up} 在接受窗口內、片長 {dur} 秒且未處理過"}
-    for d in (target.strftime("%Y%m%d"), prev.strftime("%Y%m%d")):
-        if d in by_date:
-            result = by_date[d]
-            break
-    else:
-        if saw_processed:
-            result["reason"] = "接受窗口內的影片皆已處理過，跳過"
-        elif saw_in_window:
-            result["reason"] = "接受窗口內無符合片長門檻的未處理影片，跳過"
-        else:
-            result["reason"] = "清單為空或無可用條目，跳過"
+    result, sel_logs = select_candidate(
+        entries, accepted, target, prev, processed, min_duration, detect,
+        _meta, rss_dates, rss_titles)
+    for line in sel_logs:
+        log(line)
 
-    if not result["reason"]:
-        result["reason"] = "無符合條件的新片，跳過"
     Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2),
                               encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
