@@ -60,10 +60,45 @@ jobs:
           fi
           echo "GEMINI_API_KEY 已設定（值不會印出）。"
 
-      - name: 安裝 Deno（yt-dlp 的 JavaScript runtime）
-        uses: denoland/setup-deno@v2
+      # 2026-12-24：Deno 下載連續兩次被網路中斷（run #25、#26，皆死在安裝 Deno），
+      # 且 VM 約每 30 分鐘換機、會清掉 runner 家目錄，磁碟快取留不住。改用 GitHub
+      # Actions cache（遠端存放、每日排程保持熱度）＋下載重試迴圈根治。
+      - name: 快取 Deno（避免每次從 GitHub 下載）
+        id: cache-deno
+        uses: actions/cache@v4
         with:
-          deno-version: v2.x
+          path: ~/.deno
+          key: deno-${{ runner.os }}-2.9.10
+          restore-keys: |
+            deno-${{ runner.os }}-
+
+      - name: 安裝 Deno（快取未命中時下載，含重試）
+        if: steps.cache-deno.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          DENO_VERSION="v2.9.10"
+          mkdir -p "$HOME/.deno/bin"
+          for i in 1 2 3 4 5; do
+            echo "Deno 下載嘗試 $i/5..."
+            if curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors \
+                -o /tmp/deno.zip \
+                "https://github.com/denoland/deno/releases/download/${DENO_VERSION}/deno-x86_64-unknown-linux-gnu.zip"; then
+              break
+            fi
+            echo "嘗試 $i 失敗，30 秒後重試..."
+            sleep 30
+          done
+          unzip -o -q /tmp/deno.zip -d "$HOME/.deno/bin"
+          chmod +x "$HOME/.deno/bin/deno"
+          rm -f /tmp/deno.zip
+          echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
+          "$HOME/.deno/bin/deno" --version
+
+      - name: 驗證 Deno（快取命中時補 PATH）
+        if: steps.cache-deno.outputs.cache-hit == 'true'
+        run: |
+          echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
+          deno --version
 
       - name: 啟動 PO Token 供應器（解 YouTube BotGuard 挑戰）
         run: |
