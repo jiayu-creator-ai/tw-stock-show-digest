@@ -613,8 +613,9 @@ def run_segment_asr(url, start, end, run_dir):
     run_dir = Path(run_dir)
     dur = end - start
     audio_tpl = str(run_dir / "seg_audio.%(ext)s")
-    run_ytdlp_retry([YTDLP, "--force-ipv4", "-f", "bestaudio",
-                     "-o", audio_tpl, url], timeout=600, label="音訊下載")
+    run_ytdlp_retry([YTDLP, "--force-ipv4"] + ytdlp_impersonate_args()
+                    + ["-f", "bestaudio", "-o", audio_tpl, url],
+                    timeout=600, label="音訊下載")
     audio = next(run_dir.glob("seg_audio.*"), None)
     if audio is None:
         raise SystemExit("音訊下載後找不到檔案")
