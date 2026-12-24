@@ -255,7 +255,9 @@ jobs:
             --data-dir data --program-date "$DATE" --video-id "$VID" \
             --video-title "${{ steps.detect.outputs.title }}" \
             --video-url "${{ steps.detect.outputs.url }}" \
-            --channel "${{ steps.show.outputs.channel_name }}"
+            --channel "${{ steps.show.outputs.channel_name }}" \
+            --listed-json evidence/tw_stock_list_isin.json \
+            --stock-matches "evidence/$VID/${VID}_full_stock_matches.json"
 
       - name: 寫入執行狀態
         if: always()
