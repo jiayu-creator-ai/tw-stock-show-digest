@@ -1,6 +1,6 @@
 {
   "schema_version": "tw-stock-show-digest/1",
-  "generated_at_utc": "2026-12-24T06:56:28Z",
+  "generated_at_utc": "2026-12-24T13:53:50Z",
   "program_date": "2026-12-23",
   "video_id": "1EnvOZUtNmM",
   "video_title": "【理財達人秀】又崩1396不打腳？打底不受傷 ASIC.CPO 2027羊威股！輝達降評 資安.PCB新舊愛攻略！鎖集團作帳！｜李兆華、朱家泓、股魚、翁士峻2026.12.23【電視完整版】",
@@ -10,9 +10,9 @@
   "close_basis": "未含 M07 外部查證：自動產製不含外部查核，波段狀態為無最新價資料",
   "disclaimer": "本資料為節目內容整理，僅供研究參考，不構成投資建議；價格為節目播出時畫面表格價位，非即時行情。",
   "summary": {
-    "n_stocks": 80,
+    "n_stocks": 79,
     "n_with_reference_price": 18,
-    "n_without_reference_price": 62,
+    "n_without_reference_price": 61,
     "n_priority": 0,
     "n_watch": 18
   },
@@ -20,7 +20,7 @@
     {
       "code": "1109",
       "name": "信大",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 991.9,
       "first_mentioned": "16:32",
       "sources": [
@@ -40,7 +40,7 @@
     {
       "code": "1216",
       "name": "統一",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2640,
       "first_mentioned": "44:00",
       "sources": [
@@ -60,7 +60,7 @@
     {
       "code": "1303",
       "name": "南亞",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 1220,
       "first_mentioned": "20:20",
       "sources": [
@@ -81,7 +81,7 @@
     {
       "code": "1603",
       "name": "華電",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2400,
       "first_mentioned": "40:00",
       "sources": [
@@ -102,7 +102,7 @@
     {
       "code": "1605",
       "name": "華新",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2720,
       "first_mentioned": "45:20",
       "sources": [
@@ -122,7 +122,7 @@
     {
       "code": "1752",
       "name": "南光",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 1640,
       "first_mentioned": "27:20",
       "sources": [
@@ -142,7 +142,7 @@
     {
       "code": "1806",
       "name": "冠軍",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2050,
       "first_mentioned": "34:10",
       "sources": [
@@ -162,7 +162,7 @@
     {
       "code": "2049",
       "name": "上銀",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2720,
       "first_mentioned": "45:20",
       "sources": [
@@ -182,7 +182,7 @@
     {
       "code": "2204",
       "name": "中華",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2240,
       "first_mentioned": "37:20",
       "sources": [
@@ -203,7 +203,7 @@
     {
       "code": "2301",
       "name": "光寶科",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 600,
       "first_mentioned": "10:00",
       "sources": [
@@ -224,7 +224,7 @@
     {
       "code": "2303",
       "name": "聯電",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2720,
       "first_mentioned": "45:20",
       "sources": [
@@ -244,7 +244,7 @@
     {
       "code": "2316",
       "name": "楠梓電",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 790,
       "first_mentioned": "13:10",
       "sources": [
@@ -264,7 +264,7 @@
     {
       "code": "2317",
       "name": "鴻海",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 1290,
       "first_mentioned": "21:30",
       "sources": [
@@ -284,7 +284,7 @@
     {
       "code": "2328",
       "name": "廣宇",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 1290,
       "first_mentioned": "21:30",
       "sources": [
@@ -304,7 +304,7 @@
     {
       "code": "2330",
       "name": "台積電",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 410,
       "first_mentioned": "06:50",
       "sources": [
@@ -325,7 +325,7 @@
     {
       "code": "2344",
       "name": "華邦電",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2720,
       "first_mentioned": "45:20",
       "sources": [
@@ -345,7 +345,7 @@
     {
       "code": "2368",
       "name": "金像電",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2250,
       "first_mentioned": "37:30",
       "sources": [
@@ -365,7 +365,7 @@
     {
       "code": "2382",
       "name": "廣達",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 600,
       "first_mentioned": "10:00",
       "sources": [
@@ -385,7 +385,7 @@
     {
       "code": "2383",
       "name": "台光電",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 410,
       "first_mentioned": "06:50",
       "sources": [
@@ -406,7 +406,7 @@
     {
       "code": "2395",
       "name": "研華",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2570,
       "first_mentioned": "42:50",
       "sources": [
@@ -426,7 +426,7 @@
     {
       "code": "2412",
       "name": "中華電",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2450,
       "first_mentioned": "40:50",
       "sources": [
@@ -447,7 +447,7 @@
     {
       "code": "2451",
       "name": "創見",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 790,
       "first_mentioned": "13:10",
       "sources": [
@@ -467,7 +467,7 @@
     {
       "code": "2454",
       "name": "聯發科",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 1300,
       "first_mentioned": "21:40",
       "sources": [
@@ -487,7 +487,7 @@
     {
       "code": "2455",
       "name": "全新",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 1610,
       "first_mentioned": "26:50",
       "sources": [
@@ -507,7 +507,7 @@
     {
       "code": "2464",
       "name": "盟立",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 790,
       "first_mentioned": "13:10",
       "sources": [
@@ -527,7 +527,7 @@
     {
       "code": "2471",
       "name": "資通",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2240,
       "first_mentioned": "37:20",
       "sources": [
@@ -547,7 +547,7 @@
     {
       "code": "2485",
       "name": "兆赫",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 800,
       "first_mentioned": "13:20",
       "sources": [
@@ -567,7 +567,7 @@
     {
       "code": "2492",
       "name": "華新科",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 600,
       "first_mentioned": "10:00",
       "sources": [
@@ -587,7 +587,7 @@
     {
       "code": "2495",
       "name": "普安",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2230,
       "first_mentioned": "37:10",
       "sources": [
@@ -607,7 +607,7 @@
     {
       "code": "2645",
       "name": "長榮航太",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 790,
       "first_mentioned": "13:10",
       "sources": [
@@ -625,29 +625,9 @@
       "priority_tier": "觀察"
     },
     {
-      "code": "2908",
-      "name": "特力",
-      "market": "上櫃",
-      "first_mentioned_s": 2790,
-      "first_mentioned": "46:30",
-      "sources": [
-        "OCR"
-      ],
-      "context": "節目內容提及",
-      "viewpoint": "僅提及",
-      "verification_status": "本地獨有（Gemini 清單未列）",
-      "n_mentions": 12,
-      "reference_price": null,
-      "stop_loss": null,
-      "take_profit": null,
-      "risk_reward": null,
-      "band_status": "無參考價，無法判定",
-      "priority_tier": "資料不足，不分級"
-    },
-    {
       "code": "3005",
       "name": "神基",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2720,
       "first_mentioned": "45:20",
       "sources": [
@@ -667,7 +647,7 @@
     {
       "code": "3008",
       "name": "大立光",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 1610,
       "first_mentioned": "26:50",
       "sources": [
@@ -687,7 +667,7 @@
     {
       "code": "3014",
       "name": "聯陽",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 1360,
       "first_mentioned": "22:40",
       "sources": [
@@ -707,7 +687,7 @@
     {
       "code": "3035",
       "name": "智原",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 1340,
       "first_mentioned": "22:20",
       "sources": [
@@ -787,7 +767,7 @@
     {
       "code": "3167",
       "name": "大量",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 491.4,
       "first_mentioned": "08:11",
       "sources": [
@@ -807,7 +787,7 @@
     {
       "code": "3189",
       "name": "景碩",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 420,
       "first_mentioned": "07:00",
       "sources": [
@@ -827,7 +807,7 @@
     {
       "code": "3231",
       "name": "緯創",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2720,
       "first_mentioned": "45:20",
       "sources": [
@@ -847,7 +827,7 @@
     {
       "code": "3406",
       "name": "玉晶光",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 1610,
       "first_mentioned": "26:50",
       "sources": [
@@ -867,7 +847,7 @@
     {
       "code": "3443",
       "name": "創意",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 1270,
       "first_mentioned": "21:10",
       "sources": [
@@ -928,7 +908,7 @@
     {
       "code": "3596",
       "name": "智易",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2770,
       "first_mentioned": "46:10",
       "sources": [
@@ -948,7 +928,7 @@
     {
       "code": "3661",
       "name": "世芯-KY",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 790,
       "first_mentioned": "13:10",
       "sources": [
@@ -968,7 +948,7 @@
     {
       "code": "3702",
       "name": "大聯大",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 600,
       "first_mentioned": "10:00",
       "sources": [
@@ -988,7 +968,7 @@
     {
       "code": "3704",
       "name": "合勤控",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2390,
       "first_mentioned": "39:50",
       "sources": [
@@ -1008,7 +988,7 @@
     {
       "code": "3706",
       "name": "神達",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2720,
       "first_mentioned": "45:20",
       "sources": [
@@ -1029,7 +1009,7 @@
     {
       "code": "4540",
       "name": "全球傳動",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 790,
       "first_mentioned": "13:10",
       "sources": [
@@ -1049,7 +1029,7 @@
     {
       "code": "4576",
       "name": "大銀微系統",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 790,
       "first_mentioned": "13:10",
       "sources": [
@@ -1090,7 +1070,7 @@
     {
       "code": "4919",
       "name": "新唐",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2740,
       "first_mentioned": "45:40",
       "sources": [
@@ -1252,7 +1232,7 @@
     {
       "code": "6128",
       "name": "上福",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 1460,
       "first_mentioned": "24:20",
       "sources": [
@@ -1312,7 +1292,7 @@
     {
       "code": "6285",
       "name": "啟碁",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2720,
       "first_mentioned": "45:20",
       "sources": [
@@ -1372,7 +1352,7 @@
     {
       "code": "6533",
       "name": "晶心科",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 1350,
       "first_mentioned": "22:30",
       "sources": [
@@ -1412,7 +1392,7 @@
     {
       "code": "6669",
       "name": "緯穎",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2720,
       "first_mentioned": "45:20",
       "sources": [
@@ -1472,7 +1452,7 @@
     {
       "code": "6834",
       "name": "天二科技",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 600,
       "first_mentioned": "10:00",
       "sources": [
@@ -1532,7 +1512,7 @@
     {
       "code": "7765",
       "name": "中華資安",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 2290,
       "first_mentioned": "38:10",
       "sources": [
@@ -1552,7 +1532,7 @@
     {
       "code": "8046",
       "name": "南電",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 410,
       "first_mentioned": "06:50",
       "sources": [
@@ -1592,7 +1572,7 @@
     {
       "code": "8112",
       "name": "至上",
-      "market": "上櫃",
+      "market": "上市",
       "first_mentioned_s": 600,
       "first_mentioned": "10:00",
       "sources": [
