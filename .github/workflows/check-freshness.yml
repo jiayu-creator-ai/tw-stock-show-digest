@@ -6,6 +6,10 @@
 # 為何是 12 天：台股最長休市為農曆春節，約 5 個交易日＋前後週末，
 # 最長約 9 天無新集數；12 天可避開春節誤報，又能及時發現停擺。
 # 告警 issue 標題含日期去重；heartbeat 內容只有時間戳，無任何資料。
+# 監看兩節目（moneyshow、fortune），檢查彼此獨立：一個停滯不影響另一個
+# 的判斷與告警；去重邏輯各自獨立；heartbeat 分開提交
+# （data/heartbeat.md、data/fortune/heartbeat.md），以便各自重置 60 天時鐘。
+# fortune 尚無任何摘要時（首跑前）跳過 fortune 檢查，不誤報。
 
 name: Check Freshness
 
@@ -33,25 +37,47 @@ jobs:
           import json, os
           from datetime import datetime, timezone
           from pathlib import Path
-          latest = Path("data/latest.json")
-          stale = True
-          age_days = None
-          if latest.exists():
-              try:
-                  d = json.loads(latest.read_text(encoding="utf-8"))
-                  gen = datetime.strptime(d["generated_at_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-                  age_days = (datetime.now(timezone.utc) - gen).days
-                  stale = age_days > 12
-              except (KeyError, ValueError, json.JSONDecodeError):
-                  stale = True
+
+          def check_show(latest_path):
+              """讀 latest.json 的 generated_at_utc，回 (stale, age_days)。
+              檔案缺失或損毀時視為停滯。"""
+              latest = Path(latest_path)
+              stale = True
+              age_days = None
+              if latest.exists():
+                  try:
+                      d = json.loads(latest.read_text(encoding="utf-8"))
+                      gen = datetime.strptime(d["generated_at_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+                      age_days = (datetime.now(timezone.utc) - gen).days
+                      stale = age_days > 12
+                  except (KeyError, ValueError, json.JSONDecodeError):
+                      stale = True
+              return stale, age_days
+
+          # moneyshow：現行行為不變
+          stale_ms, age_ms = check_show("data/latest.json")
+
+          # fortune：尚無任何摘要（首跑前）時跳過檢查，不誤報
+          fortune_digests = list(Path("data/fortune").glob("*/digest.json"))
+          skip_ft = len(fortune_digests) == 0
+          if skip_ft:
+              stale_ft, age_ft = False, None
+              print("財富達給厚尚無任何摘要，跳過 fortune 檢查。")
+          else:
+              stale_ft, age_ft = check_show("data/fortune/latest.json")
+
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"stale={'true' if stale else 'false'}\n")
-              f.write(f"age_days={age_days if age_days is not None else -1}\n")
-          print(f"最新摘要天數：{age_days}，是否停滯：{stale}")
+              f.write(f"stale_ms={'true' if stale_ms else 'false'}\n")
+              f.write(f"age_ms={age_ms if age_ms is not None else -1}\n")
+              f.write(f"stale_ft={'true' if stale_ft else 'false'}\n")
+              f.write(f"age_ft={age_ft if age_ft is not None else -1}\n")
+              f.write(f"skip_ft={'true' if skip_ft else 'false'}\n")
+          print(f"moneyshow 最新摘要天數：{age_ms}，是否停滯：{stale_ms}")
+          print(f"fortune 最新摘要天數：{age_ft}，是否停滯：{stale_ft}，是否跳過：{skip_ft}")
           EOF
 
-      - name: 停滯告警（開 issue）
-        if: steps.check.outputs.stale == 'true'
+      - name: moneyshow 停滯告警（開 issue）
+        if: steps.check.outputs.stale_ms == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -60,10 +86,26 @@ jobs:
           if gh issue list --state open --search "摘要停滯 in:title" --json title --jq '.[].title' | grep -qx "$TITLE"; then
             echo "停滯告警 issue 已存在，不重複開。"
           else
-            gh issue create --title "$TITLE" --body "最新摘要已 ${{ steps.check.outputs.age_days }} 天未更新（門檻 12 天）。
+            gh issue create --title "$TITLE" --body "最新摘要已 ${{ steps.check.outputs.age_ms }} 天未更新（門檻 12 天）。
           可能原因：每日排程被 60 天規則停用、YouTube 擷取長期失敗、Gemini 金鑰失效。
           請到 Actions 檢查 Daily Digest 最近執行紀錄：${{ github.server_url }}/${{ github.repository }}/actions/workflows/daily-digest.yml"
             echo "已開停滯告警 issue。"
+          fi
+
+      - name: fortune 停滯告警（開 issue）
+        if: steps.check.outputs.stale_ft == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATE_TW=$(TZ=Asia/Taipei date +%F)
+          TITLE="財富達給厚摘要停滯 $DATE_TW 超過 12 天未更新"
+          if gh issue list --state open --search "財富達給厚摘要停滯 in:title" --json title --jq '.[].title' | grep -qx "$TITLE"; then
+            echo "財富達給厚停滯告警 issue 已存在，不重複開。"
+          else
+            gh issue create --title "$TITLE" --body "財富達給厚最新摘要已 ${{ steps.check.outputs.age_ft }} 天未更新（門檻 12 天）。
+          可能原因：每日排程被 60 天規則停用、YouTube 擷取長期失敗、Gemini 金鑰失效。
+          請到 Actions 檢查 Fortune Digest 最近執行紀錄：${{ github.server_url }}/${{ github.repository }}/actions/workflows/fortune-digest.yml"
+            echo "已開財富達給厚停滯告警 issue。"
           fi
 
       - name: 提交 heartbeat（重置 60 天時鐘）
@@ -75,4 +117,15 @@ jobs:
           printf '看門狗檢查時間（UTC）：%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > data/heartbeat.md
           git add data/heartbeat.md
           git diff --cached --quiet || git commit -m "chore: watchdog heartbeat $(date -u +%F)"
+          git push
+
+      - name: 提交 fortune heartbeat（重置 60 天時鐘）
+        if: always() && steps.check.outputs.skip_ft == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p data/fortune
+          printf '看門狗檢查時間（UTC）：%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > data/fortune/heartbeat.md
+          git add data/fortune/heartbeat.md
+          git diff --cached --quiet || git commit -m "chore: watchdog heartbeat fortune $(date -u +%F)"
           git push
