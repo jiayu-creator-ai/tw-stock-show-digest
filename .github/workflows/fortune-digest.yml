@@ -1,0 +1,403 @@
+# 財富達給厚摘要（A-stage）：財富達給厚 → 結構化股票表（公開 JSON＋CSV）
+#
+# 觸發：週一至週五 14:00 UTC＝22:00 台北時間（GitHub cron 一律用 UTC）。
+# 為何選 22:00：節目 19:00 播出，YouTube 完整版通常於 20:00–21:00 上傳，
+# 22:00 執行留有緩衝；若上傳逾時，偵測窗口含前一個開市日（見 detect_new_video.py），
+# 隔天會補上，不會漏集。休市日抓前一個開市日的節目；無新片為正常跳過，非失敗。
+# 手動觸發（workflow_dispatch）可指定影片網址做測試，或關閉防呆重跑同一集。
+# 排程只在預設分支（main）生效；公開儲存庫 60 天無活動會靜默停用排程，
+# 本流程每天提交 data/fortune/status.json（有產出或跳過皆提交），活動不斷，時鐘歸零。
+#
+# 資料路徑分離（與 23:00 理財達人秀 daily-digest.yml 共存的關鍵設計）：
+# 本流程全部寫入 data/fortune/（digest.json／latest.json／index.json／
+# processed.json／status.json），絕不碰 data/ 根目錄；daily-digest 亦只寫
+# data/ 根目錄，兩流程同日不互相覆寫、不共用防呆紀錄（processed.json 各自獨立）。
+# 偵測條件來自 shows.yaml 的 fortune 條目：標題須含「全集」、片長上限 7200 秒，
+# 排除「愛的股勵」盤中直播 VOD（見 detect_new_video.py）。
+#
+# 公開範圍：只公開結構化股票表（data/fortune/<日期>/digest.json＋digest.csv），
+# 不公開完整逐字稿、ASR、OCR、影格；完整報告只留在 runner 暫存，不提交。
+# 金鑰：GEMINI_API_KEY 由 GitHub Secrets 注入，絕不寫進檔案或日誌。
+
+name: Fortune Digest
+
+on:
+  schedule:
+    - cron: "0 14 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: "手動指定 YouTube 影片網址（測試用；空白則自動偵測最新一集）"
+        required: false
+        default: ""
+      allow_reprocess:
+        description: "關閉防呆，允許重複產製同一集數（測試階段用；預設關閉＝防呆開啟）"
+        required: false
+        type: boolean
+        default: false
+      show:
+        description: "節目鍵值（shows.yaml 的 key；空白＝預設財富達給厚）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: fortune-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    # 自架 runner（videoai-vm，本機 VM）：GitHub 共用機房 IP 被
+    # YouTube 擋（run #4–#6、#8），本機 IP 乾淨可下載。改回 ubuntu-24.04 即回到
+    # 機房路線（備援）。runner 以 ghrunner 帳號常駐服務執行。
+    runs-on: self-hosted
+    timeout-minutes: 300
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      VIDEOAI_GEMINI_PY: ${{ github.workspace }}/bin/gemini_client.py
+
+    steps:
+      - name: 取出儲存庫
+        uses: actions/checkout@v4
+
+      - name: 檢查 Gemini 金鑰
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::未設定 GEMINI_API_KEY。請到 Settings → Secrets and variables → Actions 新增名為 GEMINI_API_KEY 的 secret（見 SETUP-GUIDE.md）。"
+            exit 1
+          fi
+          echo "GEMINI_API_KEY 已設定（值不會印出）。"
+
+      # 2026-12-24：Deno 下載連續兩次被網路中斷（run #25、#26，皆死在安裝 Deno），
+      # 且 VM 約每 30 分鐘換機、會清掉 runner 家目錄，磁碟快取留不住。改用 GitHub
+      # Actions cache（遠端存放、每日排程保持熱度）＋下載重試迴圈根治。
+      - name: 快取 Deno（避免每次從 GitHub 下載）
+        id: cache-deno
+        uses: actions/cache@v4
+        with:
+          path: ~/.deno
+          key: deno-${{ runner.os }}-2.9.10
+          restore-keys: |
+            deno-${{ runner.os }}-
+
+      - name: 安裝 Deno（快取未命中時下載，含重試）
+        if: steps.cache-deno.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          DENO_VERSION="v2.9.10"
+          mkdir -p "$HOME/.deno/bin"
+          for i in 1 2 3 4 5; do
+            echo "Deno 下載嘗試 $i/5..."
+            if curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors \
+                -o /tmp/deno.zip \
+                "https://github.com/denoland/deno/releases/download/${DENO_VERSION}/deno-x86_64-unknown-linux-gnu.zip"; then
+              break
+            fi
+            echo "嘗試 $i 失敗，30 秒後重試..."
+            sleep 30
+          done
+          unzip -o -q /tmp/deno.zip -d "$HOME/.deno/bin"
+          chmod +x "$HOME/.deno/bin/deno"
+          rm -f /tmp/deno.zip
+          echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
+          "$HOME/.deno/bin/deno" --version
+
+      - name: 驗證 Deno（快取命中時補 PATH）
+        if: steps.cache-deno.outputs.cache-hit == 'true'
+        run: |
+          echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
+          deno --version
+
+      - name: 啟動 PO Token 供應器（解 YouTube BotGuard 挑戰）
+        run: |
+          # 自架 runner 無 docker，改用預裝在 /home/ghrunner/pot-provider/server
+          # 的 Node 供應器（2.0.2，已建置，/ping 可驗證）。結束時由最後一步停止。
+          nohup node /home/ghrunner/pot-provider/server/build/main.js --port 4416 > "$RUNNER_TEMP/pot-server.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/pot-server.pid"
+          for i in $(seq 1 12); do
+            if curl -sf http://127.0.0.1:4416/ping >/dev/null 2>&1; then
+              echo "PO Token 供應器就緒（約 $((i * 5))s）"
+              curl -s http://127.0.0.1:4416/ping | head -c 300; echo
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::warning::PO Token 供應器未就緒，yt-dlp 將在無 PO Token 下繼續（與目前行為相同）"
+
+      - name: 安裝系統依賴
+        # videoai-vm 已預裝 ffmpeg（8.1.2），ghrunner 無 sudo，故只在缺失時才安裝；
+        # GitHub 機房 runner 無預裝，走 sudo 安裝分支。
+        run: command -v ffmpeg >/dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+
+      - name: 建立 venv 並安裝依賴
+        run: |
+          python3 -m venv venv
+          venv/bin/pip install -q -U pip
+          venv/bin/pip install -q -r requirements.txt
+          venv/bin/python -c "import faster_whisper, rapidocr_onnxruntime; print('依賴就緒')"
+          venv/bin/yt-dlp --version
+
+      - name: 合併 egress 代理 CA（避免憑證驗證失敗）
+        run: |
+          CACERT=$(ls venv/lib/python*/site-packages/certifi/cacert.pem | head -1)
+          python3 bin/ca_merge.py --cacert "$CACERT" --bundle /run/hatch/egress-tls/ca-bundle.pem
+
+      - name: 解析節目設定（shows.yaml）
+        id: show
+        run: |
+          # 依 workflow_dispatch 的 show input（排程時為空 → 預設財富達給厚）
+          # 從 shows.yaml 讀 channel_id／channel_name／display_name，
+          # 供偵測與摘要步驟使用；設定檔缺失或無此節目時退回預設值。
+          python3 - <<'EOF'
+          import os, re
+          show_key = "${{ inputs.show }}" or "fortune"
+          want = show_key.strip() or "fortune"
+          cur, found = None, {}
+          for line in open("shows.yaml", encoding="utf-8"):
+              m = re.match(r"\s*- key:\s*(\S+)\s*$", line)
+              if m:
+                  cur = m.group(1)
+                  continue
+              if cur == want:
+                  for field in ("channel_id", "channel_name", "display_name"):
+                      m = re.match(rf"\s*{field}:\s*(.+?)\s*$", line)
+                      if m:
+                          found[field] = m.group(1).strip('"').strip("'")
+          if not found.get("channel_id"):
+              print(f"::warning::shows.yaml 無節目 {want}，退回財富達給厚預設")
+              want = "fortune"
+              found = {"channel_id": "UCYo8FANgeH2ONA898HbzHKg",
+                       "channel_name": "財富達給厚",
+                       "display_name": "財富達給厚"}
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"show_key={want}\n")
+              f.write(f"channel_id={found.get('channel_id','')}\n")
+              f.write(f"channel_name={found.get('channel_name','')}\n")
+              f.write(f"display_name={found.get('display_name','')}\n")
+          print(f"節目：{want}（{found.get('display_name','')}），"
+                f"頻道 {found.get('channel_id','')}")
+          EOF
+
+      - name: 偵測最新影片
+        id: detect
+        run: |
+          if [ -n "${{ inputs.video_url }}" ]; then
+            venv/bin/python bin/detect_new_video.py --force-url "${{ inputs.video_url }}" --out detect.json
+          else
+            FLAGS="--channel-id ${{ steps.show.outputs.channel_id }}"
+            # 防呆紀錄與 moneyshow 分離：fortune 用自己的 processed.json，
+            # 否則兩節目共用同一紀錄會互相誤判已處理。
+            FLAGS="$FLAGS --processed-file data/fortune/processed.json"
+            if [ "${{ inputs.allow_reprocess }}" = "true" ]; then
+              FLAGS="$FLAGS --allow-reprocess"
+            fi
+            venv/bin/python bin/detect_new_video.py $FLAGS --out detect.json
+          fi
+          python3 - <<'EOF'
+          import json, os
+          d = json.load(open("detect.json"))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              for k in ("status", "video_id", "url", "title", "upload_date", "reason"):
+                  v = str(d.get(k, "")).replace("\n", " ")
+                  f.write(f"{k}={v}\n")
+          print(f"偵測結果：{d['status']} {d.get('video_id','')} — {d.get('reason','')}")
+          EOF
+
+      - name: 還原 checkpoint（斷點續傳 A）
+        if: steps.detect.outputs.status == 'new'
+        run: |
+          # VM 換機後 checkpoint 只剩 /home/hatch 的備份（ghrunner 讀不到），
+          # bootstrap 已把它還原為 /home/ghrunner/checkpoints-seed/；
+          # 本步再複製到工作目錄的 checkpoints/，供 run_analysis.py 續跑。
+          # 無種子時為全新執行（不報錯）。checkpoint 絕不進 git／artifacts。
+          VID="${{ steps.detect.outputs.video_id }}"
+          SEED="/home/ghrunner/checkpoints-seed/$VID"
+          DEST="$GITHUB_WORKSPACE/checkpoints/$VID"
+          if [ -d "$SEED" ]; then
+            mkdir -p "$GITHUB_WORKSPACE/checkpoints"
+            cp -a "$SEED" "$DEST"
+            echo "checkpoint 已還原：$VID（$(ls "$DEST" | wc -l) 個檔案）"
+            if python3 bin/pipeline_lib.py verify-checkpoint "$DEST"; then
+              echo "checkpoint 驗證通過"
+            else
+              echo "::warning::checkpoint 驗證失敗，改為全新執行"
+              rm -rf "$DEST"
+            fi
+          else
+            echo "無 checkpoint 種子，全新執行：$VID"
+          fi
+
+      - name: 執行管線（失敗隔 60 秒重試一次）
+        id: pipeline
+        if: steps.detect.outputs.status == 'new'
+        run: |
+          FLAGS=""
+          if [ "${{ inputs.allow_reprocess }}" = "true" ]; then
+            FLAGS="--ignore-checkpoint"
+          fi
+          sh bin/gh_retry.sh venv/bin/python bin/run_analysis.py \
+            --url "${{ steps.detect.outputs.url }}" \
+            --outdir "$RUNNER_TEMP/reports" \
+            --workdir "$RUNNER_TEMP/videoai" \
+            --checkpoint-root "$GITHUB_WORKSPACE/checkpoints" $FLAGS
+
+      - name: 產出公開摘要
+        id: digest
+        if: steps.detect.outputs.status == 'new' && steps.pipeline.outcome == 'success'
+        run: |
+          VID="${{ steps.detect.outputs.video_id }}"
+          UP="${{ steps.detect.outputs.upload_date }}"
+          # 防呆（run #27 教訓）：UP 為空時 DATE 會變 "--"，argparse 會把
+          # "--" 當選項結束符，--program-date 拿不到參數而 exit 2。
+          # detect 的 --force-url 模式已補中繼資料，此處是第二道防線。
+          if ! [[ "$UP" =~ ^[0-9]{8}$ ]]; then
+            echo "::error::upload_date 無效（'$UP'），無法算出 program-date"
+            exit 1
+          fi
+          DATE="${UP:0:4}-${UP:4:2}-${UP:6:2}"
+          echo "program_date=$DATE" >> "$GITHUB_OUTPUT"
+          venv/bin/python bin/build_digest.py \
+            --report "$RUNNER_TEMP/reports/$VID-report.json" \
+            --csv "$RUNNER_TEMP/reports/$VID-report_stocks.csv" \
+            --data-dir data/fortune --program-date "$DATE" --video-id "$VID" \
+            --video-title "${{ steps.detect.outputs.title }}" \
+            --video-url "${{ steps.detect.outputs.url }}" \
+            --channel "${{ steps.show.outputs.channel_name }}" \
+            --listed-json evidence/tw_stock_list_isin.json \
+            --stock-matches "evidence/$VID/${VID}_full_stock_matches.json"
+
+      - name: 寫入執行狀態
+        if: always()
+        env:
+          PIPELINE_OUTCOME: ${{ steps.pipeline.outcome }}
+          DIGEST_OUTCOME: ${{ steps.digest.outcome }}
+          DETECT_STATUS: ${{ steps.detect.outputs.status }}
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          try:
+              d = json.load(open("detect.json"))
+          except (OSError, json.JSONDecodeError):
+              d = {"status": "", "video_id": "", "title": "",
+                   "reason": "偵測步驟未產出 detect.json"}
+          detect_status = os.environ.get("DETECT_STATUS", "") or d.get("status", "")
+          outcome = "skipped"
+          if detect_status == "new" and os.environ.get("PIPELINE_OUTCOME") == "success" \
+                  and os.environ.get("DIGEST_OUTCOME") == "success":
+              outcome = "produced"
+          elif detect_status == "new":
+              outcome = "failed"
+          status = {
+              "date_taipei": datetime.now(ZoneInfo("Asia/Taipei")).strftime("%Y-%m-%d"),
+              "outcome": outcome,
+              "video_id": d.get("video_id", ""),
+              "video_title": d.get("title", ""),
+              "reason": d.get("reason", ""),
+              "workflow_run": (os.environ["GITHUB_SERVER_URL"] + "/"
+                               + os.environ["GITHUB_REPOSITORY"]
+                               + "/actions/runs/" + os.environ["GITHUB_RUN_ID"]),
+          }
+          # 狀態檔寫入 data/fortune/（與 daily-digest 的 data/status.json 分離）。
+          Path("data/fortune").mkdir(parents=True, exist_ok=True)
+          Path("data/fortune/status.json").write_text(
+              json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(status, ensure_ascii=False))
+          EOF
+
+      - name: 提交產物（有產出或狀態更新皆提交，重置 60 天時鐘）
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # 只提交 data/fortune（不碰 data/ 根目錄，避免與 daily-digest 互相干擾）。
+          git add data/fortune
+          if git diff --cached --quiet; then
+            echo "無變更，不提交。"
+          else
+            DATE_TW=$(TZ=Asia/Taipei date +%F)
+            git commit -m "fortune-digest: $DATE_TW ${{ steps.detect.outputs.video_id }} (${{ steps.detect.outputs.status }})"
+            # 執行期間可能有其他提交進 main（例如修復推送），先 rebase 再推，
+            # 否則 push 會因 non-fast-forward 被拒（2026-12-19 run #3 教訓）。
+            git pull --rebase
+            # 自架 runner 的 hatch-git 會在 git 操作時清理 .git/config，把
+            # checkout 寫入的認證 extraheader 刪掉（run #9 教訓），故 push 時
+            # 用 -c 直接帶上認證（不寫檔、清不掉；token 由 GH_TOKEN 帶入，
+            # base64 在執行時才算，不會印進 log）。
+            git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(echo -n "x-access-token:$GH_TOKEN" | base64 -w0)" push
+          fi
+
+      # 2026-12-24：完整報告（A1–A9＋B10–B12）＋ B 類公開市場資料。
+      # 報告失敗絕不能拖垮摘要產製：兩步皆 continue-on-error，且只在
+      # 摘要成功時執行；HTML 不進公開庫，只以 workflow artifact 留存。
+      - name: 抓取公開市場資料（B10–B12）
+        id: market
+        if: steps.detect.outputs.status == 'new' && steps.pipeline.outcome == 'success' && steps.digest.outcome == 'success'
+        continue-on-error: true
+        run: |
+          venv/bin/python bin/market_data.py \
+            --digest "data/fortune/${{ steps.digest.outputs.program_date }}/digest.json" \
+            --program-date "${{ steps.digest.outputs.program_date }}" \
+            --out market_data.json
+
+      - name: 生成完整報告
+        id: report
+        if: steps.detect.outputs.status == 'new' && steps.pipeline.outcome == 'success' && steps.digest.outcome == 'success'
+        continue-on-error: true
+        run: |
+          VID="${{ steps.detect.outputs.video_id }}"
+          DATE="${{ steps.digest.outputs.program_date }}"
+          MD_FLAG=""
+          if [ -f market_data.json ]; then
+            MD_FLAG="--market-data market_data.json"
+          else
+            echo "market_data.json 缺失，B10–B12 將標無資料"
+          fi
+          mkdir -p full-report
+          venv/bin/python bin/build_full_report.py \
+            --evidence-dir "evidence/$VID" \
+            --digest "data/fortune/$DATE/digest.json" $MD_FLAG \
+            --out "full-report/$VID-full-report.html" \
+            --show "${{ steps.show.outputs.show_key }}" \
+            --show-config shows.yaml
+
+      - name: 上傳完整報告（artifact，保留 90 天）
+        if: steps.report.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-report-fortune-${{ steps.digest.outputs.program_date }}-${{ steps.detect.outputs.video_id }}
+          path: full-report/
+          retention-days: 90
+
+      - name: 失敗告警（開 issue）
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATE_TW=$(TZ=Asia/Taipei date +%F)
+          TITLE="財富達給厚摘要缺失 $DATE_TW 自動產製失敗"
+          if gh issue list --state open --search "財富達給厚摘要缺失 $DATE_TW in:title" --json title --jq '.[].title' | grep -qx "$TITLE"; then
+            echo "今日告警 issue 已存在，不重複開。"
+          else
+            gh issue create --title "$TITLE" --body "日期：$DATE_TW
+          偵測結果：${{ steps.detect.outputs.status }} ${{ steps.detect.outputs.video_id }}
+          原因：${{ steps.detect.outputs.reason }}
+          執行紀錄：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          請檢查執行紀錄；常見原因：YouTube 擷取 403（隔一段時間手動重跑）、Gemini 503／429（額度或容量）、GEMINI_API_KEY 未設定或失效。"
+            echo "已開告警 issue。"
+          fi
+
+      - name: 停止 PO Token 供應器
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/pot-server.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/pot-server.pid")" 2>/dev/null || true
+            echo "PO Token 供應器已停止"
+          fi
