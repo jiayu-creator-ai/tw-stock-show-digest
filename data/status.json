@@ -1,8 +1,8 @@
 {
-  "date_taipei": "2026-12-22",
+  "date_taipei": "2026-12-24",
   "outcome": "skipped",
   "video_id": "",
   "video_title": "",
   "reason": "偵測步驟未產出 detect.json",
-  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/50937698274"
+  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/51506308988"
 }
