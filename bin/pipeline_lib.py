@@ -169,7 +169,21 @@ def load_dict(dict_path):
     compiled = []
     for ex in exclusions:
         compiled.append({**ex, "_re": re.compile(ex["pattern"])})
-    return {"entries": entries, "exclusions": compiled, "raw": data}
+    # S20-A：同音通用詞門檻（homographs）：名稱同時為財經常用詞的股名
+    # （如 3167「大量」＝成交量），名稱比對須另有個股語境線索才計入。
+    # 條目由詞典驅動（code／前後線索／窗口字數），新增股名只加詞典，
+    # 不改程式。見 _has_stock_context()。
+    homographs = {}
+    for h in data.get("homographs", []):
+        homographs[h["code"]] = {
+            "name": h["name"],
+            "after_cues": list(h.get("after_cues", [])),
+            "before_cues": list(h.get("before_cues", [])),
+            "window": int(h.get("window", 2)),
+            "reason": h.get("reason", ""),
+        }
+    return {"entries": entries, "exclusions": compiled, "raw": data,
+            "homographs": homographs}
 
 
 def apply_dict(text, dict_data, scope, window_texts=None):
@@ -285,8 +299,39 @@ def _is_subsequence(short, long):
     return all(c in it for c in short)
 
 
+def _has_stock_context(code, text, span, rule):
+    """S20-A：同音通用詞的個股語境檢查（允許清單，非 denylist）。
+
+    背景：run #15 的 runner 以全新 ASR 重跑同一集，「大量」以 S6
+    denylist 未見過的措辭出現 5 次而漏網——denylist 只能擋見過的
+    語境。改為預設不採信：名稱比對僅在鄰近（去空白後 ≤window 字）
+    出現個股線索時才計入。
+    線索分方向（避免「漲停，底部大量」這類遠處線索誤判為股名）：
+    - 名稱之後：這檔／這支／這家／股價／漲停／跌停／收盤／開盤
+      （「大量今天漲停」「大量股價創高」）；
+    - 名稱之前：代號本身（「3167 大量」）、買進／賣出
+      （「買進大量」＝動詞＋受詞為該檔）。
+    漲停等述語線索只認名稱之後，不認之前（「XX 漲停，底部大量」
+    的漲停不是大量的述語）。代號鄰接配對（表格列）不走本函式，
+    不受影響。
+    """
+    window = int(rule.get("window", 2))
+    text_nospace = text.replace(" ", "")
+    ns = len(text[:span[0]].replace(" ", ""))
+    ne = ns + len(text[span[0]:span[1]].replace(" ", ""))
+    for cue in [code] + list(rule.get("after_cues", [])):
+        for m in re.finditer(re.escape(cue), text_nospace):
+            if m.start() >= ne and m.start() - ne <= window:
+                return True
+    for cue in [code] + list(rule.get("before_cues", [])):
+        for m in re.finditer(re.escape(cue), text_nospace):
+            if m.end() <= ns and ns - m.end() <= window:
+                return True
+    return False
+
+
 def match_names_in_text(text, name_to_code, code_to_name, exclusions,
-                        used_spans=None):
+                        used_spans=None, homographs=None):
     """名稱比對（長名優先、重疊跳過、排除規則）。
 
     排除規則為逐次出現位置判定（S7-1）：每一次名稱出現各自依鄰近
@@ -294,6 +339,10 @@ def match_names_in_text(text, name_to_code, code_to_name, exclusions,
     例外（S8-2）：附 "scope"=="segment" 的排除規則（基金名稱類純語境
     pattern，如 8054 的「基金|ETF」）以整段判定：pattern 在整段
     文字任一處命中即排除該代號全部出現，不受逐次距離限制。
+    同音通用詞（S20-A，homographs 參數）：名稱同時為財經常用詞的
+    股名（如 3167「大量」），排除規則通過後還須另有個股語境線索
+    （見 _has_stock_context），否則不計入；代號鄰接配對不走本函式，
+    不受影響。homographs 為 None 時維持舊行為（僅排除規則）。
 
     回傳 (matches, fuzzy_suggests)：
     matches: [{code, name, method: "name", span, matched_text}]
@@ -325,6 +374,11 @@ def match_names_in_text(text, name_to_code, code_to_name, exclusions,
                 continue
             reason = _is_excluded_at(code, text, (s, e), exclusions)
             if reason:
+                continue
+            # S20-A：同音通用詞須另有個股語境線索才計入（預設不採信）。
+            rule = (homographs or {}).get(code)
+            if rule is not None and not _has_stock_context(
+                    code, text, (s, e), rule):
                 continue
             matches.append({"code": code, "name": code_to_name[code],
                             "method": "name", "span": [s, e],
@@ -394,7 +448,8 @@ def match_asr_segments(segments, name_to_code, code_to_name,
         })
         all_apps.extend(apps)
         ms, _used = match_names_in_text(
-            corr, name_to_code, code_to_name, dict_data["exclusions"])
+            corr, name_to_code, code_to_name, dict_data["exclusions"],
+            homographs=dict_data.get("homographs", {}))
         for m in ms:
             e = matches.setdefault(m["code"], {
                 "code": m["code"], "name": m["name"],
@@ -770,7 +825,8 @@ def match_ocr_frames(frames, name_to_code, code_to_name, code_to_market,
             if li not in used_line_idx)
         ms, used_spans = match_names_in_text(
             rest_text, name_to_code, code_to_name,
-            dict_data["exclusions"])
+            dict_data["exclusions"],
+            homographs=dict_data.get("homographs", {}))
         for m in ms:
             e = matches.setdefault(m["code"], {
                 "code": m["code"], "name": m["name"],
@@ -843,6 +899,9 @@ def match_ocr_frames(frames, name_to_code, code_to_name, code_to_market,
 #   (3) 取眾數；平手時取最早出現者；眾數仍可能為雜訊時以 first_price
 #       對照揭露；單一價位來源者標示未經多影格交叉比對；
 #   (4) 無剩餘價位者為無資料，不推估、不以外插補數。
+#   (5) S20-A 小數點合理性檢查：同檔價位讀數差約 10 倍／100 倍時
+#       視為同一價位的小數點脫漏／誤植，先併組再於組內選可信度最高者
+#       （讀數多→有小數點→方法可信→最早），衝突以 price_flags 揭露。
 # 停損／停利為統一機械公式（台股漲跌幅限制 10%：停利取一個漲停板
 # +10%，停損取半個跌停板 −5%；風險報酬比 1:2 係公式推導），非個股
 # 分析，不構成投資建議。
@@ -860,6 +919,38 @@ def _is_table_frame_text(text):
             and any(w in text for w in _TABLE_PRICE_MARK))
 
 
+def _decimal_shift_ratio(a, b):
+    """S20-A：兩價位是否差約 10 倍／100 倍（OCR 小數點脫漏／誤植的
+    典型型態）。回傳倍率（10.0／100.0）或 None。容差 2%。
+
+    例：1485／148.5＝10、225／2.25＝100。非此倍率的差異（如
+    416／116＝3.59，runner 5347 誤讀）不是小數點問題，不認定。
+    """
+    if a <= 0 or b <= 0:
+        return None
+    r = max(a, b) / min(a, b)
+    for k in (10.0, 100.0):
+        if abs(r - k) / k <= 0.02:
+            return k
+    return None
+
+
+_PRICE_METHOD_TIER = {
+    "table_code_name:exact": 0,
+    "table_code_only": 1,
+    "table_code_name:prefix_truncated": 2,
+    "table_code_name:subsequence": 2,
+    "table_code_name:fuzzy_dist<=1": 3,
+    "table_code_name:fuzzy_dist<=2": 4,
+    "name": 5,
+}
+
+
+def _price_method_tier(method):
+    """S20-A：價位提及方法的可靠度等級（數字越小越可信；未知方法最末）。"""
+    return _PRICE_METHOD_TIER.get(str(method or ""), 6)
+
+
 def select_reference_price(mentions, verified_codes):
     """自提及清單選出參考價（眾數規則，見本節說明）。
 
@@ -867,6 +958,7 @@ def select_reference_price(mentions, verified_codes):
     verified_codes: 同片核實代號集合（字串）。
     無任何價位提及回傳 None；有價位提及但全數被剔除時，回傳
     reference_price 為 None 的 dict（附剔除原因），供呼叫端標示無資料。
+    S20-A：回傳含 price_flags（小數點 10 倍／100 倍衝突時非空）。
     """
     priced = []
     for m in mentions or []:
@@ -900,23 +992,155 @@ def select_reference_price(mentions, verified_codes):
         return {**base, "reference_price": None,
                 "reference_price_str": None,
                 "reference_price_time_s": None, "method": None,
-                "status": "無資料"}
-    counts = Counter(p["price"] for p in kept)
-    top = max(counts.values())
-    cands = [p for p in kept if counts[p["price"]] == top]
+                "status": "無資料", "price_flags": []}
+    # S20-A：小數點合理性檢查——同檔價位讀數差約 10 倍／100 倍時，
+    # 視為同一價位的小數點脫漏／誤植（OCR 常見：148.5→1485、
+    # 2.25→225），先把此類讀數併為一組，再於組內選可信度最高者。
+    # 組內排序：讀數多者優先（眾數）→ 有小數點者優先（OCR 脫漏
+    # 小數點遠比憑空生出小數點常見）→ 方法可信度高者優先 →
+    # 最早出現者。組間仍取眾數（提及最多組勝出；平手取最早）。
+    # 無衝突時行為與舊版眾數規則完全一致。衝突組以 price_flags
+    # 揭露（另見 first_price 對照）。系統性誤讀（各影格皆錯成
+    # 同一值，如 runner 5347 的 416）無內部衝突可供比對，不在
+    # 此檢查範圍，須外部收盤價對照（見 S20-A 報告）。
+    values = sorted({p["value"] for p in kept})
+    parent = {v: v for v in values}
+
+    def _find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for i, a in enumerate(values):
+        for b in values[i + 1:]:
+            if _decimal_shift_ratio(a, b) is not None:
+                ra, rb = _find(a), _find(b)
+                if ra != rb:
+                    parent[rb] = ra
+    clusters = {}
+    for p in kept:
+        clusters.setdefault(_find(p["value"]), []).append(p)
+    price_flags = []
+    cluster_choices = []
+    for members in clusters.values():
+        # 同一數值不同字串（如 "40.4"／"40.40"）視為同一讀數，不構成衝突。
+        by_value = {}
+        for m in members:
+            by_value.setdefault(m["value"], []).append(m)
+        distinct_values = sorted(by_value)
+
+        def _rep_str(v, _by_value=by_value):
+            ms = _by_value[v]
+            dotted = [m for m in ms if "." in m["price"]]
+            pool = dotted if dotted else ms
+            return min(pool,
+                       key=lambda x: (x["time_s"] is None,
+                                      x["time_s"]))["price"]
+
+        def _rank(v, _by_value=by_value):
+            ms = _by_value[v]
+            return (-len(ms),
+                    0 if any("." in m["price"] for m in ms) else 1,
+                    min(_price_method_tier(m["method"]) for m in ms),
+                    min((m["time_s"] is None, m["time_s"]) for m in ms))
+
+        canonical_value = min(distinct_values, key=_rank)
+        canonical_str = _rep_str(canonical_value)
+        canon_members = [m for m in by_value[canonical_value]
+                         if m["price"] == canonical_str]
+        chosen_in = min(canon_members,
+                        key=lambda x: (x["time_s"] is None, x["time_s"]))
+        cluster_choices.append((len(members), chosen_in))
+        if len(distinct_values) > 1:
+            price_flags.append({
+                "type": "decimal_shift_suspect",
+                "values": [_rep_str(v) for v in distinct_values],
+                "chosen": canonical_str,
+                "alternates": [_rep_str(v) for v in distinct_values
+                               if v != canonical_value],
+                "reason": ("同檔價位讀數差約 10 倍／100 倍，疑為 OCR "
+                           "小數點脫漏／誤植，已選可信度較高者；"
+                           "另見 first_price 對照")})
+    top_n = max(n for n, _ in cluster_choices)
+    cands = [c for n, c in cluster_choices if n == top_n]
     chosen = min(cands, key=lambda x: (x["time_s"] is None, x["time_s"]))
     return {**base, "reference_price": chosen["value"],
             "reference_price_str": chosen["price"],
             "reference_price_time_s": chosen["time_s"],
-            "method": chosen["method"], "status": "ok"}
+            "method": chosen["method"], "status": "ok",
+            "price_flags": price_flags}
+
+
+def load_price_corrections(path=None):
+    """S20-A：載入人工核實價位更正表（bin/price_corrections.json）。
+
+    回傳 {code: correction_entry}；檔案不存在時回傳 {}（舊行為不變）。
+    action 目前僅支援 "unset_reference_price"，其餘值報錯（避免
+    打錯字被靜默忽略）。條目以代號為鍵、全片通用。
+    """
+    p = Path(path) if path else Path(__file__).resolve().parent / "price_corrections.json"
+    if not p.exists():
+        return {}
+    data = json.loads(p.read_text(encoding="utf-8"))
+    out = {}
+    for entry in data.get("corrections", []):
+        action = entry.get("action")
+        if action != "unset_reference_price":
+            raise ValueError(
+                f"price_corrections.json：不支援的 action {action!r}"
+                f"（代號 {entry.get('code')}），目前僅支援"
+                " unset_reference_price")
+        out[str(entry["code"])] = entry
+    return out
+
+
+def _apply_price_correction(out, corr):
+    """S20-A：對單檔交易參考水位套用人工核實價位更正。
+
+    action == "unset_reference_price"：參考價未定——不論 OCR 讀數為何，
+    參考價／停損／停利皆改為無資料，附原因與外部查核收盤價對照；
+    first_price（OCR 觀測值）維持不變，僅供稽核。
+    """
+    if corr.get("action") != "unset_reference_price":
+        return out
+    out["reference_price"] = None
+    out["reference_price_time_s"] = None
+    out["reference_price_method"] = None
+    out["n_reference_mentions"] = 0
+    out["stop_loss"] = None
+    out["take_profit"] = None
+    out["risk_reward"] = None
+    out["band_status"] = "無參考價，無法判定"
+    out["priority_tier"] = "資料不足，不分級"
+    out["status"] = "無資料"
+    reason = corr.get("reason", "")
+    reads = corr.get("conflicting_reads") or []
+    out.setdefault("price_flags", []).append({
+        "type": "cross_run_decimal_shift_unresolved",
+        "values": list(reads),
+        "chosen": None,
+        "alternates": list(reads),
+        "reason": (f"{reason}，無法判定畫面表格價，參考價未定"
+                   f"（查核收盤 {corr.get('verified_close')}，"
+                   f"{corr.get('close_date', '')}）"),
+    })
+    note = f"價位存疑未定：{reason}，參考價未定、不填數字"
+    if note not in out.get("no_entry_reasons", []):
+        out.setdefault("no_entry_reasons", []).append(note)
+    return out
 
 
 def compute_trading_reference(entry, verified_codes, latest_close=None,
-                              viewpoint="", confidence="strong"):
+                              viewpoint="", confidence="strong",
+                              price_corrections=None):
     """單檔交易參考水位（機械式計算，非投資建議）。
 
     entry: crosscheck local_verified 條目（含 mentions、n_asr）。
     latest_close: M07 外部查證的最新收盤價（float 或 None）。
+    price_corrections: 人工核實價位更正表（見 load_price_corrections；
+    None 表不套用）。有更正條目者，參考價改為未定（見
+    _apply_price_correction），first_price 維持 OCR 觀測值供稽核。
     回傳 dict：reference_price／stop_loss／take_profit／risk_reward／
     band_status／priority_tier／no_entry_reasons／status。
     「等待回檔／不追價」兩級須以最新行情與走勢判定，本函式不分級
@@ -932,6 +1156,8 @@ def compute_trading_reference(entry, verified_codes, latest_close=None,
            "n_priced_mentions": sel["n_priced"] if sel else 0,
            "n_reference_mentions": sel["n_used"] if sel else 0,
            "excluded_prices": sel["excluded"] if sel else [],
+           # S20-A：小數點 10 倍／100 倍衝突旗標（無衝突為空清單）。
+           "price_flags": sel.get("price_flags", []) if sel else [],
            "stop_loss": None, "take_profit": None, "risk_reward": None,
            "band_status": "無參考價，無法判定",
            "priority_tier": "資料不足，不分級",
@@ -946,6 +1172,9 @@ def compute_trading_reference(entry, verified_codes, latest_close=None,
     if sel is None or sel.get("reference_price") is None:
         reasons.append("無節目畫面價位證據")
         out["no_entry_reasons"] = reasons
+        corr = (price_corrections or {}).get(entry.get("code"))
+        if corr is not None:
+            _apply_price_correction(out, corr)
         return out
     ref = sel["reference_price"]
     out.update({
@@ -971,6 +1200,9 @@ def compute_trading_reference(entry, verified_codes, latest_close=None,
         out["priority_tier"] = "優先研究"
     else:
         out["priority_tier"] = "觀察"
+    corr = (price_corrections or {}).get(entry.get("code"))
+    if corr is not None:
+        _apply_price_correction(out, corr)
     return out
 
 
@@ -1778,8 +2010,8 @@ def download_video(ytdlp, url, out_path, log=None, max_attempts=5,
         tried.append(fmt)
         r = subprocess.run([ytdlp, "--force-ipv4"] + ytdlp_impersonate_args()
                            + ["--concurrent-fragments", str(concurrent_fragments),
-                              "-f", fmt, "-o",
-                              str(out_path), url] + extra,
+                            "-f", fmt, "-o",
+                            str(out_path), url] + extra,
                            capture_output=True, text=True,
                            timeout=download_timeout)
         ok = (r.returncode == 0 and out_path.exists()
