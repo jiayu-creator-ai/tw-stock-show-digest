@@ -14,6 +14,11 @@ stock_matches、Gemini 兩段摘要 raw JSON、yt-dlp-dump.json）
   十三 可信度說明／十四 技術指標實算／十五 法人籌碼實數
   十六 財報數字實查（以上 B 類皆標明「報告補算」，非節目說法）
   附表：全檔提及清單／證據與限制。
+  十九 投影片數據表／二十 選股紀律（見 docs/full-report-design.md §9）：
+  讀 evidence/slide_tables.json（A 線 bin/slide_tables.py 產出），
+  無檔時嘗試以該模組即時解析 OCR；皆無時兩節顯示未檢出，不報錯。
+  投影片數值一律標註為「節目投影片數據」，非報告自算；B10–B12
+  補算欄位與投影片數據明確區分。缺值標「—」，未解析出代號標「未解析」。
 B13 事後驗證不在本報告內（見 bin/verify_next_day.py，隔日介面）。
 
 鐵律：
@@ -31,7 +36,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.1"
 
 # 已知名稱易與常用詞混淆的股票（S6／S7 實證：成交量用語「大量」誤判為
 # 3167 大量；此表為專案知識，非單集寫死，見 A9 說明）。
@@ -342,6 +347,54 @@ def load_evidence(ev_dir, digest_path):
     data["gemini_raws"] = gemini_raws
     if not gemini_raws:
         data["warnings"].append("Gemini 摘要缺失（gemini_full_seg*_raw.json）")
+
+    # 投影片表格（十九／二十節）：優先讀 A 線產出的 slide_tables.json；
+    # 無檔時嘗試以 bin/slide_tables.py 即時解析 OCR；皆無時兩節顯示
+    # 未檢出，不報錯、不影響其餘章節。
+    data["slide_tables"] = {"tables": [], "logics": []}
+    data["slide_tables_source"] = "none"
+    st_path = ev / "slide_tables.json"
+    if st_path.exists():
+        try:
+            st = _load_json(st_path)
+            data["slide_tables"] = {
+                "tables": st.get("tables") or [],
+                "logics": st.get("logics") or []}
+            data["slide_tables_source"] = "file"
+            data["files_used"]["slide_tables"] = st_path.name
+        except Exception as e:  # noqa: BLE001
+            data["warnings"].append(f"slide_tables.json 解析失敗：{e}")
+    if data["slide_tables_source"] == "none":
+        try:
+            import sys as _sys
+            _script_dir = str(Path(__file__).resolve().parent)
+            if _script_dir not in _sys.path:
+                _sys.path.insert(0, _script_dir)
+            import slide_tables as _st_mod
+            ocr_results = (data.get("ocr") or {}).get("results") or []
+            # 備援解析的名錄：優先用與 A 線檔案路徑相同的完整名錄
+            # <evidence-dir>/../tw_stock_list_all.json（主程式與 A-stage
+            # 皆有）；缺檔時才退回 digest 的當集名錄。digest 名錄缺
+            # 4991／3363 時，模糊比對曾把 CPO「環宇-KY」誤判為 3661
+            # 世芯-KY（實測），完整名錄可避免此類誤判。
+            list_path = ev.parent / "tw_stock_list_all.json"
+            if list_path.exists():
+                stock_list = str(list_path)
+            else:
+                digest_stocks = digest.get("stocks") or []
+                stock_list = {s.get("code"): s.get("name")
+                              for s in digest_stocks
+                              if isinstance(s, dict) and s.get("code")}
+            live = _st_mod.parse_slide_tables(ocr_results,
+                                              stock_list=stock_list)
+            data["slide_tables"] = {
+                "tables": (live or {}).get("tables") or [],
+                "logics": (live or {}).get("logics") or []}
+            if data["slide_tables"]["tables"] or data["slide_tables"]["logics"]:
+                data["slide_tables_source"] = "live"
+        except Exception:  # noqa: BLE001
+            # 模組缺失或解析失敗皆視為未檢出，不中斷報告產生。
+            pass
     return data
 
 
@@ -809,6 +862,11 @@ def build_model(data, show, market):
         "warnings": data["warnings"], "files_used": data["files_used"],
         "market": market or {},
         "video_id": data["video_id"],
+        "slide_tables": (data.get("slide_tables") or {}).get("tables") or [],
+        "slide_logics": (data.get("slide_tables") or {}).get("logics") or [],
+        "slide_tables_source": data.get("slide_tables_source") or "none",
+        "stock_name_by_code": {s["code"]: s["name"] for s in stocks},
+        "stock_codes": {s["code"] for s in stocks},
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
     }
     return model
@@ -834,6 +892,9 @@ padding:1px 7px;font-size:12px;margin-right:6px}
 .warn{background:#fff8e1;border:1px solid #e6c200;border-radius:6px;padding:10px}
 .note{background:#eef6ff;border:1px solid #9cc3e5;border-radius:6px;padding:10px}
 .toc a{display:inline-block;margin:2px 8px 2px 0}
+.scroll-x{overflow-x:auto;margin:10px 0}
+.scroll-x table{margin:0;white-space:nowrap}
+.src{font-size:13px;color:#555}
 """
 
 def _card_html(s, show, with_market=True):
@@ -947,7 +1008,8 @@ def _stock_table_rows(stocks, link_base):
         ref = s["reference_price"] if s["reference_price"] is not None else "—"
         t = int(s["first_mentioned_s"]) if s["first_mentioned_s"] else 0
         rows.append(
-            f'<tr><td>{esc(s["code"])}</td><td>{esc(s["name"])}</td>'
+            f'<tr id="stock-{esc(s["code"])}"><td>{esc(s["code"])}</td>'
+            f'<td>{esc(s["name"])}</td>'
             f'<td>{esc(s["market_display"])}</td>'
             f'<td><a href="{esc(link_base)}&t={t}s" target="_blank" '
             f'rel="noopener">{esc(s["first_mentioned"] or "")}</a></td>'
@@ -1523,6 +1585,127 @@ def _sec_b12(m):
     return "".join(h)
 
 
+def _slide_cell(v):
+    """投影片儲存格：缺值（None／空字串／單獨 "-"）顯示 —，其餘原樣。"""
+    if v is None:
+        return "—"
+    s = str(v).strip()
+    return "—" if s in ("", "-") else esc(s)
+
+
+def _sec_slide_tables(m):
+    h = ["<h2>十九、投影片數據表（節目投影片數據）</h2>",
+         '<p class="small">以下數值皆為<b>節目投影片數據</b>（投影片原文轉錄，'
+         '非報告自算）；十四～十六節的 B 類補算（技術指標／法人／財報）'
+         '為本報告另行抓取的公開資料，與投影片數據口徑不同，兩者不可'
+         '混用。缺值標「—」；投影片未列代號者標「未解析」，不臆測補代號。'
+         '</p>']
+    tables = m.get("slide_tables") or []
+    if not tables:
+        h.append("<p>本集未檢出投影片表格。</p>")
+        return "".join(h)
+    h.append(f"<p>本集檢出投影片表格 <b>{len(tables)}</b> 張，共 "
+             f"{sum(len(t.get('rows') or []) for t in tables)} 列。</p>")
+    for t in tables:
+        title = t.get("title") or "（無標題）"
+        cols = list(t.get("columns") or [])
+        rows = t.get("rows") or []
+        # 投影片本身無代號欄（如 CPO 表僅列名稱）時，補一代號欄，
+        # 未解析出代號的列標示「未解析」，不臆測補代號。
+        if not any(c in ("股號", "代號") for c in cols):
+            cols = ["代號"] + cols
+        t0 = t.get("time_s")
+        t1 = t.get("time_end_s")
+        when = ""
+        if t0 is not None:
+            when = f"影格時間：{fmt_time(t0)}"
+            if t1 is not None and t1 != t0:
+                when += f"–{fmt_time(t1)}"
+        frames = t.get("source_frames") or []
+        h.append(f"<h3>{esc(title)}</h3>")
+        h.append(f'<p class="src">{esc(when)}'
+                 + (f"｜來源影格 {len(frames)} 張" if frames else "")
+                 + "｜節目投影片數據</p>")
+        th = "".join(f"<th>{esc(c)}</th>" for c in cols)
+        trs = []
+        for r in rows:
+            cells = []
+            for c in cols:
+                if c in ("股號", "代號"):
+                    code = r.get("code")
+                    cells.append("<td>未解析</td>" if not code
+                                 else f"<td>{esc(code)}</td>")
+                elif c in ("股名", "名稱"):
+                    nm = r.get("name") or ""
+                    note = r.get("note") or ""
+                    cells.append(f"<td>{esc(nm)}"
+                                 + (f"（{esc(note)}）" if note else "")
+                                 + "</td>")
+                else:
+                    cells.append(f"<td>{_slide_cell(r.get(c))}</td>")
+            trs.append("<tr>" + "".join(cells) + "</tr>")
+        h.append('<div class="scroll-x"><table><tr>' + th + "</tr>"
+                 + "".join(trs) + "</table></div>")
+        h.append(f"<p class=\"small\">共 {len(rows)} 列；"
+                 "數值為節目投影片數據。</p>")
+    return "".join(h)
+
+
+def _sec_disciplines(m):
+    h = ["<h2>二十、選股紀律（節目說法）</h2>",
+         '<p class="small">以下為節目投影片／口述提出的選股規則原文整理，'
+         '非報告自訂建議。連結股票指向附表全檔提及清單；附表無該檔時'
+         '不設連結、不硬連。</p>']
+    logics = m.get("slide_logics") or []
+    if not logics:
+        h.append("<p>本集未檢出投影片表格。</p>")
+        return "".join(h)
+    names = m.get("stock_name_by_code") or {}
+    codes = m.get("stock_codes") or set()
+    for lg in logics:
+        title = lg.get("title") or "（無標題）"
+        t0 = lg.get("time_s")
+        h.append(f"<h3>{esc(title)}</h3>")
+        if t0 is not None:
+            h.append(f'<p class="src">來源影格時間：{fmt_time(t0)}｜'
+                     "節目投影片／口述</p>")
+        items = lg.get("items") or []
+        if items:
+            h.append("<ol>")
+            for it in items:
+                if isinstance(it, dict):
+                    tx = it.get("text") or ""
+                    it_t = it.get("time_s")
+                    h.append(f"<li>{esc(tx)}"
+                             + (f" <span class=\"small\">"
+                                f"[{fmt_time(it_t)}]</span>" if it_t is not None
+                                else "")
+                             + "</li>")
+                else:
+                    h.append(f"<li>{esc(it)}</li>")
+            h.append("</ol>")
+        note = lg.get("note") or ""
+        if note:
+            h.append(f'<p class="small">{esc(note)}</p>')
+        linked = lg.get("linked_codes") or []
+        if linked:
+            parts = []
+            for c in linked:
+                nm = names.get(c)
+                label = f"{c} {nm}" if nm else str(c)
+                if c in codes:
+                    parts.append(f'<a href="#stock-{esc(c)}">'
+                                 f"{esc(label)}</a>")
+                else:
+                    parts.append(esc(label))
+            h.append("<p class=\"small\">連結股票：" + "、".join(parts)
+                     + "</p>")
+        else:
+            h.append("<p class=\"small\">連結股票：無（本條未連結特定股票）"
+                     "</p>")
+    return "".join(h)
+
+
 # ------------------------------------------------------------ 全文組裝
 def render_html(m):
     d = m["digest"]
@@ -1545,7 +1728,7 @@ def render_html(m):
             "籌碼面分析", "基本面速覽", "分析師觀點對照", "族群輪動表",
             "催化劑日曆", "術語解釋", "節目時間軸", "可信度說明",
             "技術指標實算", "法人籌碼實數", "財報數字實查",
-            "附表", "證據與限制"], start=1)) + "</p>")
+            "附表", "證據與限制", "投影片數據表", "選股紀律"], start=1)) + "</p>")
 
     h = [f"""<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <title>{esc(prog)} {esc(show['display_name'])}完整報告</title>
@@ -1561,11 +1744,15 @@ def render_html(m):
          f"{len(m['stocks'])} 檔股票配對與摘要整理，分盤勢、個股、選股、"
          "買賣支撐四部分，另附技術面、籌碼面、基本面、觀點對照、族群輪動、"
          "催化劑日曆、術語解釋、時間軸、可信度說明，以及報告補算的技術指標、"
-         "法人籌碼、財報數字。所有價位只寫節目實際提到的，沒提到的就寫沒提及。"
+         "法人籌碼、財報數字，另附投影片數據表與選股紀律。所有價位只寫節目"
+         "實際提到的，沒提到的就寫沒提及。"
          "</p>",
          f"<p>節目提及股票 <b>{len(m['stocks'])}</b> 檔｜"
          f"{n_priced} 檔有畫面參考價｜口頭詳解卡片 <b>{n_cards}</b> 檔｜"
-         f"僅投影片列出 {len(m['slide_only'])} 檔</p>",
+         f"僅投影片列出 {len(m['slide_only'])} 檔｜投影片數據表 "
+         f"{len(m['slide_tables'])} 張（"
+         f"{sum(len(t.get('rows') or []) for t in m['slide_tables'])} 列）"
+         f"｜選股紀律 {len(m['slide_logics'])} 條</p>",
          toc]
     sections = [
         _sec_market(m), _sec_stocks(m), _sec_themes(m), _sec_support(m),
@@ -1628,6 +1815,11 @@ def render_html(m):
              "<li>B13 事後驗證（節目看好股隔日漲跌）需隔日數據，不在本報告"
              "內；驗證腳本見 bin/verify_next_day.py（介面已留，待辦）。"
              "</li>"
+             f"<li>十九／二十節投影片數據表與選股紀律：來源為 "
+             f"{'evidence/slide_tables.json（A 線萃取）' if m['slide_tables_source'] == 'file' else '以 slide_tables 模組即時解析 OCR' if m['slide_tables_source'] == 'live' else '本集未檢出投影片表格（無 slide_tables.json 且即時解析無結果）'}；"
+             "數值皆為節目投影片數據，非報告自算；缺值標「—」，投影片未列"
+             "代號者標「未解析」；選股紀律的連結股票僅指向附表已有錨點者。"
+             "</li>"
              f"<li>節目設定：{esc(show['display_name'])}（{esc(show['key'])}，"
              f"分析師模式 {esc(show.get('analyst_mode', ''))}）；"
              "設定檔見 shows.yaml。</li>"
@@ -1636,7 +1828,12 @@ def render_html(m):
     h.append(f"<p class=\"small\">產生時間（UTC）：{m['generated_at_utc']}｜"
              f"build_full_report.py {VERSION}｜節目日期 {esc(prog)}｜"
              f"影片 {esc(m['video_id'])}</p>")
-    h.append("</div></body></html>")
+    h.append("</div>")
+
+    # 十九／二十節：投影片數據表／選股紀律
+    h.append('<div id="s19">' + _sec_slide_tables(m) + "</div>")
+    h.append('<div id="s20">' + _sec_disciplines(m) + "</div>")
+    h.append("</body></html>")
     return "".join(h)
 
 
@@ -1689,6 +1886,9 @@ def main(argv=None):
     model = build_model(data, show, market)
     log(f"卡片 {len(model['cards'])} 檔／僅投影片列出 "
         f"{len(model['slide_only'])} 檔／合計 {len(model['stocks'])} 檔；"
+        f"投影片數據表 {len(model['slide_tables'])} 張／選股紀律 "
+        f"{len(model['slide_logics'])} 條（來源："
+        f"{model['slide_tables_source']}）；"
         f"實際出演：{','.join(model['cast']) or '無'}；"
         f"交棒區塊：{[(s, e, n) for s, e, n in model['attr'].blocks]}")
     html = render_html(model)
