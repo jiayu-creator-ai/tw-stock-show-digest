@@ -108,8 +108,11 @@ jobs:
       - name: 驗證 Deno（快取命中時補 PATH）
         if: steps.cache-deno.outputs.cache-hit == 'true'
         run: |
+          # run #30 教訓（daily-digest.yml 已修，fortune 首跑 2026-12-25 22:38 死在同一關）：
+          # GITHUB_PATH 只對「後續步驟」生效，同一步內的 deno 仍找不到；
+          # 故本步用完整路徑驗證，PATH 補充留給後續步驟。
           echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
-          deno --version
+          "$HOME/.deno/bin/deno" --version
 
       - name: 啟動 PO Token 供應器（解 YouTube BotGuard 挑戰）
         run: |
