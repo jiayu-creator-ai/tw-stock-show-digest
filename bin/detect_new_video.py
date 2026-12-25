@@ -23,6 +23,10 @@
 - 已在 data/processed.json 的影片跳過（成功跳過，非失敗）。防呆機制
   預設開啟；測試階段可以 --allow-reprocess 關掉（只供手動觸發使用，
   排程永遠開啟防呆）。
+- 目標日或前一個開市日已有摘要（data/<YYYY-MM-DD>/digest.json 且有
+  video_id）時，該日整日排除、不挑該日其他影片；兩日皆已產出就整天
+  跳過（2026-12-26 run #32 教訓：休市日只排除已處理影片，會改挑
+  同日短片覆寫摘要）。--allow-reprocess 與 --force-url 不受此限。
 - 節目偵測條件（shows.yaml 的 detect，依 --channel-id 對應節目）：
   title_must_contain（標題須含該字串，例「全集」）、max_duration_s
   （片長上限，例 7200 秒，過濾數小時直播 VOD）、min_duration_s
@@ -236,6 +240,24 @@ def load_processed(path):
     return data.get("videos", {}) if isinstance(data, dict) else {}
 
 
+def target_digest_video(data_dir, target):
+    """目標日已有摘要時回傳其 video_id，否則回傳 None。
+
+    2026-12-26 教訓（run #32）：休市日目標日摘要已產出時，偵測只排除
+    已處理影片、改挑同日另一支（兆華艾綸說短片）並覆寫摘要。已有摘要的
+    日期整日排除，不挑該日其他影片（見 select_candidate 的 produced_dates）。
+    data_dir 由 --processed-file 的父目錄推導（data/ 或 data/fortune/）。
+    檔案不存在或損毀（無 video_id）視為未產出，不阻擋偵測。
+    """
+    try:
+        d = json.loads((Path(data_dir) / target.strftime("%Y-%m-%d")
+                        / "digest.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    vid = d.get("video_id") if isinstance(d, dict) else None
+    return vid or None
+
+
 def _unquote(v):
     v = v.strip()
     if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
@@ -327,13 +349,15 @@ def load_show_detect(channel_id, shows_yaml=""):
 
 def select_candidate(entries, accepted, target, prev, processed,
                      min_duration, detect, fetch_meta, rss_dates,
-                     rss_titles=None):
+                     rss_titles=None, produced_dates=None):
     """候選影片選擇（純邏輯，可單元測試；不做網路呼叫以外的事）。
 
     entries：flat 清單條目；fetch_meta：vid -> dict|None（單部中繼資料，
     呼叫端可帶快取）；rss_dates：{vid: YYYYMMDD}；rss_titles：
     {vid: title}（RSS 原始標題）。
     detect：{"title_must_contain": str, "max_duration_s": int}（可空）。
+    produced_dates：已有摘要的日期集合（YYYYMMDD 字串），該日整日排除，
+    不挑該日其他影片（2026-12-26 run #32 教訓）。
     回傳 (result, logs)：result 與 main 輸出的 JSON 同格式。
 
     選片順序：先比目標日再比片長（見 main 註解）；detect 條件為硬性
@@ -361,6 +385,8 @@ def select_candidate(entries, accepted, target, prev, processed,
     saw_processed = False
     saw_title_mismatch = False
     saw_over_max = False
+    saw_produced_date = False
+    produced_dates = produced_dates or set()
     for e in entries:
         vid = e.get("id", "")
         if not vid:
@@ -371,6 +397,10 @@ def select_candidate(entries, accepted, target, prev, processed,
         if up not in accepted:
             continue
         saw_in_window = True
+        if up in produced_dates:
+            saw_produced_date = True
+            logs.append(f"影片 {vid}（上傳日 {up}）該日摘要已產出，整日跳過")
+            continue
         title = e.get("title") or ""
         if title_must and title_must not in title:
             title = (rss_titles or {}).get(vid) or title
@@ -410,7 +440,9 @@ def select_candidate(entries, accepted, target, prev, processed,
             result = by_date[d]
             break
     else:
-        if saw_processed:
+        if saw_produced_date:
+            result["reason"] = "接受窗口內的目標日摘要已產出，跳過"
+        elif saw_processed:
             result["reason"] = "接受窗口內的影片皆已處理過，跳過"
         elif saw_title_mismatch or saw_over_max:
             bits = []
@@ -495,6 +527,28 @@ def main():
 
     playlist_id = "UU" + args.channel_id[2:] if args.channel_id.startswith("UC") else args.channel_id
     url = f"https://www.youtube.com/playlist?list={playlist_id}"
+
+    # 已有摘要的日期整日排除（2026-12-26 run #32 教訓：休市日目標日
+    # 摘要已產出時，只排除已處理影片會改挑同日短片覆寫摘要）。
+    # 放 playlist 讀取之前：已產出的日子不需碰網路，直接跳過。
+    # --allow-reprocess（手動重跑）不受此限；--force-url 已在上方提早回傳。
+    produced_dates = set()
+    if not args.allow_reprocess:
+        data_dir = Path(args.processed_file).parent
+        for d in (target, prev):
+            if target_digest_video(data_dir, d):
+                produced_dates.add(d.strftime("%Y%m%d"))
+                log(f"{d} 摘要已產出，整日排除")
+    if produced_dates == {target.strftime("%Y%m%d"),
+                           prev.strftime("%Y%m%d")}:
+        result = {"status": "skip", "video_id": "", "url": "", "title": "",
+                  "upload_date": target.strftime("%Y%m%d"),
+                  "reason": f"目標日 {target} 與前一開市日 {prev} 摘要皆已產出，跳過"}
+        Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2),
+                                  encoding="utf-8")
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
+
     log(f"讀取 uploads 清單：{url}")
     data = fetch_playlist(playlist_id)
     entries = data.get("entries") or []
@@ -529,7 +583,7 @@ def main():
 
     result, sel_logs = select_candidate(
         entries, accepted, target, prev, processed, min_duration, detect,
-        _meta, rss_dates, rss_titles)
+        _meta, rss_dates, rss_titles, produced_dates)
     for line in sel_logs:
         log(line)
 
