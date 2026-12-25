@@ -1,0 +1,1319 @@
+{
+  "schema_version": "tw-stock-show-digest/1",
+  "generated_at_utc": "2026-12-25T15:35:58Z",
+  "program_date": "2026-12-24",
+  "video_id": "I8GwMHE7RPI",
+  "video_title": "美中休戰送定心丸！ 資安大地震續抱攻略？ - 紀緯明 徐紹軒 周佳和 蔡侑達《財富達給厚》全集 2026.12.24",
+  "channel": "財富達給厚",
+  "duration_s": null,
+  "source_url": "https://www.youtube.com/watch?v=I8GwMHE7RPI",
+  "close_basis": "未含 M07 外部查證：自動產製不含外部查核，波段狀態為無最新價資料",
+  "disclaimer": "本資料為節目內容整理，僅供研究參考，不構成投資建議；價格為節目播出時畫面表格價位，非即時行情。",
+  "summary": {
+    "n_stocks": 64,
+    "n_with_reference_price": 0,
+    "n_without_reference_price": 64,
+    "n_priority": 0,
+    "n_watch": 0
+  },
+  "stocks": [
+    {
+      "code": "1101",
+      "name": "台泥",
+      "market": "上市",
+      "first_mentioned_s": 2420,
+      "first_mentioned": "40:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 22,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "1324",
+      "name": "地球",
+      "market": "上市",
+      "first_mentioned_s": 1819.1,
+      "first_mentioned": "30:19",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 4,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "1449",
+      "name": "佳和",
+      "market": "上市",
+      "first_mentioned_s": 900,
+      "first_mentioned": "15:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "1536",
+      "name": "和大",
+      "market": "上市",
+      "first_mentioned_s": 1400,
+      "first_mentioned": "23:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 13,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "1802",
+      "name": "台玻",
+      "market": "上市",
+      "first_mentioned_s": 2650,
+      "first_mentioned": "44:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "1815",
+      "name": "富喬",
+      "market": "上櫃",
+      "first_mentioned_s": 2630,
+      "first_mentioned": "43:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 11,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2049",
+      "name": "上銀",
+      "market": "上市",
+      "first_mentioned_s": 350,
+      "first_mentioned": "05:50",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 25,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2204",
+      "name": "中華",
+      "market": "上市",
+      "first_mentioned_s": 51.1,
+      "first_mentioned": "00:51",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 3,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2301",
+      "name": "光寶科",
+      "market": "上市",
+      "first_mentioned_s": 390,
+      "first_mentioned": "06:30",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 28,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2313",
+      "name": "華通",
+      "market": "上市",
+      "first_mentioned_s": 1810,
+      "first_mentioned": "30:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 3,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2317",
+      "name": "鴻海",
+      "market": "上市",
+      "first_mentioned_s": 350,
+      "first_mentioned": "05:50",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 10,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2330",
+      "name": "台積電",
+      "market": "上市",
+      "first_mentioned_s": 370,
+      "first_mentioned": "06:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 3,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "market": "上市",
+      "first_mentioned_s": 250,
+      "first_mentioned": "04:10",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 37,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2357",
+      "name": "華碩",
+      "market": "上市",
+      "first_mentioned_s": 2000,
+      "first_mentioned": "33:20",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 15,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2365",
+      "name": "昆盈",
+      "market": "上市",
+      "first_mentioned_s": 1420,
+      "first_mentioned": "23:40",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2367",
+      "name": "燿華",
+      "market": "上市",
+      "first_mentioned_s": 1440,
+      "first_mentioned": "24:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "預估2050年全球市場街25兆美元",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 5,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2368",
+      "name": "金像電",
+      "market": "上市",
+      "first_mentioned_s": 370,
+      "first_mentioned": "06:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 26,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2376",
+      "name": "技嘉",
+      "market": "上市",
+      "first_mentioned_s": 2000,
+      "first_mentioned": "33:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 16,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2377",
+      "name": "微星",
+      "market": "上市",
+      "first_mentioned_s": 350,
+      "first_mentioned": "05:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 3,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2382",
+      "name": "廣達",
+      "market": "上市",
+      "first_mentioned_s": 370,
+      "first_mentioned": "06:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 7,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2383",
+      "name": "台光電",
+      "market": "上市",
+      "first_mentioned_s": 350,
+      "first_mentioned": "05:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 3,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2409",
+      "name": "友達",
+      "market": "上市",
+      "first_mentioned_s": 2030,
+      "first_mentioned": "33:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "目標價（元）",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 14,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2449",
+      "name": "京元電子",
+      "market": "上市",
+      "first_mentioned_s": 410,
+      "first_mentioned": "06:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "BC東森財經新聞",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 4,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2464",
+      "name": "盟立",
+      "market": "上市",
+      "first_mentioned_s": 1420,
+      "first_mentioned": "23:40",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 20,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2468",
+      "name": "華經",
+      "market": "上市",
+      "first_mentioned_s": 820,
+      "first_mentioned": "13:40",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 13,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2485",
+      "name": "兆赫",
+      "market": "上市",
+      "first_mentioned_s": 1440,
+      "first_mentioned": "24:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "預估2050年全球市場街25兆美元",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 7,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2603",
+      "name": "長榮",
+      "market": "上市",
+      "first_mentioned_s": 370,
+      "first_mentioned": "06:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2609",
+      "name": "陽明",
+      "market": "上市",
+      "first_mentioned_s": 350,
+      "first_mentioned": "05:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 3,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2614",
+      "name": "東森",
+      "market": "上市",
+      "first_mentioned_s": 0,
+      "first_mentioned": "00:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 214,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2850",
+      "name": "新產",
+      "market": "上市",
+      "first_mentioned_s": 660,
+      "first_mentioned": "11:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 3,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3037",
+      "name": "欣興",
+      "market": "上市",
+      "first_mentioned_s": 310,
+      "first_mentioned": "05:10",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 7,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3081",
+      "name": "聯亞",
+      "market": "上櫃",
+      "first_mentioned_s": 2721.9,
+      "first_mentioned": "45:22",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 7,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3105",
+      "name": "穩懋",
+      "market": "上櫃",
+      "first_mentioned_s": 310,
+      "first_mentioned": "05:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 4,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3189",
+      "name": "景碩",
+      "market": "上市",
+      "first_mentioned_s": 2000,
+      "first_mentioned": "33:20",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 46,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3379",
+      "name": "彬台",
+      "market": "上櫃",
+      "first_mentioned_s": 1420,
+      "first_mentioned": "23:40",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 3,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3380",
+      "name": "明泰",
+      "market": "上市",
+      "first_mentioned_s": 390,
+      "first_mentioned": "06:30",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3443",
+      "name": "創意",
+      "market": "上市",
+      "first_mentioned_s": 66.4,
+      "first_mentioned": "01:06",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 6,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3481",
+      "name": "群創",
+      "market": "上市",
+      "first_mentioned_s": 2050,
+      "first_mentioned": "34:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "BC東森財經新聞",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 9,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3491",
+      "name": "昇達科",
+      "market": "上櫃",
+      "first_mentioned_s": 1430,
+      "first_mentioned": "23:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 26,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3529",
+      "name": "力旺",
+      "market": "上櫃",
+      "first_mentioned_s": 930,
+      "first_mentioned": "15:30",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "看多（Gemini 觀點）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 35,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3704",
+      "name": "合勤控",
+      "market": "上市",
+      "first_mentioned_s": 820,
+      "first_mentioned": "13:40",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 5,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3711",
+      "name": "日月光投控",
+      "market": "上市",
+      "first_mentioned_s": 350,
+      "first_mentioned": "05:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 4,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "4510",
+      "name": "高鋒",
+      "market": "上櫃",
+      "first_mentioned_s": 400,
+      "first_mentioned": "06:40",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 3,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "4585",
+      "name": "達明",
+      "market": "上市",
+      "first_mentioned_s": 250,
+      "first_mentioned": "04:10",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 5,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "4746",
+      "name": "台耀",
+      "market": "上市",
+      "first_mentioned_s": 2000,
+      "first_mentioned": "33:20",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 17,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "4919",
+      "name": "新唐",
+      "market": "上市",
+      "first_mentioned_s": 250,
+      "first_mentioned": "04:10",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 26,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "4958",
+      "name": "臻鼎-KY",
+      "market": "上市",
+      "first_mentioned_s": 390,
+      "first_mentioned": "06:30",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "5287",
+      "name": "數字",
+      "market": "上櫃",
+      "first_mentioned_s": 610.8,
+      "first_mentioned": "10:11",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 8,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "5388",
+      "name": "中磊",
+      "market": "上市",
+      "first_mentioned_s": 350,
+      "first_mentioned": "05:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "看多（Gemini 觀點）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 12,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "5432",
+      "name": "新門",
+      "market": "上櫃",
+      "first_mentioned_s": 380,
+      "first_mentioned": "06:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 6,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "5484",
+      "name": "慧友",
+      "market": "上市",
+      "first_mentioned_s": 1420,
+      "first_mentioned": "23:40",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 1,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6139",
+      "name": "亞翔",
+      "market": "上市",
+      "first_mentioned_s": 2520,
+      "first_mentioned": "42:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 13,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "market": "上市",
+      "first_mentioned_s": 310,
+      "first_mentioned": "05:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 3,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6231",
+      "name": "系微",
+      "market": "上櫃",
+      "first_mentioned_s": 930,
+      "first_mentioned": "15:30",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "看多（Gemini 觀點）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 19,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6274",
+      "name": "台燿",
+      "market": "上櫃",
+      "first_mentioned_s": 2160,
+      "first_mentioned": "36:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "外資調降目標價好委屈？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 6,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6416",
+      "name": "瑞祺電通",
+      "market": "上市",
+      "first_mentioned_s": 820,
+      "first_mentioned": "13:40",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 5,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6425",
+      "name": "易發",
+      "market": "上櫃",
+      "first_mentioned_s": 1367.4,
+      "first_mentioned": "22:47",
+      "sources": [
+        "ASR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）；單次提及存疑",
+      "n_mentions": 1,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6443",
+      "name": "元晶",
+      "market": "上市",
+      "first_mentioned_s": 1440,
+      "first_mentioned": "24:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "預估2050年全球市場街25兆美元",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 7,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "7717",
+      "name": "萊德光電-KY",
+      "market": "上櫃",
+      "first_mentioned_s": 1505.9,
+      "first_mentioned": "25:06",
+      "sources": [
+        "ASR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）；單次提及存疑",
+      "n_mentions": 1,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "7750",
+      "name": "新代",
+      "market": "上市",
+      "first_mentioned_s": 1570,
+      "first_mentioned": "26:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "7765",
+      "name": "中華資安",
+      "market": "上市",
+      "first_mentioned_s": 798.5,
+      "first_mentioned": "13:18",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "看多（Gemini 觀點）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 37,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "8046",
+      "name": "南電",
+      "market": "上市",
+      "first_mentioned_s": 2000,
+      "first_mentioned": "33:20",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 26,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "8069",
+      "name": "元太",
+      "market": "上櫃",
+      "first_mentioned_s": 2310,
+      "first_mentioned": "38:30",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 5,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "8996",
+      "name": "高力",
+      "market": "上市",
+      "first_mentioned_s": 250,
+      "first_mentioned": "04:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 5,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "date_taipei": "2026-12-25",
-  "outcome": "skipped",
-  "video_id": "",
-  "video_title": "",
-  "reason": "偵測步驟未產出 detect.json",
-  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/51800979886"
+  "outcome": "produced",
+  "video_id": "I8GwMHE7RPI",
+  "video_title": "美中休戰送定心丸！ 資安大地震續抱攻略？ - 紀緯明 徐紹軒 周佳和 蔡侑達《財富達給厚》全集 2026.12.24",
+  "reason": "上傳日 20261224 在接受窗口內、片長 2801 秒且未處理過",
+  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/51804192024"
 }
