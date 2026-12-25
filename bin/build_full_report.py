@@ -7,12 +7,13 @@ stock_matches、Gemini 兩段摘要 raw JSON、yt-dlp-dump.json）
 ＋ shows.yaml（節目設定檔，--show 選擇）。
 輸出：單一自包含 HTML（內嵌 CSS、不依賴外部檔案）。
 
-章節（見 docs/full-report-design.md）：
-  一 盤勢分析／二 個股分析／三 選股分析／四 買賣支撐（原四部分）
-  五 技術面總覽／六 籌碼面分析／七 基本面速覽／八 分析師觀點對照
-  九 族群輪動表／十 催化劑日曆／十一 術語解釋／十二 節目時間軸
-  十三 可信度說明／十四 技術指標實算／十五 法人籌碼實數
-  十六 財報數字實查（以上 B 類皆標明「報告補算」，非節目說法）
+章節（見 docs/full-report-design.md；v1.1.6 節標題改寫為人話；
+v1.1.7 僅提及卡片改列名單、引述去重、§3 空邏輯兜底）：
+  一 今天大盤怎麼了／二 個股怎麼講／三 選股邏輯是什麼／四 買賣價位在哪裡
+  五 技術面怎麼說／六 誰在買、誰在賣／七 公司體質怎麼樣／八 分析師看法一致嗎
+  九 哪些族群在輪動／十 接下來有什麼事／十一 這些詞是什麼意思／十二 節目時間軸
+  十三 這些數字能信嗎／十四 技術指標算出來怎樣／十五 法人實際買賣多少
+  十六 財報數字實際多少（以上 B 類皆標明「報告補算」，非節目說法）
   附表：全檔提及清單／證據與限制。
   十九 投影片數據表／二十 選股紀律（見 docs/full-report-design.md §9）：
   讀 evidence/slide_tables.json（A 線 bin/slide_tables.py 產出），
@@ -39,7 +40,30 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "1.1.2"
+VERSION = "1.1.7"
+
+# 節標題單一來源（v1.1.6 人味修正 (e)）：TOC（render_html）與各節 <h2>
+# 皆引用此表，改標題只改一處。B 類三節（十四～十六）保留「（報告補算）」
+# 標記、十九節保留「（節目投影片數據）」、二十節保留「（節目說法）」，
+# 不可拿掉（區分節目說法與報告補算／投影片數據）。
+SECTION_NUMERALS = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十",
+                    "十一", "十二", "十三", "十四", "十五", "十六", "十七",
+                    "十八", "十九", "二十"]
+SECTION_TITLES = [
+    "今天大盤怎麼了", "個股怎麼講", "選股邏輯是什麼", "買賣價位在哪裡",
+    "技術面怎麼說", "誰在買、誰在賣", "公司體質怎麼樣",
+    "分析師看法一致嗎", "哪些族群在輪動", "接下來有什麼事",
+    "這些詞是什麼意思", "節目時間軸", "這些數字能信嗎",
+    "技術指標算出來怎樣（報告補算）", "法人實際買賣多少（報告補算）",
+    "財報數字實際多少（報告補算）", "附表：全檔提及清單",
+    "證據與限制", "投影片數據表（節目投影片數據）",
+    "選股紀律（節目說法）",
+]
+
+
+def _sec_h2(n):
+    """第 n 節（1-based）的 <h2>：中文數字＋SECTION_TITLES 單一來源。"""
+    return f"<h2>{SECTION_NUMERALS[n - 1]}、{SECTION_TITLES[n - 1]}</h2>"
 
 # CPO_ORAL_SUPPLEMENT（S22 item 3）：二十節口述補充併入機制（通用，
 # 非單集寫死）。選填來源檔 <evidence-dir>/oral_supplements.json：
@@ -55,10 +79,28 @@ ORAL_SUPPLEMENT_MARKER = "CPO_ORAL_SUPPLEMENT"
 # 3167 大量；此表為專案知識，非單集寫死，見 A9 說明）。
 AMBIGUOUS_NAMES = {"大量": "3167"}
 
+
+def _clean_context(ctx):
+    """主題脈絡清洗（2026-12-25 自檢 24-16）：截斷的投影片表頭碎片
+    （如「收盤價（元」缺右括號）不是主題，改歸「節目內容提及」；
+    其他脈絡原樣保留。"""
+    if not ctx:
+        return "節目內容提及"
+    if "收盤價" in ctx and "（" in ctx and "）" not in ctx:
+        return "節目內容提及"
+    return ctx
+
 PRICE_KWS = ("支撐", "壓力", "買點", "停損", "停利", "低點", "高點",
              "目標價", "月線", "季線", "五日線")
+# 卡片「風險／提醒」引述抽取用（2026-12-25 自檢新增）：只抽該檔逐字稿行
+# 含下列關鍵詞者，原文引述、不改寫；無則該欄不顯示，不編造。
+RISK_KWS = ("小心", "風險", "不要追", "跌破", "停損", "套牢", "追高",
+            "避開", "保守", "回檔", "修正", "觀望", "留意")
 MARKET_KWS = ("指數", "大盤", "支撐", "壓力", "第二隻腳", "空頭", "多頭",
               "資金", "月線", "季線", "底部", "打底", "外資", "空單")
+# 開場引述篩選關鍵詞（_sec_market 與 _focus_html 共用；v1.1.6 導語用）。
+OPEN_LINE_KWS = ("跌", "漲", "點", "外資", "晶片", "輝達", "信心", "主流",
+                 "月線", "空單", "買超")
 EVENT_KWS = ("法說", "法案", "PCE", "升息", "降息", "決議", "財報",
              "除權", "除息", "股東會", "非農", "CPI", "FOMC", "關稅",
              "晶片法", "營收公布", "升息", "降評")
@@ -407,8 +449,17 @@ def load_evidence(ev_dir, digest_path):
                 "logics": (live or {}).get("logics") or []}
             if data["slide_tables"]["tables"] or data["slide_tables"]["logics"]:
                 data["slide_tables_source"] = "live"
-        except Exception:  # noqa: BLE001
+            else:
+                # 即時解析跑過但無結果時留一則診斷警告（非報錯）：區分
+                # 「本集無表」與「OCR 無資料／解析未命中」，2026-12-24 集
+                # 即因此無法事後判斷未檢出原因。
+                data["warnings"].append(
+                    "投影片表格即時解析：掃描 "
+                    f"{len(ocr_results)} 張影格 OCR，未檢出表格"
+                    "（無 slide_tables.json；僅供診斷）")
+        except Exception as e:  # noqa: BLE001
             # 模組缺失或解析失敗皆視為未檢出，不中斷報告產生。
+            data["warnings"].append(f"投影片表格即時解析失敗：{e}")
             pass
 
     # 口述補充（二十節，見 CPO_ORAL_SUPPLEMENT）：選填的
@@ -874,12 +925,16 @@ def build_model(data, show, market):
         # 用語附近的價位誤歸屬該檔；全域歸屬見 _resolve_price_quotes。
         price_quotes = (extract_price_quotes(tlines, lines)
                         if tlines and name not in AMBIGUOUS_NAMES else [])
+        # 風險／提醒引述：該檔逐字稿行含 RISK_KWS 者，原文呈現（至多 3 條）；
+        # 無則不顯示，不編造。
+        risk_lines = [ln for ln in tlines
+                      if any(k in ln["text"] for k in RISK_KWS)][:3]
         stocks.append({
             "code": code, "name": name, "market": s.get("market", ""),
             "market_display": (
                 (market.get("stocks", {}) or {}).get(code, {}).get("exchange")
                 or s.get("market", "")),
-            "context": s.get("context", "節目內容提及"),
+            "context": _clean_context(s.get("context", "節目內容提及")),
             "viewpoint": s.get("viewpoint", "僅提及"),
             "verification": s.get("verification_status", ""),
             "n_mentions": s.get("n_mentions", 0),
@@ -893,6 +948,7 @@ def build_model(data, show, market):
             "analyst": analyst, "basis": basis, "basis_detail": detail,
             "excerpts": excerpts, "excerpt_lines": tlines,
             "claims": claims, "price_quotes": price_quotes,
+            "risk_lines": risk_lines,
             "stock_list_entry": entry,
             "market_data": (market.get("stocks", {}) or {}).get(code),
         })
@@ -918,6 +974,21 @@ def build_model(data, show, market):
     slide_logics, n_oral = _merge_oral_supplements(
         (data.get("slide_tables") or {}).get("logics") or [],
         data.get("oral_supplements") or [], data["warnings"])
+
+    # B 類市場資料缺漏摘要進警告（見十八節）：只列非逐檔原因，
+    # 逐檔「股價無資料」只計數，避免警告區被數十條洗版。
+    _mfail = (market or {}).get("failures") or []
+    _mfail_main = [f for f in _mfail
+                   if not re.match(r"^\d{4} 股價無資料$", f)]
+    _mfail_stock = len(_mfail) - len(_mfail_main)
+    if _mfail_main:
+        data["warnings"].append(
+            "B 類市場資料缺漏：" + "；".join(_mfail_main)
+            + (f"；另有 {_mfail_stock} 檔股價無資料。"
+               if _mfail_stock else ""))
+    elif _mfail_stock:
+        data["warnings"].append(
+            f"B 類市場資料：{_mfail_stock} 檔股價無資料。")
 
     model = {
         "show": show, "digest": digest, "matches": matches,
@@ -963,12 +1034,34 @@ padding:1px 7px;font-size:12px;margin-right:6px}
 .warn{background:#fff8e1;border:1px solid #e6c200;border-radius:6px;padding:10px}
 .note{background:#eef6ff;border:1px solid #9cc3e5;border-radius:6px;padding:10px}
 .toc a{display:inline-block;margin:2px 8px 2px 0}
+.toc{position:sticky;top:0;background:#fff;padding:8px 0;z-index:5;border-bottom:1px solid #ddd}
+@media (max-width:700px){h1{font-size:22px}h2{font-size:18px}body{padding:16px}table{font-size:13px}th,td{padding:5px 6px}}
 .scroll-x{overflow-x:auto;margin:10px 0}
 .scroll-x table{margin:0;white-space:nowrap}
 .src{font-size:13px;color:#555}
 """
 
-def _card_html(s, show, with_market=True):
+def _has_viewpoint(s):
+    """有獨立論點：digest 的 Gemini 觀點非「僅提及」。
+    「僅提及」表示該檔在節目中只被點名、未給方向判斷。判定只認
+    viewpoint 欄位，不另設字數／行數門檻——逐字稿行數、風險行、
+    價位引述皆不可作論點代理，實證：5287「數字」為常用詞誤配
+    （其風險行亦為同一誤配句）、3167「大量」同理；3044 健鼎／
+    6213 聯茂雖有「土洋同買」事實句，仍無立場與條件，故亦屬僅提及。
+    （v1.1.7：§2 僅提及卡片改列名單、焦點盒與頁首計數的判定口徑。）"""
+    return not (s.get("viewpoint") or "").startswith("僅提及")
+
+
+def _card_html(s, show, with_market=True, seen_quotes=None):
+    """單張卡片。seen_quotes（v1.1.7）：§2 全節共用的「已出現引述原文
+    → 代號 名稱」對照；僅當某卡片的口述摘錄「全部」皆已在更早的卡片
+    出現時，才以指路句取代重貼（同一句原話同時點名多檔，如 6690／
+    8272 與 7765 共用 [22:14] 一句）；部分重複者保留——該句亦是本檔
+    的證據，卡片保持自足。價位／風險引述若與本卡已顯示的口述摘錄
+    逐字重複，亦略去不重貼（價位全數重複時改指「見上方口述摘錄」，
+    不可落入「節目未提及具體買賣價位」的錯誤分支）。
+    B 類補算「未納入抓取範圍」註：v1.1.7 起逐卡註記取消，改由 §2
+    節末一句統一交代（見 _sec_stocks），卡片不再重貼樣板句。"""
     parts = []
     badges = []
     if s["analyst"]:
@@ -983,22 +1076,58 @@ def _card_html(s, show, with_market=True):
                  f'{esc(s["first_mentioned"] or "")}｜主題脈絡：'
                  f'{esc(s["context"])}｜歸屬依據：{esc(s["basis"])}'
                  f'（{esc(s["basis_detail"])}）</p>')
+    shown_texts = set()
     if s["excerpts"]:
-        parts.append("<p><b>口述摘錄</b>（Gemini 逐字稿原文）：</p>")
-        for ln in s["excerpts"]:
-            parts.append(f'<p class="quote">[{fmt_time(ln["time_s"])}] '
-                         f'{esc(ln["text"])}</p>')
+        # 窄版去重：全部重複才指路；部分重複保留（見 docstring）。
+        if seen_quotes is not None:
+            dups = [ln for ln in s["excerpts"]
+                    if ln["text"] in seen_quotes]
+            if dups and len(dups) == len(s["excerpts"]):
+                dup_from = seen_quotes[dups[0]["text"]]
+                parts.append(f'<p class="small">口述摘錄與 '
+                             f'{esc(dup_from)} 相同（同一句原話同時點名'
+                             f'多檔），見該卡片。</p>')
+            else:
+                parts.append("<p><b>口述摘錄</b>（Gemini 逐字稿原文）：</p>")
+                for ln in s["excerpts"]:
+                    parts.append(f'<p class="quote">[{fmt_time(ln["time_s"])}] '
+                                 f'{esc(ln["text"])}</p>')
+                    shown_texts.add(ln["text"])
+                    seen_quotes.setdefault(
+                        ln["text"], f'{s["code"]} {s["name"]}')
+        else:
+            parts.append("<p><b>口述摘錄</b>（Gemini 逐字稿原文）：</p>")
+            for ln in s["excerpts"]:
+                parts.append(f'<p class="quote">[{fmt_time(ln["time_s"])}] '
+                             f'{esc(ln["text"])}</p>')
+                shown_texts.add(ln["text"])
     elif s["stock_list_entry"]:
         parts.append('<p class="small">口述摘錄：逐字稿未逐字點名，僅 Gemini '
                      '股票清單標示「口述、畫面」。以下為投影片標題／畫面文字。'
                      '</p>')
-    if s["price_quotes"]:
+    # 價位相關引述：略去與本卡已顯示口述摘錄逐字重複者。
+    pq_shown = [ln for ln in s["price_quotes"]
+                if ln["text"] not in shown_texts]
+    if pq_shown:
         parts.append("<p><b>價位相關引述</b>（節目說法原文）：</p>")
-        for ln in s["price_quotes"]:
+        for ln in pq_shown:
             parts.append(f'<p class="quote">[{fmt_time(ln["time_s"])}] '
                          f'{esc(ln["text"])}</p>')
+    elif s["price_quotes"]:
+        # 全數重複：價位句仍在上方口述摘錄中，不可落入「未提及」分支。
+        parts.append("<p><b>價位相關引述</b>：見上方口述摘錄（已列出，"
+                     "不重複）。</p>")
     else:
         parts.append("<p><b>價位</b>：節目未提及具體買賣價位。</p>")
+    # 風險／提醒：略去與本卡已顯示口述摘錄逐字重複者；全數重複時
+    # 整段省略（該句仍在上方口述摘錄中，不遺失資訊）。
+    risk_shown = [ln for ln in (s.get("risk_lines") or [])
+                  if ln["text"] not in shown_texts]
+    if risk_shown:
+        parts.append("<p><b>節目提到的風險／提醒</b>（原文引述）：</p>")
+        for ln in risk_shown:
+            parts.append(f'<p class="quote">[{fmt_time(ln["time_s"])}] '
+                         f'{esc(ln["text"])}</p>')
     if s["reference_price"] is not None:
         parts.append(f'<p>畫面參考價（digest）：<b>{s["reference_price"]}'
                      f'</b>（節目播出時畫面表格價位，非即時行情）</p>')
@@ -1013,12 +1142,8 @@ def _card_html(s, show, with_market=True):
     md = s.get("market_data")
     if with_market and md:
         parts.append(_market_html(s, md))
-    elif with_market:
-        # 有傳 market-data，但本檔不在抓取範圍內（範圍規則見十四節）：
-        # 明確標示，而非靜默缺漏。
-        parts.append('<div class="note"><p><b>B 類補算</b>：本檔未納入'
-                     '本次公開資料抓取範圍（範圍規則見十四節），故無'
-                     '技術指標／法人／財報補算。</p></div>')
+    # v1.1.7：無 market_data 時不再逐卡貼 B 類補算樣板註，改由 §2 節末
+    # 一句統一交代（見 _sec_stocks）；此處刻意不留任何段落。
     parts.append("</div>")
     return "".join(parts)
 
@@ -1026,6 +1151,99 @@ def _card_html(s, show, with_market=True):
 def _d(x):
     """指標顯示：None 顯示為 —。"""
     return "—" if x is None else x
+
+
+def _institutional_figures(inst):
+    """T1：法人數據單一格式化入口——§2 卡片與十五節共用同一份數據、
+    同一套文字，避免兩處各自格式化再度分歧（12/24 集曾出現卡片寫
+    「T86 無此代號資料」、十五節卻列出同 16 檔數據的矛盾）。
+    無 source 時回傳 None。回傳：foreign_streak／foreign_total／
+    trust_streak／trust_total（十五節表格四格）與 card_line（卡片段落
+    原文，格式與舊版一致）。"""
+    if not (inst or {}).get("source"):
+        return None
+    f, t = inst["foreign"], inst["trust"]
+    return {
+        "foreign_streak": (f'{f["streak_days"]} 日{f["streak_direction"]}'
+                           f'（{f["streak_shares"]} 股）'),
+        "foreign_total": f'{f["total_shares"]} 股',
+        "trust_streak": (f'{t["streak_days"]} 日{t["streak_direction"]}'
+                         f'（{t["streak_shares"]} 股）'),
+        "trust_total": f'{t["total_shares"]} 股',
+        "card_line": (f'外資連續 {f["streak_days"]} 日{f["streak_direction"]}'
+                      f'（{f["streak_shares"]} 股；10 日合計 '
+                      f'{f["total_shares"]} 股）｜投信連續 '
+                      f'{t["streak_days"]} 日{t["streak_direction"]}（'
+                      f'{t["streak_shares"]} 股；10 日合計 '
+                      f'{t["total_shares"]} 股）'),
+    }
+
+
+def _check_institutional_consistency(model, html):
+    """T1：組裝後自檢——每張有法人數據的卡片，其外資 10 日合計數字
+    必須同時出現在 §2 卡片區與十五節表格區；任一處缺失即回傳該代號。
+    只供 main() 記 log，不中斷產製。數字比對為啟發式（以外資 10 日
+    合計字串為錨），大數重複時可能誤判為通過，不以此為唯一校驗。
+    v1.1.7：僅檢視實際列為卡片者（有獨立論點）；僅口頭提及者
+    （無卡片）的法人數據仍在十五節全表，不列入本檢查。"""
+    # v1.1.6：節標題已人話化，改以錨點定位（舊版以「十五、法人籌碼實數」定位）。
+    sec15 = html.find('id="s15"')
+    before, after = (html[:sec15], html[sec15:]) if sec15 >= 0 else (html, "")
+    bad = []
+    for s in model["cards"]:
+        if not _has_viewpoint(s):
+            continue
+        md = s.get("market_data") or {}
+        fig = _institutional_figures(md.get("institutional") or {})
+        if not fig:
+            continue
+        total = fig["foreign_total"]
+        if total not in before or total not in after:
+            bad.append(s["code"])
+    return bad
+
+
+def _check_crossref_consistency(model, html):
+    """v1.1.6 (d)：組裝後自檢——指路句收斂的錨點校驗（只記 log、不中斷產製）。
+    檢查三項，皆以節錨點 id="sN" 切區、字串出現與否判定：
+    - Gemini-only 名單須在十三節、不得全文重列於十八節；
+    - 說話人標籤覆蓋率數字須在八節（warn 內）、十八節只寫「見八節」；
+    - 有基本面數字主張的卡片，其 claims 原文不得重現於十六節右欄
+      （十六節右欄已改為「見七節」指路）。
+    比對皆為啟發式，不以此為唯一校驗。"""
+    def _region(a, b):
+        i = html.find(f'id="{a}"')
+        j = html.find(f'id="{b}"', i + 1) if i >= 0 else -1
+        return html[i:j] if i >= 0 and j > i else ""
+
+    bad = []
+    gonly = (model["matches"].get("gemini_only") or [])
+    s13, s18 = _region("s13", "s14"), _region("s18", "s19")
+    if gonly:
+        joined = ", ".join(gonly)
+        if joined not in s13:
+            bad.append("Gemini-only 名單未出現在十三節")
+        if joined in s18:
+            bad.append("Gemini-only 名單仍全文重列於十八節")
+    cov = model["attr"].label_coverage
+    cov_txt = f"{cov['n_labeled']} 行有具名說話人標籤"
+    s8 = _region("s8", "s9")
+    if cov_txt not in s8:
+        bad.append("說話人標籤覆蓋率未出現在八節")
+    if "見八節" not in s18:
+        bad.append("十八節未指路八節")
+    if cov_txt in s18:
+        bad.append("說話人標籤覆蓋率仍重列於十八節")
+    s16 = _region("s16", "s17")
+    for s in model["cards"]:
+        if not s["claims"]:
+            continue
+        claims_txt = "；".join(f'{c["metric"]} {c["value"]}'
+                               for c in s["claims"])
+        if claims_txt in s16:
+            bad.append(f"{s['code']} 基本面數字仍重列於十六節")
+            break
+    return bad
 
 
 def _market_html(s, md):
@@ -1048,23 +1266,22 @@ def _market_html(s, md):
     else:
         out.append("<p><b>技術指標實算</b>：無資料（股價抓不到）。</p>")
     inst = md.get("institutional") or {}
-    if inst.get("source"):
-        f, t = inst["foreign"], inst["trust"]
+    fig = _institutional_figures(inst)  # T1：與十五節共用同一格式化入口
+    if fig:
         out.append(f'<p><b>法人籌碼實數</b>（{esc(inst["source"])}，'
-                   f'{inst["n_days"]} 個交易日）：外資連續 '
-                   f'{f["streak_days"]} 日{f["streak_direction"]}（'
-                   f'{f["streak_shares"]} 股；10 日合計 '
-                   f'{f["total_shares"]} 股）｜投信連續 '
-                   f'{t["streak_days"]} 日{t["streak_direction"]}（'
-                   f'{t["streak_shares"]} 股；10 日合計 '
-                   f'{t["total_shares"]} 股）</p>')
+                   f'{inst["n_days"]} 個交易日）：{fig["card_line"]}</p>')
     else:
         out.append(f'<p><b>法人籌碼實數</b>：無資料（'
                    f'{esc(inst.get("reason", ""))}）。</p>')
     bw = md.get("bwibbu")
     if bw:
-        out.append(f'<p><b>財報數字實查</b>：本益比 {bw["pe"]}｜殖利率 '
-                   f'{bw["yield_pct"]}%｜股價淨值比 {bw["pb"]}（TWSE '
+        # None 顯示為「無資料」，不外洩原始 None（2026-12-25 自檢 24-7）。
+        pe = bw["pe"] if bw["pe"] is not None else "無資料"
+        yld = (f"{bw['yield_pct']}%" if bw["yield_pct"] is not None
+               else "無資料")
+        pb = bw["pb"] if bw["pb"] is not None else "無資料"
+        out.append(f'<p><b>財報數字實查</b>：本益比 {pe}｜殖利率 '
+                   f'{yld}｜股價淨值比 {pb}（TWSE '
                    'BWIBBU；營收年增／EPS／毛利率實查無資料，見十六節）'
                    '</p>')
     else:
@@ -1073,20 +1290,34 @@ def _market_html(s, md):
     return "".join(out)
 
 
-def _stock_table_rows(stocks, link_base):
+def _stock_table_rows(stocks, link_base, show_split=False):
+    """附表列。T2：show_split 時加口述提及（n_asr）／畫面提及（n_ocr）
+    兩欄（取自 stock_matches 分來源計次）；該檔無分來源計次時標「—」，
+    不寫 0 次。"""
     rows = []
     for s in stocks:
         ref = s["reference_price"] if s["reference_price"] is not None else "—"
         t = int(s["first_mentioned_s"]) if s["first_mentioned_s"] else 0
+        # 存疑標記：單次提及（confidence single-suspect）或名稱為常用詞彙
+        # （AMBIGUOUS_NAMES，如 3167 大量）；圖例見附表下方。
+        flag = (" ⚠存疑" if s.get("confidence") == "single-suspect"
+                or s.get("name") in AMBIGUOUS_NAMES else "")
+        if show_split:
+            if (s.get("n_asr", 0) + s.get("n_ocr", 0)) > 0:
+                split_cells = f"<td>{s['n_asr']}</td><td>{s['n_ocr']}</td>"
+            else:
+                split_cells = "<td>—</td><td>—</td>"
+        else:
+            split_cells = ""
         rows.append(
             f'<tr id="stock-{esc(s["code"])}"><td>{esc(s["code"])}</td>'
-            f'<td>{esc(s["name"])}</td>'
+            f'<td>{esc(s["name"])}{flag}</td>'
             f'<td>{esc(s["market_display"])}</td>'
             f'<td><a href="{esc(link_base)}&t={t}s" target="_blank" '
             f'rel="noopener">{esc(s["first_mentioned"] or "")}</a></td>'
             f'<td>{esc(", ".join(s["sources"]))}</td>'
             f'<td>{esc(s["context"])}</td><td>{esc(s["viewpoint"])}</td>'
-            f'<td>{ref}</td><td>{s["n_mentions"]}</td></tr>')
+            f'<td>{ref}</td><td>{s["n_mentions"]}</td>{split_cells}</tr>')
     return "".join(rows)
 
 
@@ -1103,10 +1334,8 @@ def _sec_market(m):
     lines, attr = m["lines"], m["attr"]
     intro_end = attr.blocks[0][0] if attr.blocks else 200
     open_lines = [ln for ln in lines if ln["time_s"] < intro_end and any(
-        k in ln["text"] for k in
-        ("跌", "漲", "點", "外資", "晶片", "輝達", "信心", "主流", "月線",
-         "空單", "買超"))]
-    h = ["<h2>一、盤勢分析</h2>",
+        k in ln["text"] for k in OPEN_LINE_KWS)]
+    h = [_sec_h2(1),
          "<p class=\"small\">以下皆為節目說法引述（Gemini 逐字稿／修正版 "
          "ASR 原文），非本報告的獨立判斷。</p>",
          "<h3>節目怎麼看這一天（主持人開場）</h3>",
@@ -1138,36 +1367,73 @@ def _sec_market(m):
 
 
 def _sec_stocks(m):
-    h = ["<h2>二、個股分析</h2>",
-         "<p class=\"small\">只寫節目口頭詳解的股票（Gemini 清單標示口述，"
-         "或逐字稿行提及）；立場標籤依 digest 的 Gemini 觀點分類；"
-         "畫面價為播出時投影片價位，非即時行情。</p>"]
+    # v1.1.7：只為有獨立論點的股票列卡片（_has_viewpoint：Gemini 觀點
+    # 非「僅提及」）；僅口頭提及、無獨立論點者只列名單（見本節末），
+    # 不編論點、不佔卡片版面——落實檔頭鐵律「口頭內容薄的股票只列名單」。
+    h = [_sec_h2(2),
+         "<p class=\"small\">本節只為有獨立論點的股票列卡片（Gemini 觀點"
+         "非「僅提及」者）；僅口頭提及、無獨立論點者只列名單，不編論點；"
+         "無口述摘錄者僅列投影片／畫面提及。立場標籤依 digest 的 Gemini "
+         "觀點分類；畫面價為播出時投影片價位，非即時行情。</p>"]
+    view_cards = [s for s in m["cards"] if _has_viewpoint(s)]
+    noview = [s for s in m["cards"] if not _has_viewpoint(s)]
     by_analyst = defaultdict(list)
-    for s in m["cards"]:
+    for s in view_cards:
         by_analyst[s["analyst"] or "未歸屬"].append(s)
     order = [n for n in m["cast"] if n in by_analyst]
     order += [n for n in by_analyst if n not in order]
+    seen_quotes = {}
     for name in order:
         h.append(f"<h3>{esc(name)}</h3>")
         for s in by_analyst[name]:
-            h.append(_card_html(s, m["show"]))
-    # 僅投影片列出：依主題脈絡分組，只列名單
-    h.append("<h3>僅投影片列出、未口頭詳解（只列名單，不編論點）</h3>")
-    groups = defaultdict(list)
-    for s in m["slide_only"]:
-        groups[s["context"]].append(s)
-    for ctx in sorted(groups, key=lambda c: -len(groups[c])):
-        items = []
-        for s in sorted(groups[ctx], key=lambda x: x["code"]):
-            ref = (f"（畫面價{s['reference_price']}）"
-                   if s["reference_price"] is not None else "")
-            items.append(f"{esc(s['code'])} {esc(s['name'])}{ref}")
-        h.append(f"<p><b>{esc(ctx)}</b>：{'、'.join(items)}</p>")
+            h.append(_card_html(s, m["show"], seen_quotes=seen_quotes))
+    if not view_cards:
+        h.append("<p>本集無有獨立論點的口頭詳解股票。</p>")
+    # 僅口頭提及、無獨立論點：只列名單（與僅投影片列出同格式，不編論點）。
+    if noview:
+        h.append("<h3>僅口頭提及、無獨立論點（只列名單，不編論點）</h3>")
+        groups = defaultdict(list)
+        for s in noview:
+            groups[s["context"]].append(s)
+        for ctx in sorted(groups, key=lambda c: -len(groups[c])):
+            items = []
+            for s in sorted(groups[ctx], key=lambda x: x["code"]):
+                ref = (f"（畫面價{s['reference_price']}）"
+                       if s["reference_price"] is not None else "")
+                items.append(f"{esc(s['code'])} {esc(s['name'])}{ref}")
+            h.append(f"<p><b>{esc(ctx)}</b>：{'、'.join(items)}</p>")
+    # 僅投影片列出：依主題脈絡分組，只列名單；無則一句話帶過（v1.1.6 (c)，
+    # 舊版 slide_only 為空時 h3 仍出現、名單空白）。
+    if m["slide_only"]:
+        h.append("<h3>僅投影片列出、未口頭詳解（只列名單，不編論點）</h3>")
+        groups = defaultdict(list)
+        for s in m["slide_only"]:
+            groups[s["context"]].append(s)
+        for ctx in sorted(groups, key=lambda c: -len(groups[c])):
+            items = []
+            for s in sorted(groups[ctx], key=lambda x: x["code"]):
+                ref = (f"（畫面價{s['reference_price']}）"
+                       if s["reference_price"] is not None else "")
+                items.append(f"{esc(s['code'])} {esc(s['name'])}{ref}")
+            h.append(f"<p><b>{esc(ctx)}</b>：{'、'.join(items)}</p>")
+    else:
+        h.append("<p>本集無僅投影片列出者。</p>")
+    # v1.1.7：B 類補算「未納入抓取範圍」註改由節末一句統一交代，
+    # 不再逐卡重貼（見 _card_html）。
+    n_no_md = sum(1 for s in view_cards if not s.get("market_data"))
+    if n_no_md:
+        if m.get("market"):
+            h.append("<p><b>B 類補算</b>：本節有卡片未附技術指標／法人／"
+                     "財報補算，皆為未納入本次公開資料抓取範圍者（範圍規則"
+                     "見十四節），不逐卡重述。</p>")
+        else:
+            h.append("<p><b>B 類補算</b>：本次未附 B 類市場資料，本節卡片"
+                     "皆無技術指標／法人／財報補算。</p>")
     return "".join(h)
 
 
 def _sec_themes(m):
-    h = ["<h2>三、選股分析</h2>",
+    h = [_sec_h2(3),
          "<p class=\"small\">選股邏輯依各分析師的開場主題引述與其歸屬"
          "股票整理；主題標題取自開場介紹原文與投影片標題，不另編名目。"
          "</p>"]
@@ -1200,11 +1466,18 @@ def _sec_themes(m):
              + "、".join(f"{k} {v} 檔" for k, v in vp_all.items())
              + "。節目真正給方向的股票不到兩成，其餘是表格列名——"
              "讀報告時不要把「被列出來」當成「被推薦」。</p>")
+    # v1.1.7 空邏輯節兜底：本節目前不產出操作邏輯條目（須語意歸納，
+    # 模板做不到，見 template-distill.md）；未檢出結構化選股邏輯時
+    # 明說，避免名單被誤讀為邏輯。
+    if not m.get("slide_logics"):
+        h.append("<p>本節僅按分析師歸屬與主題列出名單；本集投影片／口述"
+                 "未檢出結構化選股邏輯（二十節為空），故本節不另編操作邏輯"
+                 "——各檔的條件與提醒見二節卡片，操作紀律引述見一節。</p>")
     return "".join(h)
 
 
 def _sec_support(m):
-    h = ["<h2>四、買賣支撐</h2>",
+    h = [_sec_h2(4),
          "<p class=\"small\">下表只列節目口頭或畫面實際出現的價位與位置。"
          "digest 的停損／停利是機械公式（參考價×0.95／×1.10），不是"
          "分析師說的支撐壓力，本報告不採用、不自行計算任何價位。</p>"]
@@ -1228,12 +1501,16 @@ def _sec_support(m):
     rows = ['<table><tr><th>股票／指數</th><th>節目提到的價位或位置</th>'
             '<th>來源</th></tr>']
     for ln in idx_rows:
-        rows.append(f'<tr><td>加權指數</td><td>{esc(ln["text"])}'
+        # 引述截斷 60 字：完整引述見卡片；本節只列價位或位置。
+        _tx = ln["text"][:60] + ("…" if len(ln["text"]) > 60 else "")
+        rows.append(f'<tr><td>加權指數</td><td>{esc(_tx)}'
                     f'</td><td>口述 [{fmt_time(ln["time_s"])}]</td></tr>')
     for s in m["cards"]:
         if s["price_quotes"]:
-            q = "；".join(f"[{fmt_time(ln['time_s'])}] {ln['text']}"
-                          for ln in s["price_quotes"])
+            q = "；".join(
+                f"[{fmt_time(ln['time_s'])}] {ln['text'][:60]}"
+                + ("…" if len(ln['text']) > 60 else "")
+                for ln in s["price_quotes"])
             rows.append(f'<tr><td>{esc(s["code"])} {esc(s["name"])}</td>'
                         f'<td>{esc(q)}</td><td>口述</td></tr>')
         elif s["reference_price"] is not None:
@@ -1256,12 +1533,21 @@ def _sec_support(m):
 def _sec_technical(m):
     kws = ["月線", "季線", "支撐", "壓力", "破底", "創高", "量價", "均線"]
     counts = count_keywords(m["asr_text"], kws)
-    h = ["<h2>五、技術面總覽</h2>",
+    # T3：同節引述取自 Gemini 逐字稿，與修正版 ASR 為不同轉錄來源；
+    # 兩邊各計一次並列對照，ASR 計得 0 次但 Gemini 引述有出現時不再
+    # 自相矛盾（12/24 集實證：ASR 把「月線」誤為「異業線」／「軍線」、
+    # 「季線」誤為「紀憲」，ASR 計次為 0，但 Gemini 引述明明有月線／
+    # 季線；舊版只列 ASR 計次，讀者看到「月線 0 次」與引述打架）。
+    gem_text = " ".join(ln["text"] for ln in m["lines"])
+    counts_gem = count_keywords(gem_text, kws)
+    h = [_sec_h2(5),
          "<p class=\"small\">分析師的技術判讀集中整理；以下皆為「節目說法」，"
-         "非本報告的獨立判斷。</p>",
-         "<p><b>逐字稿關鍵詞次數</b>（修正版 ASR，"
-         f'{m["asr_chars"]} 字）：' + "、".join(
-             f"{k} {v} 次" for k, v in counts.items()) + "</p>"]
+         "非本報告的獨立判斷。關鍵詞次數分兩欄對照：修正版 ASR（"
+         f"{m['asr_chars']} 字）／Gemini 逐字稿（{len(gem_text)} 字），"
+         "兩者為不同轉錄來源、口徑不同；ASR 計次可能因同音誤認而偏低，"
+         "同節引述取自 Gemini 逐字稿，以 Gemini 次數為準。</p>",
+         "<p><b>逐字稿關鍵詞次數</b>（ASR 次數／Gemini 次數）：" + "、".join(
+             f"{k} {v}／{counts_gem[k]} 次" for k, v in counts.items()) + "</p>"]
     tech_kws = ("月線", "季線", "支撐", "壓力", "破底", "創高", "均線", "底底高")
     rows = []
     for s in m["cards"]:
@@ -1284,7 +1570,7 @@ def _sec_technical(m):
 def _sec_chips(m):
     kws = ["外資", "投信", "自營商", "籌碼", "大戶"]
     counts = count_keywords(m["asr_text"], kws)
-    h = ["<h2>六、籌碼面分析</h2>",
+    h = [_sec_h2(6),
          "<p><b>逐字稿關鍵詞次數</b>（修正版 ASR）：" + "、".join(
              f"{k} {v} 次" for k, v in counts.items()) + "</p>",
          "<h3>節目說法引述</h3>"]
@@ -1323,7 +1609,7 @@ def _sec_chips(m):
 def _sec_fundamentals(m):
     kws = ["營收", "EPS", "毛利", "訂單", "法說", "在手訂單"]
     counts = count_keywords(m["asr_text"], kws)
-    h = ["<h2>七、基本面速覽</h2>",
+    h = [_sec_h2(7),
          "<p><b>逐字稿關鍵詞次數</b>（修正版 ASR）：" + "、".join(
              f"{k} {v} 次" for k, v in counts.items()) + "</p>"]
     rows = []
@@ -1339,15 +1625,15 @@ def _sec_fundamentals(m):
         h.append('<table><tr><th>股票</th><th>分析師</th>'
                  '<th>節目提到的基本面數字（原文）</th></tr>'
                  + "".join(rows) + "</table>")
+        h.append('<p class="small">以上數字為節目說法（多為預估或畫面值），'
+                 '實查對照見十六節。</p>')
     else:
         h.append("<p>本集無節目提到的個股基本面數字。</p>")
-    h.append('<p class="small">以上數字為節目說法（多為預估或畫面值），'
-             '實查對照見十六節。</p>')
     return "".join(h)
 
 
 def _sec_compare(m):
-    h = ["<h2>八、分析師觀點對照</h2>"]
+    h = [_sec_h2(8)]
     show = m["show"]
     if show.get("analyst_mode") == "none" or not m["cast"]:
         if show.get("analyst_mode") == "rotation_pool":
@@ -1397,7 +1683,7 @@ def _sec_compare(m):
 
 
 def _sec_sectors(m):
-    h = ["<h2>九、族群輪動表</h2>",
+    h = [_sec_h2(9),
          "<p class=\"small\">族群取自投影片標題（digest 主題脈絡）與逐字稿"
          "「主流」相關引述；狀態皆為節目說法原文。</p>"]
     by_ctx = defaultdict(list)
@@ -1420,11 +1706,14 @@ def _sec_sectors(m):
     if main_lines:
         h.append("<h3>主流相關引述</h3>")
         h.append(_quotes_html(main_lines, 6))
+    # v1.1.6 (c)：無族群行且無主流引述時舊版只剩 h2＋小字說明，補兜底句。
+    if not rows and not main_lines:
+        h.append("<p>本集無可歸類的族群／主流引述。</p>")
     return "".join(h)
 
 
 def _sec_catalysts(m):
-    h = ["<h2>十、催化劑日曆</h2>",
+    h = [_sec_h2(10),
          "<p class=\"small\">節目提到的事件整理成時間表；時間點為節目說法，"
          "非行事曆查核。</p>"]
     seen, rows = set(), []
@@ -1457,7 +1746,7 @@ def _sec_catalysts(m):
 
 
 def _sec_terms(m):
-    h = ["<h2>十一、術語解釋</h2>",
+    h = [_sec_h2(11),
          "<p class=\"small\">節目常講的名詞，一句話講清楚；解釋取自節目"
          "本身的說法，節目沒解釋的就寫未解釋、不另編定義。</p>"]
     text = " ".join(ln["text"] for ln in m["lines"])
@@ -1486,8 +1775,9 @@ def _sec_terms(m):
 
 
 def _sec_timeline(m):
-    h = ["<h2>十二、節目時間軸</h2>",
+    h = [_sec_h2(12),
          "<p class=\"small\">每個重點討論在影片的幾分幾秒，點時間可跳回原片。"
+         "時間軸列的是引述／段落開始時間，非首次提及時間；僅列重點引述。"
          "</p>"]
     yt = m["digest"].get("source_url", "")
     items = []
@@ -1506,14 +1796,18 @@ def _sec_timeline(m):
         rows.append(f'<tr><td><a href="{esc(yt)}&t={int(t)}s" '
                     f'target="_blank" rel="noopener">{fmt_time(t)}</a></td>'
                     f'<td>{esc(label)}</td><td>{esc(desc)}</td></tr>')
-    h.append('<table><tr><th>時間</th><th>重點</th><th>說明</th></tr>'
-             + "".join(rows) + "</table>")
+    # v1.1.6 (c)：極端空集時舊版只剩表頭＋0 行，補兜底句。
+    if rows:
+        h.append('<table><tr><th>時間</th><th>重點</th><th>說明</th></tr>'
+                 + "".join(rows) + "</table>")
+    else:
+        h.append("<p>本集無可列入時間軸的重點引述。</p>")
     return "".join(h)
 
 
 def _sec_credibility(m):
     matches, stats = m["matches"], m["stats"]
-    h = ["<h2>十三、可信度說明</h2>"]
+    h = [_sec_h2(13)]
     both = len(matches.get("both_gemini_and_local", []))
     gonly = matches.get("gemini_only", [])
     lonly = len(matches.get("local_only", []))
@@ -1529,7 +1823,10 @@ def _sec_credibility(m):
         ("可信度分布", "、".join(f"{k or '未標'} {v}" for k, v in conf.items())),
         ("ASR 校正事件", f"{stats.get('asr_correction_events', 0)} 次"),
         ("OCR 校正事件", f"{stats.get('ocr_correction_events', 0)} 次"),
-        ("口頭詳解卡片", f"{len(m['cards'])} 檔"),
+        ("口頭詳解卡片",
+         f"{sum(1 for s in m['cards'] if _has_viewpoint(s))} 檔"),
+        ("僅口頭提及、無獨立論點",
+         f"{sum(1 for s in m['cards'] if not _has_viewpoint(s))} 檔"),
         ("僅投影片列出", f"{len(m['slide_only'])} 檔"),
     ]
     h.append('<table><tr><th>項目</th><th>數字</th></tr>' + "".join(
@@ -1545,15 +1842,15 @@ def _sec_credibility(m):
                      '上下文確認）' for s in amb)
                  + '。此為 S6／S7 實證過的 recurring 誤判類型，見證據與限制。'
                  '</div>')
-    h.append('<p class="small">哪些數字能信：digest 的 80 檔為本地 ASR／OCR '
-             '雙線核實；Gemini 觀點分類僅供對照；畫面參考價為播出時表格價位，'
-             '非即時行情；單次提及與 Gemini-only 檔宜以首次提及上下文確認；'
-             '節目未提及的價位與目標價，本報告一律不編。</p>')
+    h.append(f'<p class="small">哪些數字能信：digest 的 {len(m["stocks"])} 檔'
+             '為本地 ASR／OCR 雙線核實；Gemini 觀點分類僅供對照；畫面參考價為'
+             '播出時表格價位，非即時行情；單次提及與 Gemini-only 檔宜以首次提及'
+             '上下文確認；節目未提及的價位與目標價，本報告一律不編。</p>')
     return "".join(h)
 
 
 def _sec_b10(m):
-    h = ["<h2>十四、技術指標實算（報告補算）</h2>",
+    h = [_sec_h2(14),
          '<p class="small">以下為本報告用公開股價補算，非節目說法。'
          '方法：均線＝收盤價簡單平均；MACD＝EMA12−EMA26、DEA 為 DIF 的 '
          '9 日 EMA；KD＝9 日 RSV 平滑（K/D 初值 50）；RSI＝14 日 Wilder '
@@ -1589,13 +1886,21 @@ def _sec_b10(m):
                  "其餘卡片股價抓不到，標無資料（見 market_data.json failures）。"
                  "</p>")
     else:
-        h.append("<p>本集無技術指標實算資料（market_data.json 缺失或股價皆"
-                 "抓不到）。</p>")
+        if not m["market"]:
+            h.append("<p>本集無技術指標實算資料（未提供 market_data.json）。"
+                     "</p>")
+        else:
+            cov = (m["market"].get("coverage") or {})
+            h.append("<p>本集無技術指標實算資料（市場資料檔抓取範圍 "
+                     f"{cov.get('n_requested', 0)} 檔，其中 "
+                     f"{cov.get('n_with_prices', 0)} 檔有股價；"
+                     "本集卡片皆無股價資料，原因見十八節警告）。"
+                     "</p>")
     return "".join(h)
 
 
 def _sec_b11(m):
-    h = ["<h2>十五、法人籌碼實數（報告補算）</h2>",
+    h = [_sec_h2(15),
          '<p class="small">資料來源：TWSE 三大法人買賣超日報 T86（上市），'
          '最近 10 個交易日；上櫃 TPEx 法人端點實測無法穩定抓取，標無資料。'
          '張數＝股數；連買／連賣為自最新日往回連續同方向天數。</p>']
@@ -1603,55 +1908,80 @@ def _sec_b11(m):
     for s in m["cards"]:
         md = s.get("market_data")
         inst = (md or {}).get("institutional") or {}
-        if not inst.get("source"):
+        fig = _institutional_figures(inst)  # T1：與卡片共用同一格式化入口
+        if not fig:
             continue
         n_ok += 1
-        f, t = inst["foreign"], inst["trust"]
         rows.append(
             f'<tr><td>{esc(s["code"])} {esc(s["name"])}</td>'
-            f'<td>{f["streak_days"]} 日{f["streak_direction"]}'
-            f'（{f["streak_shares"]} 股）</td>'
-            f'<td>{f["total_shares"]} 股</td>'
-            f'<td>{t["streak_days"]} 日{t["streak_direction"]}'
-            f'（{t["streak_shares"]} 股）</td>'
-            f'<td>{t["total_shares"]} 股</td></tr>')
+            f'<td>{fig["foreign_streak"]}</td>'
+            f'<td>{fig["foreign_total"]}</td>'
+            f'<td>{fig["trust_streak"]}</td>'
+            f'<td>{fig["trust_total"]}</td></tr>')
     if rows:
         h.append('<table><tr><th>股票</th><th>外資連續</th><th>外資 10 日合計'
                  '</th><th>投信連續</th><th>投信 10 日合計</th></tr>'
                  + "".join(rows) + "</table>")
-        h.append(f"<p class=\"small\">覆蓋 {n_ok}／{len(m['cards'])} 張卡片"
-                 "（上市）；上櫃卡片因 TPEx 端點問題無法人實數。</p>")
-    else:
-        h.append("<p>本集無法人籌碼實數（market_data.json 缺失或 T86 抓不到）。"
+        h.append(f"<p class=\"small\">覆蓋 {n_ok}／{len(m['cards'])} 張卡片；"
+                 "其餘為上櫃（TPEx 法人端點無法穩定抓取）或未納入 B 類抓取範圍。"
                  "</p>")
+    else:
+        if not m["market"]:
+            h.append("<p>本集無法人籌碼實數（未提供 market_data.json）。"
+                     "</p>")
+        else:
+            fails = (m["market"].get("failures") or [])
+            inst_fail = next((f for f in fails
+                              if f.startswith("institutional_listed")), "")
+            if inst_fail:
+                h.append("<p>本集無法人籌碼實數（"
+                         + esc(inst_fail) + "）。</p>")
+            else:
+                h.append("<p>本集無法人籌碼實數（卡片皆為上櫃，TPEx 法人"
+                         "端點無法穩定抓取，或未納入 B 類抓取範圍）。"
+                         "</p>")
     return "".join(h)
 
 
 def _sec_b12(m):
-    h = ["<h2>十六、財報數字實查（報告補算）</h2>",
+    h = [_sec_h2(16),
          '<p class="small">實查來源：TWSE 個股日本益比／殖利率／股價淨值比'
          '（BWIBBU_ALL，上市）。營收年增／EPS／毛利率實查：MOPS ajax 實測'
          '被安全頁面擋、Yahoo quoteSummary 需 crumb，本版無資料（待辦，見'
-         '證據與限制）；節目說法的數字並列於右欄，僅供對照，不判定一致'
+         '證據與限制）；節目說法的數字見七節，僅供對照，不判定一致'
          '（節目數字多為預估或畫面值，口徑未必相同）。</p>']
     rows = []
     for s in m["cards"]:
         md = s.get("market_data") or {}
         bw = md.get("bwibbu")
-        claims = ("；".join(f'{c["metric"]} {c["value"]}'
-                            for c in s["claims"]) or "節目未提基本面數字")
+        # v1.1.6 (d)：右欄改指路七節（主呈現處為七節基本面表），不再重貼
+        # claims 原文；無 claims 者仍寫「節目未提基本面數字」。
+        claims = "見七節" if s["claims"] else "節目未提基本面數字"
         if bw:
+            # None 顯示為「無資料」，不外洩原始 None（2026-12-25 自檢 24-7）。
+            pe = bw["pe"] if bw["pe"] is not None else "無資料"
+            yld = (f"{bw['yield_pct']}%" if bw["yield_pct"] is not None
+                   else "無資料")
+            pb = bw["pb"] if bw["pb"] is not None else "無資料"
             rows.append(
                 f'<tr><td>{esc(s["code"])} {esc(s["name"])}</td>'
-                f'<td>{bw["pe"]}</td><td>{bw["yield_pct"]}%</td>'
-                f'<td>{bw["pb"]}</td><td>{esc(claims)}</td></tr>')
+                f'<td>{pe}</td><td>{yld}</td>'
+                f'<td>{pb}</td><td>{esc(claims)}</td></tr>')
         else:
+            # 原因依市場別區分：上市股無資料是未納入抓取範圍，不是非上市
+            # （2026-12-25 自檢 24-17）。
+            if s.get("market") == "上市":
+                reason = "無資料（未納入本次公開資料抓取範圍）"
+            elif s.get("market") == "上櫃":
+                reason = "無資料（上櫃：BWIBBU 僅含上市）"
+            else:
+                reason = "無資料（BWIBBU 抓不到）"
             rows.append(
                 f'<tr><td>{esc(s["code"])} {esc(s["name"])}</td>'
-                f'<td colspan="3">無資料（非上市或 BWIBBU 抓不到）</td>'
+                f'<td colspan="3">{reason}</td>'
                 f'<td>{esc(claims)}</td></tr>')
     h.append('<table><tr><th>股票</th><th>本益比</th><th>殖利率</th>'
-             '<th>股價淨值比</th><th>節目說法數字（並列對照）</th></tr>'
+             '<th>股價淨值比</th><th>節目說法數字（見七節）</th></tr>'
              + "".join(rows) + "</table>")
     return "".join(h)
 
@@ -1665,16 +1995,49 @@ def _slide_cell(v):
 
 
 def _sec_slide_tables(m):
-    h = ["<h2>十九、投影片數據表（節目投影片數據）</h2>",
+    tables = m.get("slide_tables") or []
+    if not tables:
+        # T6：投影片結構化表格為空時不留空白節——改列十二節時間軸已有
+        # 的含數字投影片文字（非表格形式），並標明與表格轉錄的區別；
+        # 十二節也無含數字投影片文字時才維持「未檢出」。
+        numbered, seen = [], set()
+        for sl in m.get("slides") or []:
+            tx = (sl.get("text") or "").strip()
+            if not tx or not any(ch.isdigit() for ch in tx) or tx in seen:
+                continue
+            seen.add(tx)
+            numbered.append(sl)
+        if not numbered:
+            # 空節時引言不承諾內容（2026-12-25 自檢 24-12）。
+            return (_sec_h2(19)
+                    + "<p>本集未檢出投影片表格，故本節無內容。</p>")
+        yt = m["digest"].get("source_url", "")
+        h = [_sec_h2(19),
+             '<p class="small">本集未檢出<b>結構化投影片表格</b>，故無表格'
+             '轉錄；以下為十二節時間軸已列的<b>含數字投影片文字</b>（非表格'
+             '形式，投影片原文轉錄，非報告自算），供對照投影片數字。</p>',
+             "<ul>"]
+        for sl in numbered[:20]:
+            t = sl.get("time_s")
+            if t is not None and yt:
+                when = (f'<a href="{esc(yt)}&t={int(t)}s" target="_blank" '
+                        f'rel="noopener">{fmt_time(t)}</a>')
+            elif t is not None:
+                when = fmt_time(t)
+            else:
+                when = ""
+            h.append(f"<li>[{when}] {esc(sl['text'][:200])}</li>")
+        h.append("</ul>")
+        if len(numbered) > 20:
+            h.append(f'<p class="small">另有 {len(numbered) - 20} 則含數字'
+                     '投影片文字未列出，見十二節時間軸。</p>')
+        return "".join(h)
+    h = [_sec_h2(19),
          '<p class="small">以下數值皆為<b>節目投影片數據</b>（投影片原文轉錄，'
          '非報告自算）；十四～十六節的 B 類補算（技術指標／法人／財報）'
          '為本報告另行抓取的公開資料，與投影片數據口徑不同，兩者不可'
          '混用。缺值標「—」；投影片未列代號者標「未解析」，不臆測補代號。'
          '</p>']
-    tables = m.get("slide_tables") or []
-    if not tables:
-        h.append("<p>本集未檢出投影片表格。</p>")
-        return "".join(h)
     h.append(f"<p>本集檢出投影片表格 <b>{len(tables)}</b> 張，共 "
              f"{sum(len(t.get('rows') or []) for t in tables)} 列。</p>")
     for t in tables:
@@ -1723,14 +2086,17 @@ def _sec_slide_tables(m):
 
 
 def _sec_disciplines(m):
-    h = ["<h2>二十、選股紀律（節目說法）</h2>",
+    logics = m.get("slide_logics") or []
+    if not logics:
+        # T6：空節時指路十九節（該節可能已列含數字投影片文字），不留
+        # 空白節；十九節亦無內容時，該節會如實寫未檢出。
+        return (_sec_h2(20)
+                + "<p>本集未檢出投影片表格，故本節無選股紀律內容；"
+                "投影片數字見十九節。</p>")
+    h = [_sec_h2(20),
          '<p class="small">以下為節目投影片／口述提出的選股規則原文整理，'
          '非報告自訂建議。連結股票指向附表全檔提及清單；附表無該檔時'
          '不設連結、不硬連。</p>']
-    logics = m.get("slide_logics") or []
-    if not logics:
-        h.append("<p>本集未檢出投影片表格。</p>")
-        return "".join(h)
     names = m.get("stock_name_by_code") or {}
     codes = m.get("stock_codes") or set()
     for lg in logics:
@@ -1791,6 +2157,94 @@ def _sec_disciplines(m):
 
 
 # ------------------------------------------------------------ 全文組裝
+def _focus_html(m):
+    """3 分鐘結論（v1.1.6 人味修正 (a)，前身「本集焦點」）：報告頂部的
+    結論句盒，每句皆拼現有模型欄位，不寫新論點、不編價位。
+    句源對照：
+    - 主軸句：stocks 的 context 計數＋viewpoint（看多檔數）
+    - 開場定調：_sec_market 同款開場引述（OPEN_LINE_KWS 篩選的第一則）
+    - 談最多：stocks 的 n_asr／n_ocr／n_mentions（T2 口徑）
+    - 方向句：stocks 的 viewpoint 分布（與三節末段同一句話）
+    - 價位句：stocks 的 reference_price 有無＋有獨立論點的 cards 張數
+      （v1.1.7；僅提及者另計，與二節一致）
+    - 分級句：digest.summary 的 n_priority／n_watch
+    - 存疑句：matches.single_mention_suspects（見十三節）"""
+    stocks = m["stocks"]
+    items = []
+    ctx_count = Counter(s["context"] for s in stocks
+                        if s["context"] != "節目內容提及")
+    if ctx_count:
+        top_ctx, top_n = ctx_count.most_common(1)[0]
+        n_bull = sum(1 for s in stocks
+                     if s["context"] == top_ctx
+                     and s["viewpoint"].startswith("看多"))
+        items.append(f"本集主軸是「{top_ctx}」，相關 {top_n} 檔"
+                     + (f"，其中看多 {n_bull} 檔" if n_bull else "")
+                     + "。")
+    # 開場定調：主持人開場第一則市場關鍵詞引述（節目原話，截斷 90 字）。
+    attr = m["attr"]
+    intro_end = attr.blocks[0][0] if attr.blocks else 200
+    open_lines = [ln for ln in m["lines"]
+                  if ln["time_s"] < intro_end
+                  and any(k in ln["text"] for k in OPEN_LINE_KWS)]
+    if open_lines:
+        first = open_lines[0]
+        txt = first["text"]
+        items.append(f"開場定調 [{fmt_time(first['time_s'])}]：「"
+                     f"{txt[:90]}{'…' if len(txt) > 90 else ''}」")
+    # T2：提及次數拆口述／畫面兩數。stock_matches 本來就有分來源計次
+    # （n_asr 口述／n_ocr 畫面）；有分來源數據時，焦點盒「提及最多」
+    # 改以口述次數排序並同時標示兩數，避免投影片表格逐格重複計次
+    # （如南電 92 次多為表格重複）被讀成節目討論熱度。無分來源數據
+    # 時（stock_matches 缺失）退回總次數排序，不顯示 0 次誤導。
+    has_split = any((s.get("n_asr", 0) + s.get("n_ocr", 0)) > 0
+                    for s in stocks)
+    if has_split:
+        ranked = sorted(stocks,
+                        key=lambda s: (-s["n_asr"], -s["n_mentions"]))
+        top_mentioned = [s for s in ranked
+                         if s["n_asr"] + s["n_ocr"] > 0][:3]
+        if top_mentioned:
+            items.append("談最多的是 " + "、".join(
+                f"{s['code']} {s['name']}（口述 {s['n_asr']} 次／畫面 "
+                f"{s['n_ocr']} 次，共 {s['n_asr'] + s['n_ocr']} 次）"
+                for s in top_mentioned) + "。")
+    else:
+        top_mentioned = sorted(stocks, key=lambda s: -s["n_mentions"])[:3]
+        if top_mentioned:
+            items.append("談最多的是 " + "、".join(
+                f"{s['code']} {s['name']}（{s['n_mentions']} 次）"
+                for s in top_mentioned) + "。")
+    vp_all = Counter(s["viewpoint"].split("（")[0] for s in stocks)
+    n_dir = vp_all.get("看多", 0) + vp_all.get("看空", 0)
+    items.append(f"全 {len(stocks)} 檔裡，節目真正給出方向（看多／看空）"
+                 f"的只有 {n_dir} 檔——不要把「被列出來」當成「被推薦」。")
+    n_priced = sum(1 for s in stocks if s["reference_price"] is not None)
+    # v1.1.7：卡片數改計有獨立論點者，與二節一致；僅提及者另計。
+    n_view = sum(1 for s in m["cards"] if _has_viewpoint(s))
+    n_noview = len(m["cards"]) - n_view
+    price_line = (f"全 {len(stocks)} 檔裡只有 {n_priced} 檔有畫面參考價，"
+                  f"口頭詳解卡片 {n_view} 張。")
+    if n_noview:
+        price_line = (f"全 {len(stocks)} 檔裡只有 {n_priced} 檔有畫面參考價，"
+                      f"口頭詳解卡片 {n_view} 張；另有 {n_noview} 檔僅口頭提及、"
+                      f"無獨立論點，只列名單（見二節）。")
+    items.append(price_line)
+    summ = (m["digest"].get("summary") or {})
+    if summ:
+        items.append(f"摘要把 {summ.get('n_priority', 0)} 檔列為優先研究、"
+                     f"{summ.get('n_watch', 0)} 檔列為觀察。")
+    singles = (m["matches"].get("single_mention_suspects") or [])
+    if singles:
+        items.append(f"其中 {len(singles)} 檔只被提及一次，解讀時要小心"
+                     "（見十三節）。")
+    if not items:
+        return ""
+    return ('<div class="note"><p><b>3 分鐘結論</b></p><ul>'
+            + "".join(f"<li>{esc(it)}</li>" for it in items)
+            + "</ul></div>")
+
+
 def render_html(m):
     d = m["digest"]
     show = m["show"]
@@ -1799,6 +2253,9 @@ def render_html(m):
     prog = d.get("program_date", "")
     dur = d.get("duration_s")
     n_cards = len(m["cards"])
+    # v1.1.7：頁首卡片數改計有獨立論點者，與二節一致。
+    n_view = sum(1 for s in m["cards"] if _has_viewpoint(s))
+    n_noview = n_cards - n_view
     n_priced = sum(1 for s in m["stocks"]
                    if s["reference_price"] is not None)
     cast_txt = "、".join(m["cast"]) if m["cast"] else (
@@ -1807,12 +2264,8 @@ def render_html(m):
     host_txt = show.get("host") or "—"
 
     toc = ("<p class=\"toc\">" + "｜".join(
-        f'<a href="#s{i}">{t}</a>' for i, t in enumerate([
-            "盤勢分析", "個股分析", "選股分析", "買賣支撐", "技術面總覽",
-            "籌碼面分析", "基本面速覽", "分析師觀點對照", "族群輪動表",
-            "催化劑日曆", "術語解釋", "節目時間軸", "可信度說明",
-            "技術指標實算", "法人籌碼實數", "財報數字實查",
-            "附表", "證據與限制", "投影片數據表", "選股紀律"], start=1)) + "</p>")
+        f'<a href="#s{i}">{t}</a>' for i, t in enumerate(
+            SECTION_TITLES, start=1)) + "</p>")
 
     h = [f"""<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <title>{esc(prog)} {esc(show['display_name'])}完整報告</title>
@@ -1825,21 +2278,24 @@ def render_html(m):
          f"節目標題：「{esc(title)}」</p>",
          f"<p>本報告依修正版逐字稿（{m['n_asr_segments']} 段、"
          f"{m['asr_chars']} 字）、畫面 OCR（{m['n_ocr_frames']} 張影格）、"
-         f"{len(m['stocks'])} 檔股票配對與摘要整理，分盤勢、個股、選股、"
-         "買賣支撐四部分，另附技術面、籌碼面、基本面、觀點對照、族群輪動、"
-         "催化劑日曆、術語解釋、時間軸、可信度說明，以及報告補算的技術指標、"
-         "法人籌碼、財報數字，另附投影片數據表與選股紀律。所有價位只寫節目"
+         f"{len(m['stocks'])} 檔股票配對與摘要整理，分今天大盤怎麼了、個股怎麼講、"
+         "選股邏輯是什麼、買賣價位在哪裡四部分，另附技術面怎麼說、誰在買、誰在賣、"
+         "公司體質怎麼樣、分析師看法一致嗎、哪些族群在輪動、接下來有什麼事、這些詞"
+         "是什麼意思、節目時間軸、這些數字能信嗎，以及報告補算的技術指標、法人買賣、"
+         "財報數字，另附投影片數據表與選股紀律。所有價位只寫節目"
          "實際提到的，沒提到的就寫沒提及。"
          "</p>",
-         f"<p>節目提及股票 <b>{len(m['stocks'])}</b> 檔｜"
-         f"{n_priced} 檔有畫面參考價｜口頭詳解卡片 <b>{n_cards}</b> 檔｜"
-         f"僅投影片列出 {len(m['slide_only'])} 檔｜投影片數據表 "
-         f"{len(m['slide_tables'])} 張（"
-         f"{sum(len(t.get('rows') or []) for t in m['slide_tables'])} 列）"
-         f"｜選股紀律 {len(m['slide_logics'])} 條"
-         + (f"（含口述補充 {m.get('n_oral_supplements', 0)} 條）"
-            if m.get("n_oral_supplements") else "")
-         + "</p>",
+         (f"<p>節目提及股票 <b>{len(m['stocks'])}</b> 檔｜"
+          f"{n_priced} 檔有畫面參考價｜口頭詳解卡片 <b>{n_view}</b> 檔"
+          + (f"｜僅口頭提及 {n_noview} 檔" if n_noview else "")
+          + f"｜僅投影片列出 {len(m['slide_only'])} 檔｜投影片數據表 "
+          f"{len(m['slide_tables'])} 張（"
+          f"{sum(len(t.get('rows') or []) for t in m['slide_tables'])} 列）"
+          f"｜選股紀律 {len(m['slide_logics'])} 條"
+          + (f"（含口述補充 {m.get('n_oral_supplements', 0)} 條）"
+             if m.get("n_oral_supplements") else "")
+          + "</p>"),
+         _focus_html(m),
          toc]
     sections = [
         _sec_market(m), _sec_stocks(m), _sec_themes(m), _sec_support(m),
@@ -1849,20 +2305,44 @@ def render_html(m):
         _sec_b10(m), _sec_b11(m), _sec_b12(m),
     ]
     for i, sec in enumerate(sections, start=1):
+        # 表格一律包 scroll-x：手機橫向捲動，不擠壓欄位。
+        sec = re.sub(r"<table>", '<div class="scroll-x"><table>', sec)
+        sec = sec.replace("</table>", "</table></div>")
         h.append(f'<div id="s{i}">{sec}</div>')
 
     # 附表
-    h.append('<div id="s17"><h2>附表：全 '
-             f'{len(m["stocks"])} 檔提及清單</h2>'
-             '<table><tr><th>代號</th><th>名稱</th><th>市場</th>'
-             '<th>首次提及</th><th>來源</th><th>主題脈絡</th><th>觀點</th>'
-             '<th>畫面參考價</th><th>提及次數</th></tr>'
-             + _stock_table_rows(m["stocks"], yt) + "</table></div>")
+    _n_sus = sum(1 for s in m["stocks"]
+                 if s.get("confidence") == "single-suspect"
+                 or s.get("name") in AMBIGUOUS_NAMES)
+    # T2：有分來源計次時附表加口述／畫面兩欄（與焦點盒同一口徑）。
+    _has_split = any((s.get("n_asr", 0) + s.get("n_ocr", 0)) > 0
+                     for s in m["stocks"])
+    _split_th = ("<th>口述提及</th><th>畫面提及</th>" if _has_split else "")
+    _s17_h2 = (f"<h2>{SECTION_NUMERALS[16]}、附表：全 {len(m['stocks'])} "
+               "檔提及清單</h2>")
+    # v1.1.6 (c)：stocks 為空時舊版只剩表頭＋0 行，補兜底句。
+    if m["stocks"]:
+        h.append('<div id="s17">' + _s17_h2
+                 + '<div class="scroll-x"><table><tr><th>代號</th><th>名稱</th><th>市場</th>'
+                 '<th>首次提及</th><th>來源</th><th>主題脈絡</th><th>觀點</th>'
+                 '<th>畫面參考價</th><th>提及次數</th>' + _split_th + '</tr>'
+                 + _stock_table_rows(m["stocks"], yt, _has_split) + "</table></div>"
+                 + ('<p class="small">口述／畫面提及取自 stock_matches 分來源計次'
+                    '（ASR／OCR）；與 digest 提及次數偶有 1–2 次差異（產製時點'
+                    '不同），不另調和；「—」為該檔無分來源計次。</p>'
+                    if _has_split else "")
+                 + (f'<p class="small">⚠存疑共 {_n_sus} 檔：單次提及或名稱為'
+                    '常用詞彙，見十三節；解讀時宜以首次提及上下文確認。</p>'
+                    if _n_sus else "")
+                 + "</div>")
+    else:
+        h.append('<div id="s17">' + _s17_h2
+                 + "<p>本集無配對股票。</p></div>")
 
     # 證據與限制
     matches = m["matches"]
     gonly = matches.get("gemini_only", [])
-    h.append('<div id="s18"><h2>證據與限制</h2>')
+    h.append('<div id="s18">' + _sec_h2(18))
     h.append("<p><b>證據</b>：修正版逐字稿 "
              f"{m['n_asr_segments']} 段、畫面 OCR {m['n_ocr_frames']} 張影格、"
              f"{len(m['stocks'])} 檔配對結果、digest 摘要、Gemini "
@@ -1874,27 +2354,39 @@ def render_html(m):
     if m["warnings"]:
         h.append('<div class="warn"><b>警告</b>：<br>' + "<br>".join(
             esc(w) for w in m["warnings"]) + "</div>")
-    cov = m["attr"].label_coverage
+    # 市場分布（T2）：digest market 不再預設全標上櫃，依實際分布寫法。
+    _mk = Counter(s.get("market", "") for s in d.get("stocks", []))
+    _mk_listed = _mk.get("上市", 0)
+    _mk_otc = _mk.get("上櫃", 0)
+    if _mk_listed == 0 and _mk_otc > 0:
+        _market_note = ("digest 的 market 欄位本集全標「上櫃」（摘要產製時"
+                        "市場別未正確判定）；本報告的市場別以 TWSE BWIBBU "
+                        "名錄校正（有 B 類資料者），未校正者沿用 digest 原值。")
+    else:
+        _market_note = (f"市場別：digest 市場分布為上市 {_mk_listed} 檔／"
+                        f"上櫃 {_mk_otc} 檔；本報告的市場別以 TWSE BWIBBU "
+                        "名錄校正（有 B 類資料者），未校正者沿用 digest 原值。")
+    # 交棒區塊為空時不留「區塊為 ；」（2026-12-25 自檢 24-10）。
+    _blocks_txt = ("、".join(f"{esc(n)} {fmt_time(s)}–{fmt_time(e)}"
+                             for s, e, n in m["attr"].blocks)
+                   or "（無交棒區塊）")
     h.append("<p><b>方法與限制</b>：</p><ul>"
              "<li>本報告為確定性模板組裝，不新增 Gemini 呼叫、不推論節目"
              "沒說的內容；引述皆為逐字稿／投影片／OCR 原文。</li>"
-             f"<li>分析師歸屬：說話人標籤 → 交棒時段 → 投影片標題對應開場"
-             f"主題；Gemini 逐字稿 {cov['n_lines']} 行中僅 {cov['n_labeled']} "
-             f"行有具名說話人標籤（{cov['pct']}%），其餘為「講者不明」；"
+             "<li>分析師歸屬：說話人標籤 → 交棒時段 → 投影片標題對應開場"
+             "主題；說話人標籤覆蓋率與歸屬依據分布見八節；"
              "交棒切分依據逐字稿「有請／廣告回來…要上場」串場句，區塊為 "
-             + "、".join(f"{esc(n)} {fmt_time(s)}–{fmt_time(e)}"
-                         for s, e, n in m["attr"].blocks)
+             + _blocks_txt
              + "；無法歸屬者標「未歸屬」。</li>"
-             f"<li>Gemini 清單有、本機未核實（未計入核實數）：{len(gonly)} 檔"
-             f"（{', '.join(gonly) if gonly else '無'}），其中含上詮（3363）"
-             "等口頭詳解但本地未配對成功者，僅列於此，不寫卡片、不編論點。"
+             f"<li>Gemini 清單有、本機未核實（未計入核實數）：{len(gonly)} 檔，"
+             "名單見十三節"
+             + ("，其中含上詮（3363）等口頭詳解但本地未配對成功者"
+                if "3363" in gonly else "")
+             + "；僅列於此，不寫卡片、不編論點。"
              "</li>"
              "<li>單次提及存疑檔見十三節；名稱為常用詞彙者（如 3167 大量）"
              "可能為用語誤判，見十三節註記。</li>"
-             "<li>digest 的 market 欄位本集全標「上櫃」（管線既有問題，"
-             "例如 2330 台積電亦被標為上櫃）；本報告的市場別以 TWSE "
-             "BWIBBU 名錄校正（有 B 類資料者），未校正者沿用 digest 原值。"
-             "</li>"
+             f"<li>{esc(_market_note)}</li>"
              "<li>B 類補算（十四～十六節）為本報告用公開資料另行計算，"
              "非節目說法；方法與來源見各節與 market_data.json。營收年增／"
              "EPS／毛利率實查因 MOPS／Yahoo 端點無法穩定抓取，本版無資料"
@@ -1902,6 +2394,8 @@ def render_html(m):
              "<li>B13 事後驗證（節目看好股隔日漲跌）需隔日數據，不在本報告"
              "內；驗證腳本見 bin/verify_next_day.py（介面已留，待辦）。"
              "</li>"
+             "<li>時效：節目觀點僅反映播出當日分析師看法，股價與籌碼每日"
+             "變動，本報告不另行更新；價位為播出時價位，非即時行情。</li>"
              f"<li>十九／二十節投影片數據表與選股紀律：來源為 "
              f"{'evidence/slide_tables.json（A 線萃取）' if m['slide_tables_source'] == 'file' else '以 slide_tables 模組即時解析 OCR' if m['slide_tables_source'] == 'live' else '本集未檢出投影片表格（無 slide_tables.json 且即時解析無結果）'}；"
              "數值皆為節目投影片數據，非報告自算；缺值標「—」，投影片未列"
@@ -1984,6 +2478,28 @@ def main(argv=None):
         f"實際出演：{','.join(model['cast']) or '無'}；"
         f"交棒區塊：{[(s, e, n) for s, e, n in model['attr'].blocks]}")
     html = render_html(model)
+    # T1 組裝後自檢：卡片法人欄與十五節必須吃到同一份數據（只記 log，
+    # 不中斷產製；報告仍照常寫出）。
+    _t1_bad = _check_institutional_consistency(model, html)
+    # v1.1.7：計數口徑與檢查一致，只計實際列為卡片者。
+    _t1_n = sum(1 for s in model["cards"]
+                if _has_viewpoint(s)
+                and _institutional_figures(
+                    (s.get("market_data") or {}).get("institutional")
+                    or {}))
+    if _t1_bad:
+        log(f"[T1-check] 警告：法人數據未同時出現在卡片與十五節："
+            f"{', '.join(_t1_bad)}")
+    else:
+        log(f"[T1-check] 法人一致性：{_t1_n} 張有法人數據的卡片皆與"
+            "十五節一致")
+    # v1.1.6 (d) 組裝後自檢：指路句收斂錨點（只記 log，不中斷產製）。
+    _xref_bad = _check_crossref_consistency(model, html)
+    if _xref_bad:
+        log(f"[XREF-check] 警告：交叉引用收斂異常：{'; '.join(_xref_bad)}")
+    else:
+        log("[XREF-check] 交叉引用一致性：Gemini-only／覆蓋率／基本面數字"
+            "指路皆如設計")
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
