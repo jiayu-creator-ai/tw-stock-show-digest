@@ -25,6 +25,8 @@
 輸出：market_data.json（供 build_full_report.py --market-data 讀取）。
 本程式只做抓取與指標計算，不寫報告、不呼叫 Gemini。
 """
+import gzip
+import http.client
 import json
 import math
 import re
@@ -48,14 +50,34 @@ def log(msg):
 
 
 def http_get_json(url, retries=MAX_RETRIES):
-    """GET JSON（重試＋退避）；失敗回傳 (None, 錯誤訊息)。"""
+    """GET JSON（gzip＋容錯分塊讀取＋重試）；失敗回傳 (None, 錯誤訊息)。
+
+    2026-12-25 實測：T86 單日回應解壓後 1,669,077 bytes，經 egress 代理
+    plain fetch 在約 1.0–1.2MB 處 IncompleteRead 截斷，3 次重試皆敗；
+    改送 Accept-Encoding: gzip 後壓縮僅 245,526 bytes，一次成功。
+    分塊讀取遇 IncompleteRead 時保留 partial，不直接丟棄。
+    """
     last_err = ""
     for i in range(retries):
         try:
-            req = urllib.request.Request(url, headers=UA)
+            headers = dict(UA)
+            headers["Accept-Encoding"] = "gzip"
+            req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-                raw = r.read().decode("utf-8", "replace")
-            return json.loads(raw), ""
+                chunks = []
+                while True:
+                    try:
+                        c = r.read(65536)
+                    except http.client.IncompleteRead as e:
+                        chunks.append(e.partial)
+                        break
+                    if not c:
+                        break
+                    chunks.append(c)
+                raw = b"".join(chunks)
+                if r.headers.get("Content-Encoding") == "gzip":
+                    raw = gzip.decompress(raw)
+            return json.loads(raw.decode("utf-8", "replace")), ""
         except Exception as e:  # noqa: BLE001 - 任何失敗都視為無資料
             last_err = f"{type(e).__name__}: {e}"
             time.sleep(1.5 * (i + 1))
@@ -467,8 +489,9 @@ def main(argv=None):
         "stocks": {},
     }
 
-    # 上市／上櫃判定：digest 的 market 欄位本集全標上櫃（管線既有問題），
-    # 不可信；改以 BWIBBU 名錄（TWSE 上市名單）判定。
+    # 上市／上櫃判定：以 BWIBBU 名錄（TWSE 上市名單）為準判定上市；
+    # digest 的 market 欄位自 S20 待辦修復後已正確，此處仍以 BWIBBU
+    # 交叉核對（BWIBBU 缺失時才退回 digest 原值）。
     bwibbu, bw_err = fetch_bwibbu(end_date)
     if not bwibbu:
         log(f"  BWIBBU：{bw_err}")
@@ -482,6 +505,12 @@ def main(argv=None):
     log(f"抓 T86 法人（最近 10 交易日）…")
     inst, n_inst_days = fetch_institutional(codes, end_date)
     log(f"  T86 實際抓到 {n_inst_days} 個交易日，含 {len(inst)} 檔")
+    if n_inst_days == 0:
+        # 整批抓不到時記一筆總原因，否則逐檔只會寫「T86 無此代號資料」
+        # 讓人誤以為是個股問題（2026-12-24 run #31 即因此整節空白）。
+        result["failures"].append(
+            "institutional_listed: T86 最近 10 交易日皆抓不到"
+            "（回應過大遭截斷或端點異常；見 http_get_json gzip 說明）")
     tpex_inst, tpex_err = fetch_tpex_institutional(end_date)
     if tpex_inst is None:
         log(f"  TPEx 法人：{tpex_err}")
