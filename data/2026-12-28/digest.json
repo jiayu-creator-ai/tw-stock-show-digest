@@ -1,0 +1,1207 @@
+{
+  "schema_version": "tw-stock-show-digest/1",
+  "generated_at_utc": "2026-12-31T10:54:46Z",
+  "program_date": "2026-12-28",
+  "video_id": "Yi-u46pTdec",
+  "video_title": "【理財達人秀】晶片法上路洗千點 飆股落難續抱？散熱.PCB賺太空 大摩挑機器人！資安回檔接？台達電表態 低軌.低PB黑馬｜李兆華、李永年、林漢偉、楊雲翔2026.12.28【電視完整版】",
+  "channel": "理財達人秀 EBCmoneyshow",
+  "duration_s": null,
+  "source_url": "https://www.youtube.com/watch?v=Yi-u46pTdec",
+  "close_basis": "未含 M07 外部查證：自動產製不含外部查核，波段狀態為無最新價資料",
+  "disclaimer": "本資料為節目內容整理，僅供研究參考，不構成投資建議；價格為節目播出時畫面表格價位，非即時行情。",
+  "summary": {
+    "n_stocks": 59,
+    "n_with_reference_price": 22,
+    "n_without_reference_price": 37,
+    "n_priority": 0,
+    "n_watch": 22
+  },
+  "stocks": [
+    {
+      "code": "1459",
+      "name": "聯發",
+      "market": "上市",
+      "first_mentioned_s": 576.9,
+      "first_mentioned": "09:37",
+      "sources": [
+        "ASR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）；單次提及存疑",
+      "n_mentions": 1,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "1536",
+      "name": "和大",
+      "market": "上市",
+      "first_mentioned_s": 1730,
+      "first_mentioned": "28:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "大摩點名減速器機器人打團更強？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 27,
+      "reference_price": 46.35,
+      "stop_loss": 44.03,
+      "take_profit": 50.99,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "1597",
+      "name": "直得",
+      "market": "上市",
+      "first_mentioned_s": 1730,
+      "first_mentioned": "28:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "大摩點名減速器機器人打團更強？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 4,
+      "reference_price": 132.0,
+      "stop_loss": 125.4,
+      "take_profit": 145.2,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "1605",
+      "name": "華新",
+      "market": "上市",
+      "first_mentioned_s": 2640,
+      "first_mentioned": "44:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "YOY）前三季EPSYOY（%)26年預估EPS26年估本益",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 12,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "1806",
+      "name": "冠軍",
+      "market": "上市",
+      "first_mentioned_s": 165.3,
+      "first_mentioned": "02:45",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 8,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2049",
+      "name": "上銀",
+      "market": "上市",
+      "first_mentioned_s": 1730,
+      "first_mentioned": "28:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "大摩點名減速器機器人打團更強？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 4,
+      "reference_price": 384.5,
+      "stop_loss": 365.27,
+      "take_profit": 422.95,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "2308",
+      "name": "台達電",
+      "market": "上市",
+      "first_mentioned_s": 620,
+      "first_mentioned": "10:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 18,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2313",
+      "name": "華通",
+      "market": "上市",
+      "first_mentioned_s": 1298.0,
+      "first_mentioned": "21:38",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "AI算力上太空散熱技術成商轉關鍵？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 6,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2327",
+      "name": "國巨*",
+      "market": "上市",
+      "first_mentioned_s": 2340,
+      "first_mentioned": "39:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 10,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2330",
+      "name": "台積電",
+      "market": "上市",
+      "first_mentioned_s": 317.5,
+      "first_mentioned": "05:18",
+      "sources": [
+        "ASR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 4,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2359",
+      "name": "所羅門",
+      "market": "上市",
+      "first_mentioned_s": 1730,
+      "first_mentioned": "28:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "大摩點名減速器機器人打團更強？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 19,
+      "reference_price": 122.5,
+      "stop_loss": 116.38,
+      "take_profit": 134.75,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "2368",
+      "name": "金像電",
+      "market": "上市",
+      "first_mentioned_s": 1290,
+      "first_mentioned": "21:30",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "AI算力上太空散熱技術成商轉關鍵2",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 7,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2374",
+      "name": "佳能",
+      "market": "上市",
+      "first_mentioned_s": 1730,
+      "first_mentioned": "28:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "大摩點名減速器機器人打團更強？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 19,
+      "reference_price": 63.8,
+      "stop_loss": 60.61,
+      "take_profit": 70.18,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "2379",
+      "name": "瑞昱",
+      "market": "上市",
+      "first_mentioned_s": 740,
+      "first_mentioned": "12:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "門安漲少跌多能續航？回檔有人接？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 29,
+      "reference_price": 890.0,
+      "stop_loss": 845.5,
+      "take_profit": 979.0,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "2383",
+      "name": "台光電",
+      "market": "上市",
+      "first_mentioned_s": 1290,
+      "first_mentioned": "21:30",
+      "sources": [
+        "OCR"
+      ],
+      "context": "AI算力上太空散熱技術成商轉關鍵2",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 29,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2404",
+      "name": "漢唐",
+      "market": "上市",
+      "first_mentioned_s": 2640,
+      "first_mentioned": "44:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "YOY）前三季EPSYOY（%)26年預估EPS26年估本益",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 3,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2454",
+      "name": "聯發科",
+      "market": "上市",
+      "first_mentioned_s": 560,
+      "first_mentioned": "09:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 4,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "2464",
+      "name": "盟立",
+      "market": "上市",
+      "first_mentioned_s": 1730,
+      "first_mentioned": "28:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "大摩點名減速器機器人打團更強？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 28,
+      "reference_price": 193.0,
+      "stop_loss": 183.35,
+      "take_profit": 212.3,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "2614",
+      "name": "東森",
+      "market": "上市",
+      "first_mentioned_s": 27.1,
+      "first_mentioned": "00:27",
+      "sources": [
+        "ASR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）；單次提及存疑",
+      "n_mentions": 1,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3026",
+      "name": "禾伸堂",
+      "market": "上市",
+      "first_mentioned_s": 2460,
+      "first_mentioned": "41:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "2026股曾經有2027有反攻契機？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 5,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3029",
+      "name": "零壹",
+      "market": "上市",
+      "first_mentioned_s": 740,
+      "first_mentioned": "12:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "門安漲少跌多能續航？回檔有人接？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 6,
+      "reference_price": 164.0,
+      "stop_loss": 155.8,
+      "take_profit": 180.4,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "3037",
+      "name": "欣興",
+      "market": "上市",
+      "first_mentioned_s": 1290,
+      "first_mentioned": "21:30",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "AI算力上太空散熱技術成商轉關鍵2",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 36,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3189",
+      "name": "景碩",
+      "market": "上市",
+      "first_mentioned_s": 1290,
+      "first_mentioned": "21:30",
+      "sources": [
+        "OCR"
+      ],
+      "context": "AI算力上太空散熱技術成商轉關鍵2",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 21,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3308",
+      "name": "聯德",
+      "market": "上市",
+      "first_mentioned_s": 2730,
+      "first_mentioned": "45:30",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 6,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3324",
+      "name": "雙鴻",
+      "market": "上櫃",
+      "first_mentioned_s": 1160,
+      "first_mentioned": "19:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 11,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3402",
+      "name": "漢科",
+      "market": "上櫃",
+      "first_mentioned_s": 2640,
+      "first_mentioned": "44:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "YOY）前三季EPSYOY（%)26年預估EPS26年估本益",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 4,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3491",
+      "name": "昇達科",
+      "market": "上櫃",
+      "first_mentioned_s": 2480,
+      "first_mentioned": "41:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 3,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3653",
+      "name": "健策",
+      "market": "上市",
+      "first_mentioned_s": 1290,
+      "first_mentioned": "21:30",
+      "sources": [
+        "OCR"
+      ],
+      "context": "AI算力上太空散熱技術成商轉關鍵2",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 38,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3704",
+      "name": "合勤控",
+      "market": "上市",
+      "first_mentioned_s": 740,
+      "first_mentioned": "12:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "門安漲少跌多能續航？回檔有人接？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 19,
+      "reference_price": 52.5,
+      "stop_loss": 49.88,
+      "take_profit": 57.75,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "3706",
+      "name": "神達",
+      "market": "上市",
+      "first_mentioned_s": 2640,
+      "first_mentioned": "44:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "YOY）前三季EPSYOY（%)26年預估EPS26年估本益",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 6,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "3711",
+      "name": "日月光投控",
+      "market": "上市",
+      "first_mentioned_s": 2460,
+      "first_mentioned": "41:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "2026股曾經有2027有反攻契機？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 9,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "4510",
+      "name": "高鋒",
+      "market": "上櫃",
+      "first_mentioned_s": 1730,
+      "first_mentioned": "28:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "大摩點名減速器機器人打團更強？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 4,
+      "reference_price": 42.15,
+      "stop_loss": 40.04,
+      "take_profit": 46.37,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "4540",
+      "name": "全球傳動",
+      "market": "上市",
+      "first_mentioned_s": 1730,
+      "first_mentioned": "28:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "大摩點名減速器機器人打團更強？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 3,
+      "reference_price": 71.9,
+      "stop_loss": 68.31,
+      "take_profit": 79.09,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "4562",
+      "name": "穎漢",
+      "market": "上市",
+      "first_mentioned_s": 1730,
+      "first_mentioned": "28:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "大摩點名減速器機器人打團更強？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 3,
+      "reference_price": 29.85,
+      "stop_loss": 28.36,
+      "take_profit": 32.84,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "4576",
+      "name": "大銀微系統",
+      "market": "上市",
+      "first_mentioned_s": 1730,
+      "first_mentioned": "28:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "大摩點名減速器機器人打團更強？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 5,
+      "reference_price": 287.0,
+      "stop_loss": 272.65,
+      "take_profit": 315.7,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "4746",
+      "name": "台耀",
+      "market": "上市",
+      "first_mentioned_s": 1290,
+      "first_mentioned": "21:30",
+      "sources": [
+        "OCR"
+      ],
+      "context": "AI算力上太空散熱技術成商轉關鍵2",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 5,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "4912",
+      "name": "聯德控股-KY",
+      "market": "上市",
+      "first_mentioned_s": 2640,
+      "first_mentioned": "44:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "YOY）前三季EPSYOY（%)26年預估EPS26年估本益",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 7,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "5347",
+      "name": "世界",
+      "market": "上櫃",
+      "first_mentioned_s": 1670,
+      "first_mentioned": "27:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 5,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "5443",
+      "name": "均豪",
+      "market": "上櫃",
+      "first_mentioned_s": 2600,
+      "first_mentioned": "43:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "2027看好股低軌.低PB.廠務黑馬？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 8,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6139",
+      "name": "亞翔",
+      "market": "上市",
+      "first_mentioned_s": 2640,
+      "first_mentioned": "44:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "YOY）前三季EPSYOY（%)26年預估EPS26年估本益",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 18,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6152",
+      "name": "百一",
+      "market": "上市",
+      "first_mentioned_s": 521.9,
+      "first_mentioned": "08:42",
+      "sources": [
+        "ASR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）；單次提及存疑",
+      "n_mentions": 1,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6164",
+      "name": "華興",
+      "market": "上市",
+      "first_mentioned_s": 2686.8,
+      "first_mentioned": "44:47",
+      "sources": [
+        "ASR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）；單次提及存疑",
+      "n_mentions": 1,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "market": "上市",
+      "first_mentioned_s": 1290,
+      "first_mentioned": "21:30",
+      "sources": [
+        "OCR"
+      ],
+      "context": "AI算力上太空散熱技術成商轉關鍵2",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 10,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6214",
+      "name": "精誠",
+      "market": "上市",
+      "first_mentioned_s": 740,
+      "first_mentioned": "12:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "門安漲少跌多能續航？回檔有人接？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 5,
+      "reference_price": 214.5,
+      "stop_loss": 203.77,
+      "take_profit": 235.95,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "6245",
+      "name": "立端",
+      "market": "上櫃",
+      "first_mentioned_s": 740,
+      "first_mentioned": "12:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "門安漲少跌多能續航？回檔有人接？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 11,
+      "reference_price": 159.0,
+      "stop_loss": 151.05,
+      "take_profit": 174.9,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "6257",
+      "name": "矽格",
+      "market": "上市",
+      "first_mentioned_s": 2460,
+      "first_mentioned": "41:00",
+      "sources": [
+        "OCR"
+      ],
+      "context": "2026股曾經有2027有反攻契機？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 5,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6416",
+      "name": "瑞祺電通",
+      "market": "上市",
+      "first_mentioned_s": 740,
+      "first_mentioned": "12:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "門安漲少跌多能續航？回檔有人接？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 6,
+      "reference_price": 194.5,
+      "stop_loss": 184.77,
+      "take_profit": 213.95,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "6425",
+      "name": "易發",
+      "market": "上櫃",
+      "first_mentioned_s": 2150,
+      "first_mentioned": "35:50",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6526",
+      "name": "達發",
+      "market": "上市",
+      "first_mentioned_s": 590,
+      "first_mentioned": "09:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6690",
+      "name": "安碁資訊",
+      "market": "上櫃",
+      "first_mentioned_s": 740,
+      "first_mentioned": "12:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "門安漲少跌多能續航？回檔有人接？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 6,
+      "reference_price": 338.5,
+      "stop_loss": 321.57,
+      "take_profit": 372.35,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "6902",
+      "name": "GOGOLOOK",
+      "market": "上市",
+      "first_mentioned_s": 740,
+      "first_mentioned": "12:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "門安漲少跌多能續航？回檔有人接？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 6,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "6938",
+      "name": "藍新資訊",
+      "market": "上櫃",
+      "first_mentioned_s": 2300,
+      "first_mentioned": "38:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 2,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "7714",
+      "name": "創泓科技",
+      "market": "上櫃",
+      "first_mentioned_s": 740,
+      "first_mentioned": "12:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "門安漲少跌多能續航？回檔有人接？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 20,
+      "reference_price": 220.5,
+      "stop_loss": 209.47,
+      "take_profit": 242.55,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "7765",
+      "name": "中華資安",
+      "market": "上市",
+      "first_mentioned_s": 730,
+      "first_mentioned": "12:10",
+      "sources": [
+        "OCR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 17,
+      "reference_price": 643.0,
+      "stop_loss": 610.85,
+      "take_profit": 707.3,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "7777",
+      "name": "能率亞洲",
+      "market": "上櫃",
+      "first_mentioned_s": 1730,
+      "first_mentioned": "28:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "大摩點名減速器機器人打團更強？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 4,
+      "reference_price": 31.8,
+      "stop_loss": 30.21,
+      "take_profit": 34.98,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "8046",
+      "name": "南電",
+      "market": "上市",
+      "first_mentioned_s": 1290,
+      "first_mentioned": "21:30",
+      "sources": [
+        "ASR",
+        "OCR"
+      ],
+      "context": "AI算力上太空散熱技術成商轉關鍵2",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 8,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "8112",
+      "name": "至上",
+      "market": "上市",
+      "first_mentioned_s": 2416.7,
+      "first_mentioned": "40:17",
+      "sources": [
+        "ASR"
+      ],
+      "context": "節目內容提及",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）；單次提及存疑",
+      "n_mentions": 1,
+      "reference_price": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "risk_reward": null,
+      "band_status": "無參考價，無法判定",
+      "priority_tier": "資料不足，不分級"
+    },
+    {
+      "code": "8272",
+      "name": "全景軟體",
+      "market": "上櫃",
+      "first_mentioned_s": 740,
+      "first_mentioned": "12:20",
+      "sources": [
+        "OCR"
+      ],
+      "context": "門安漲少跌多能續航？回檔有人接？",
+      "viewpoint": "僅提及",
+      "verification_status": "本地獨有（Gemini 清單未列）",
+      "n_mentions": 8,
+      "reference_price": 207.5,
+      "stop_loss": 197.12,
+      "take_profit": 228.25,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    },
+    {
+      "code": "8374",
+      "name": "羅昇",
+      "market": "上市",
+      "first_mentioned_s": 1730,
+      "first_mentioned": "28:50",
+      "sources": [
+        "OCR"
+      ],
+      "context": "大摩點名減速器機器人打團更強？",
+      "viewpoint": "僅提及（Gemini 清單）",
+      "verification_status": "Gemini 一致",
+      "n_mentions": 4,
+      "reference_price": 75.1,
+      "stop_loss": 71.34,
+      "take_profit": 82.61,
+      "risk_reward": "1:2",
+      "band_status": "無最新價資料",
+      "priority_tier": "觀察"
+    }
+  ]
+}
