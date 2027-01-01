@@ -1,8 +1,8 @@
 {
   "date_taipei": "2027-01-01",
-  "outcome": "produced",
-  "video_id": "o4aGdwyrgLc",
-  "video_title": "【理財達人秀】CES.台積法說 台股羊眉吐氣？怕Fed升不停？鎖高息電子！開運vs轉運 AI晶片.CoPoS.重電.太陽能！｜李兆華、鍾國忠、翁士峻、陳唯泰2026.12.31【電視完整版】",
-  "reason": "上傳日 20261231 在接受窗口內、片長 2930 秒且未處理過",
-  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/52992342735"
+  "outcome": "skipped",
+  "video_id": "",
+  "video_title": "",
+  "reason": "目標日 2026-12-31 與前一開市日 2026-12-30 摘要皆已產出，跳過",
+  "workflow_run": "https://github.com/jiayu-creator-ai/tw-stock-show-digest/actions/runs/53160174818"
 }
